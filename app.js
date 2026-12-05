@@ -1,0 +1,283 @@
+'use strict';
+
+const $ = id => document.getElementById(id);
+const points = QUEST.points;
+const total = points.length;
+const key = 'vice-city-portal.progress.v1';
+const pad = n => String(n).padStart(2, '0');
+let done = QUEST.initialDone;
+let storageFailed = false;
+function readProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Number.isInteger(saved?.done) && saved.done >= 0 && saved.done <= total) return saved.done;
+  } catch (error) {
+    storageFailed = error.name !== 'SyntaxError';
+  }
+  return QUEST.initialDone;
+}
+done = readProgress();
+let selected = Math.min(done + 1, total);
+let mode = 'detail';
+let zoom = 1;
+let panX = 0, panY = 0;
+const map = $('map');
+const stateOf = id => id <= done ? 'done' : id === done + 1 ? 'active' : 'pending';
+
+const currentId = () => Math.min(done + 1, total);
+const point = () => points[selected - 1];
+const languageKey = 'vice-city-portal.language';
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+let language = 'cs';
+try {
+  if (localStorage.getItem(languageKey) === 'en') language = 'en';
+} catch { /* Private storage may be unavailable. */ }
+if (['cs','en'].includes(requestedLanguage)) language = requestedLanguage;
+
+const staticLabels = [];
+for (const attribute of ['textContent','aria-label','title']) {
+  const marker = attribute === 'textContent' ? 'data-i18n' : 'data-i18n-' + attribute;
+  for (const element of document.querySelectorAll('[' + marker + ']')) {
+    const cs = attribute === 'textContent' ? element.textContent : element.getAttribute(attribute);
+    staticLabels.push({element, attribute, cs, en: ENGLISH_UI[element.getAttribute(marker)]});
+  }
+}
+function translateStatic() {
+  document.documentElement.lang = language;
+  $('language').value = language;
+  for (const label of staticLabels) {
+    if (label.attribute === 'textContent') label.element.textContent = label[language];
+    else label.element.setAttribute(label.attribute,label[language]);
+  }
+}
+function t(id, values = {}) {
+  return MESSAGES[id][language].replace(/\{(\w+)\}/g, (_, field) => String(values[field]));
+}
+function photoLabel(view) { return language === 'en' ? view.enLabel : view.label; }
+$('language').onchange = () => {
+  language = $('language').value;
+  try { localStorage.setItem(languageKey,language); } catch { /* Keep the choice for this page. */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang') && location.protocol !== 'file:') {
+    url.searchParams.set('lang',language);
+    history.replaceState(null,'',url);
+  }
+  translateStatic();
+  render();
+};
+function choose(id, showDetail = true) {
+  selected = id;
+  if (showDetail) mode = 'detail';
+  resetView();
+  render();
+}
+function resetView() { zoom = 1; panX = 0; panY = 0; }
+function updateProgress(value) {
+  done = value;
+  try {
+    localStorage.setItem(key, JSON.stringify({done}));
+    storageFailed = false;
+  } catch { storageFailed = true; }
+  choose(currentId());
+}
+function render() {
+  const p = point();
+  const status = stateOf(selected);
+  const copy = language === 'en' ? p.en : p;
+  $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
+  $('pct').textContent = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:0}).format(done / total);
+  $('count').textContent = t('count',{n:done,total});
+  $('segments').setAttribute('aria-valuenow', done);
+  $('segments').replaceChildren(...points.map(({id}) => {
+    const bar = document.createElement('i');
+    if (id <= done) bar.className = 'filled';
+    return bar;
+  }));
+  [...$('list').children].forEach((b, i) => {
+    const id = i+1, state = stateOf(id);
+    b.className = 'row ' + state + (id === selected ? ' selected' : '');
+    b.setAttribute('aria-pressed', id === selected);
+    b.setAttribute('aria-label', pad(id) + ' ' + points[i].name + ', ' + t(state));
+    b.lastChild.textContent = state === 'done' ? '✓' : state === 'active' ? '●' : '·';
+    if (id === selected && matchMedia('(max-width:900px)').matches) {
+      $('list').scrollLeft += b.getBoundingClientRect().left - $('list').getBoundingClientRect().left - 40;
+    }
+  });
+  $('kicker').textContent = 'CHECKPOINT ' + pad(selected) + ' / ' + total;
+  $('name').textContent = p.name;
+  $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
+  $('badge').textContent = t(status); $('badge').className = status;
+  $('symbol').textContent = selected===1 ? 'TV · Malibu Club' : selected===total ? (language === 'en' ? '7 PM–6 AM' : '19.00–06.00') : t('wall') + ' ' + p.wall + ' · ' + t(p.control === 'páka' ? 'lever' : 'button') + ' ' + p.symbol;
+  for (const field of ['action','landmark','signal']) $(field).textContent = copy[field];
+  const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
+  $('gps').href = gps; $('fallback').href = gps;
+  $('video').href = 'https://www.youtube.com/watch?v=RQKhlKn6AEQ&t=' + p.seconds + 's';
+  const complete = $('complete');
+  complete.className = status === 'done' ? 'undo' : '';
+  complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');
+  $('storage').hidden = !storageFailed;
+  $('storage').textContent = storageFailed ? t('storage') : '';
+  $('detailTab').setAttribute('aria-pressed',mode==='detail'); $('routeTab').setAttribute('aria-pressed',mode==='route');
+  renderGallery(p);
+  updateMap();
+}
+points.forEach(p => {
+  const row = document.createElement('button');
+  row.innerHTML = '<span class="num"></span><span class="rowname"></span><span class="rowtail" aria-hidden="true"></span>';
+  row.children[0].textContent = pad(p.id); row.children[1].textContent = p.name;
+  row.onclick = () => choose(p.id); $('list').append(row);
+});
+$('complete').onclick = () => {
+  if (selected <= done) {
+    if (selected < done && !confirm(t('confirm',{n:selected}))) return;
+    updateProgress(selected - 1);
+  } else if (selected === done + 1) updateProgress(selected);
+  else choose(currentId());
+};
+window.addEventListener('storage', e => {
+  if (e.key !== key && e.key !== null) return;
+  const wasCurrent = selected === currentId();
+  done = readProgress();
+  if (wasCurrent) choose(currentId()); else render();
+});
+$('sources').onclick = () => $('dialog').showModal();
+$('close').onclick = () => $('dialog').close();
+$('dialog').onclick = e => { if (e.target === $('dialog') && e.clientX < $('dialog').getBoundingClientRect().left) $('dialog').close(); };
+function switchMode(next) { mode = next; resetView(); render(); }
+$('detailTab').onclick = () => switchMode('detail');
+$('routeTab').onclick = () => switchMode('route');
+
+const overview = QUEST.overview;
+function position(p) {
+  return [(p.x-overview.centerX)/overview.unitsPerPixel+overview.size/2,
+          (overview.centerY-p.y)/overview.unitsPerPixel+overview.size/2];
+}
+function updateMap() {
+  const isRoute = mode === 'route', p = point();
+  $('locator').hidden = isRoute;
+  const [locatorX,locatorY] = position(p);
+  $('locatorDot').style.left = locatorX/overview.size*100+'%';
+  $('locatorDot').style.top = locatorY/overview.size*100+'%';
+  const file = isRoute ? overview.photo : p.photo;
+  if ($('base').getAttribute('src') !== file) {
+    $('mapError').hidden = true; $('base').src = file;
+  }
+  $('base').alt = isRoute ? t('routeAlt') : t('detailAlt',{name:p.name});
+  $('coords').textContent = isRoute ? t('routeLabel') : '≈ X ' + p.x + '   Y ' + p.y;
+  $('coords').title = isRoute ? t('routeHint') : t('units',{source:p.coordSource});
+  const list = isRoute ? points : [p];
+  $('connections').replaceChildren();
+  if (isRoute) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    line.setAttribute('points',points.map(q=>position(q).join(',')).join(' '));
+    line.setAttribute('fill','none'); line.setAttribute('stroke','#9c335a'); line.setAttribute('stroke-width','2.3'); line.setAttribute('stroke-dasharray','6 4'); line.setAttribute('vector-effect','non-scaling-stroke');
+    $('connections').append(line);
+  }
+  $('markers').replaceChildren(...list.map(q => {
+    const marker = document.createElement(isRoute ? 'button' : 'span');
+    const [x,y] = isRoute ? position(q) : [640,416];
+    marker.className = 'pin ' + stateOf(q.id) + (q.id===selected ? ' chosen' : '') + (isRoute ? '' : ' detailpin');
+    marker.style.left = x+'px'; marker.style.top = y+'px';
+    marker.textContent = pad(q.id);
+    if (isRoute) {
+      marker.setAttribute('aria-label',t('openPoint',{n:q.id}) + ' · ' + q.name);
+      marker.title = q.name; marker.onclick = () => choose(q.id);
+    } else {
+      const label = document.createElement('span'); label.className = 'pinlabel'; label.textContent = q.name; marker.append(label);
+    }
+    return marker;
+  }));
+  paint();
+}
+$('base').onerror = () => { $('mapError').hidden = false; };
+$('base').onload = () => { $('mapError').hidden = true; };
+function paint() {
+  const w = map.clientWidth, h = map.clientHeight;
+  const route = mode === 'route';
+  const sw = route ? overview.size : 1280, sh = route ? overview.size : 832;
+  let cx = sw/2, cy = sh/2, fit = Math.max(w/sw,h/sh);
+  if (route) {
+    const xy = points.map(position), xs = xy.map(p=>p[0]), ys = xy.map(p=>p[1]);
+    const xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(...ys), ymax=Math.max(...ys);
+    cx=(xmin+xmax)/2; cy=(ymin+ymax)/2;
+    fit=Math.min((w-82)/(xmax-xmin),(h-56)/(ymax-ymin));
+  }
+  const scale = fit*zoom;
+  const clamp = (v,limit) => Math.max(-limit,Math.min(limit,v));
+  const boundX = route ? sw*scale/2 : Math.max(0,(sw*scale-w)/2);
+  const boundY = route ? sh*scale/2 : Math.max(0,(sh*scale-h)/2);
+  panX=clamp(panX,boundX); panY=clamp(panY,boundY);
+  Object.assign($('scene').style,{width:sw+'px',height:sh+'px',transform:'translate('+(w/2-cx*scale+panX)+'px,'+(h/2-cy*scale+panY)+'px) scale('+scale+')'});
+  $('scene').style.setProperty('--inv',1/scale);
+  $('plus').disabled=zoom>=8; $('minus').disabled=zoom<=1;
+}
+function changeZoom(factor) {
+  const next = Math.min(8,Math.max(1,zoom*factor));
+  panX *= next/zoom; panY *= next/zoom; zoom=next;
+  if (next === 1) resetView();
+  paint();
+}
+$('plus').onclick=()=>changeZoom(1.5); $('minus').onclick=()=>changeZoom(1/1.5);
+$('fit').onclick=()=>{resetView();paint();};
+map.addEventListener('wheel', e=>{e.preventDefault();changeZoom(e.deltaY<0?1.18:1/1.18);},{passive:false});
+let drag=null;
+map.onpointerdown=e=>{
+  if (e.button!==0 || e.target.closest('button,a')) return;
+  map.setPointerCapture(e.pointerId); drag=[e.clientX,e.clientY]; map.classList.add('drag');
+};
+map.onpointermove=e=>{
+  if (!drag) return;
+  panX+=e.clientX-drag[0]; panY+=e.clientY-drag[1]; drag=[e.clientX,e.clientY]; paint();
+};
+map.onlostpointercapture=()=>{drag=null;map.classList.remove('drag');};
+$('locator').onclick = () => switchMode('route');
+let galleryPoint = 0;
+let galleryLanguage;
+let shotIndex = 0;
+function renderGallery(p) {
+  if (galleryPoint === p.id && galleryLanguage === language) return;
+  galleryLanguage = language;
+  if ($('viewer').open) $('viewer').close();
+  if (galleryPoint !== p.id) document.querySelector('.landnotes').open = false;
+  galleryPoint = p.id;
+  $('towerCredit').hidden = p.id !== 1;
+  $('pictures').replaceChildren(...p.views.slice(1).map((view,i) => {
+    const card = document.createElement('button');
+    card.className = 'shot';
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.alt = ''; img.src = view.url;
+    img.onerror = () => {
+      const error = document.createElement('span');
+      error.className = 'badPhoto';
+      error.textContent = t('photoError');
+      img.replaceWith(error);
+    };
+    const label = document.createElement('b');
+    label.textContent = photoLabel(view);
+    card.append(img,label);
+    card.onclick = () => { showShot(i+1); $('viewer').showModal(); };
+    return card;
+  }));
+}
+$('gameMap').onclick = () => { showShot(0); $('viewer').showModal(); };
+function showShot(i) {
+  const p = point();
+  shotIndex = i;
+  const view = p.views[i];
+  $('viewTitle').textContent = p.name + ' · ' + photoLabel(view);
+  $('largeShot').alt = photoLabel(view) + ' · ' + p.name;
+  $('largeShot').src = view.url;
+  $('original').href = view.url;
+  $('backShot').disabled = i === 0;
+  $('nextShot').disabled = i === p.views.length-1;
+}
+$('backShot').onclick = () => showShot(shotIndex-1);
+$('nextShot').onclick = () => showShot(shotIndex+1);
+$('viewClose').onclick = () => $('viewer').close();
+$('viewer').onkeydown = e => {
+  if (e.key === 'ArrowLeft' && shotIndex > 0) {e.preventDefault();showShot(shotIndex-1);}
+  if (e.key === 'ArrowRight' && shotIndex < point().views.length-1) {e.preventDefault();showShot(shotIndex+1);}
+};
+new ResizeObserver(paint).observe(map);
+translateStatic();
+render();

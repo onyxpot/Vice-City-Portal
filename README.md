@@ -1,0 +1,9 @@
+# GTA VI – Vice City Portal Quest Guide
+
+**Original guide creator · JSpace**
+
+An interactive Czech and English guide to the 14 checkpoints of the Vice City Portal quest. Each stop includes a map, gameplay screenshots and activation instructions. Progress is saved in the player's browser.
+
+Map tiles © GTADB and contributors. The guide stitches and crops the tiles, converts them to WebP and adds checkpoint markers. [Map source](https://map.gtadb.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Gameplay imagery © Rockstar Games. Screenshot and walkthrough credits are listed under **Sources** in the guide.
