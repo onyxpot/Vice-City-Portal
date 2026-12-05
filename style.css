@@ -272,57 +272,48 @@ body {
 }
 
 #welcome {
-  width:min(60rem, calc(100% - clamp(16px,5vw,64px)));
+  width:min(80rem,calc(100% - clamp(20px,5vw,72px)));
   max-width:none; max-height:calc(100dvh - clamp(16px,5vh,48px)); margin:auto; padding:0;
-  overscroll-behavior:contain; border:1px solid #444851; border-radius:18px;
-  background:#1b1e24; box-shadow:0 24px 80px #0008;
+  border:3px solid transparent; border-radius:14px; overscroll-behavior:contain;
+  background:linear-gradient(115deg,#231e29,#181b23 65%) padding-box,
+    linear-gradient(125deg,#ec71ad,#ff98c2 19%,#94426b 48%,#c45d93 73%,#f887ba) border-box;
+  box-shadow:0 0 16px #f247953f,0 24px 80px #0008;
 }
-#welcome::backdrop {background:#080b12ba}
+#welcome::backdrop {background:#080b12cd}
 html:has(#welcome[open]) {overflow:hidden}
-.welcome-cover {
-  position:relative; isolation:isolate; display:flex; align-items:flex-end;
-  min-height:clamp(142px,31vw,300px); padding:clamp(15px,3vw,32px) clamp(20px,4vw,48px);
-  background-color:#253944;
+.welcome-card {
+  position:relative; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  grid-template-areas:"logo scene" "letter scene" "rules rules"; align-content:center;
+  column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
+  min-height:min(80svh,51rem);
 }
-#welcome[open] .welcome-cover::before {
-  content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(0deg,#1b1e24 0%,#1520298c 19%,transparent 64%),
-    url("maps/leonida-keys.webp") center 55% / cover no-repeat;
-}
-#welcome h2 {
-  max-width:80%; margin:0; outline:none; color:#fff6e8; text-wrap:balance;
-  font:italic 700 clamp(2.1rem,5vw,3.8rem)/1.04 Georgia,serif; letter-spacing:-.043em;
-  text-shadow:0 2px 6px #131c26aa;
-}
-#welcomeClose {
-  position:absolute; inset:12px 12px auto auto; width:44px; height:44px;
-  display:grid; place-items:center; background:#141a20b8; border:1px solid #ffffff54;
-  border-radius:50%; font-size:1.55rem; line-height:1;
-}
-.welcome-body {padding:clamp(18px,3.5vw,38px) clamp(20px,4vw,48px) clamp(22px,4vw,44px)}
-#welcome .welcome-lead {max-width:49ch;margin:0;color:#e0e1e4;font-size:clamp(1rem,1.8vw,1.17rem);line-height:1.55}
-.welcome-lead strong {color:#b0ead8}
-#welcome ul {
-  display:grid; gap:13px; margin:clamp(16px,3vw,24px) 0; padding:0; list-style:none;
-  color:#bfc3cc; font-size:.96rem; line-height:1.48;
-}
-#welcome li {position:relative;padding-inline-start:15px}
-#welcome li::before {content:"";position:absolute;inset:0.62em auto auto 1px;width:4px;height:4px;background:#d8939f;border-radius:50%}
-#welcome li strong {color:#f6edef;font-weight:650}
-#welcomeStart {min-height:44px;padding:8px 18px;background:var(--mint);color:#15231f;font-weight:650;border:0}
-#welcomeStart span {margin-inline-start:.45em}
-@media (min-width:760px) {
-  .welcome-body {display:grid;grid-template-columns:0.9fr 1.1fr;grid-template-rows:auto 1fr;align-items:start;gap:22px clamp(36px,5vw,66px)}
-  #welcome ul {grid-area:1 / 2 / span 2 / 3;margin:0}
-  #welcomeStart {justify-self:start}
-}
-@media (max-width:480px) {
-  #welcome[open] .welcome-cover::before {background-position:center,60% 56%}
-  #welcome ul {gap:10px}
-}
-@media (max-height:500px) and (orientation:landscape) {
-  .welcome-cover {min-height:100px;padding-block:12px}
-  .welcome-body {padding-block:14px}
+.welcome-logo {grid-area:logo;width:min(100%,25rem);height:auto;display:block;margin-left:-2%}
+.welcome-scene {grid-area:scene;margin:0;align-self:center}
+.welcome-scene img {display:block;width:100%;height:auto;border-radius:4px}
+.welcome-scene figcaption {margin-top:8px;color:#c1b9c4;font:.76rem/1.4 var(--mono)}
+.welcome-letter {grid-area:letter;margin-top:clamp(14px,2.4vh,30px)}
+#welcomeTitle {font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.05em;color:#fff4ed;outline:none;text-wrap:balance}
+.welcome-letter p {font-size:clamp(1rem,1.28vw,1.16rem);line-height:1.45;color:#e5e2e6;margin:13px 0 0;max-width:39ch}
+.welcome-letter .welcome-signal {margin-top:5px;color:#c9d4d0}
+.welcome-signal strong {color:#b0ebd8}
+#welcomeStart {display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:46px;margin:20px 0 0;padding:10px 20px;border:0;border-radius:8px;background:#a0e8d2;color:#132e27;font-weight:700}
+#welcomeStart span {font-size:1.2em;line-height:1}
+#welcomeClose {position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;background:transparent;border:0;color:#e0d6df;font-size:1.65rem;line-height:1}
+.welcome-rules {grid-area:rules;display:flex;flex-direction:column;gap:7px;margin:clamp(22px,4vh,45px) 0 0;padding:0;list-style:none;color:#bcb9c4;font-size:.92rem;line-height:1.45}
+.welcome-rules li {padding-inline-start:15px;position:relative;text-wrap:pretty}
+.welcome-rules li::before {content:"";position:absolute;inset:.6em auto auto 0;width:4px;height:4px;border-radius:50%;background:#c7779c}
+.welcome-rules b {color:#eee7ec;font-weight:625}
+@media (max-width:740px) {
+  #welcome {border-width:3px}
+  .welcome-card {grid-template-columns:1fr;grid-template-areas:"logo" "scene" "letter" "rules";min-height:0;padding:20px clamp(18px,6vw,40px) 28px}
+  .welcome-logo {width:clamp(135px,41vw,245px)}
+  .welcome-scene {margin-top:8px}
+  .welcome-scene img {max-height:23svh;object-fit:cover;object-position:center 27%}
+  .welcome-scene figcaption {font-size:.68rem;margin-top:5px}
+  .welcome-letter {margin-top:17px}
+  .welcome-letter p {margin-top:8px}
+  #welcomeStart {margin-top:13px}
+  .welcome-rules {margin-top:20px;gap:6px;font-size:.86rem}
 }
 footer.language-links {align-items:baseline;gap:0 12px;color:#8b919d;font-size:.79rem}
 footer.language-links :is(a,button) {display:inline-flex;align-items:center;min-height:28px;text-decoration:none}

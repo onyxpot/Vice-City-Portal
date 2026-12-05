@@ -372,12 +372,24 @@ $('welcomeAgain').onclick = () => {
   $('welcomeAgain').focus({preventScroll:true});
   showWelcome();
 };
-$('welcomeStart').onclick = $('welcomeClose').onclick = () => welcome.close();
+$('welcomeClose').onclick = () => welcome.close();
+$('welcomeStart').onclick = () => {
+  choose(1);
+  $('name').focus({preventScroll:true});
+  $('map').scrollIntoView({block:'center'});
+};
+function openWelcomeLink() {
+  if (location.hash !== '#welcome') return false;
+  history.replaceState(null, '', location.pathname + location.search + '#checkpoint-' + selected);
+  showWelcome();
+  try { localStorage.setItem(welcomeKey, 'seen'); } catch { /* Storage is optional. */ }
+  return true;
+}
 welcome.addEventListener('close', () => {
   if (document.activeElement === document.body) $('name').focus({preventScroll:true});
 });
 const linkedPoint = checkpointFromLink();
-if (!location.hash && selected === 1 && done === 0) {
+if (!openWelcomeLink() && !location.hash && selected === 1 && done === 0) {
   try {
     if (!localStorage.getItem(welcomeKey) && !localStorage.getItem(key)) {
       showWelcome();
@@ -387,6 +399,7 @@ if (!location.hash && selected === 1 && done === 0) {
 }
 if (linkedPoint) { selected = linkedPoint; mode = 'detail'; }
 window.addEventListener('hashchange', () => {
+  if (openWelcomeLink()) return;
   const id = checkpointFromLink();
   if (id) choose(id);
 });
