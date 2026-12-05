@@ -10,3 +10,6 @@ const stateOf = id => id <= done ? 'done' : id === done + 1 ? 'active' : 'pendin
 const video = document.querySelector('video');
 video.addEventListener('playing', () => window.guideStats?.event('video-play'), {once:true});
 video.addEventListener('ended', () => window.guideStats?.event('video-end'), {once:true});
+
+attachClipControls(video, document.querySelector('.clip-controls'),
+  [0, Number(video.dataset.arrival), Number(video.dataset.action)], selected);
