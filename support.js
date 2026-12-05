@@ -27,7 +27,7 @@
   link.className = 'support-link';
   link.textContent = fullLabel;
   link.title = url.hostname + url.pathname;
-  footer.insertBefore(link, footer.querySelector('small'));
+  footer.insertBefore(link, footer.querySelector('.footer-signature, small'));
 
   function trackLink(element, name) {
     element.addEventListener('click', () => window.guideStats?.event(name));
@@ -50,7 +50,7 @@
   heart.setAttribute('aria-hidden', 'true');
   invitation.prepend(heart);
   trackLink(invitation, 'kofi-heart-click');
-  if (byline) byline.append(invitation);
+  if (byline) byline.before(invitation);
   else articleHeader.append(invitation);
 
   const challengingSteps = new Set([6, 13, 14]);

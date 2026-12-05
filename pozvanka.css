@@ -80,7 +80,7 @@
  .shot img{height:10vh}
 }
 .guide-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
-.byline{font-size:.84rem;color:#a6aab4;white-space:nowrap}
+.byline{font-size:.84rem;color:#92949f;white-space:nowrap}
 .byline .author-contact{color:inherit;font-weight:500;text-decoration-color:#727887}
 .byline .author-contact:is(:hover,:focus-visible){color:#e3e5e9;text-decoration-color:currentColor}
 @media(max-width:680px){.byline{font-size:.76rem}}
@@ -221,13 +221,10 @@ body > header {
     #191b25;
   border-bottom-color:#39323e;
 }
+.guide-meta > .support-invitation {color:#c4b8c2;font-weight:500}
+.guide-meta > .support-invitation .support-heart {color:#d49aad;width:17px;height:17px}
 .guide-meta {align-items:center;margin-block-start:clamp(4px, .5vw, 6px)}
 .byline {display:inline-flex;align-items:center;gap:.32em}
-.byline .support-invitation {position:relative;margin-inline-start:.35em;padding-inline-start:.85em}
-.byline .support-invitation::before {
-  content:"";position:absolute;inset-inline-start:0;top:50%;
-  height:1em;border-inline-start:1px solid #49414a;transform:translateY(-50%);
-}
 @media (pointer:coarse) {
   .support-invitation {min-height:44px}
 }
@@ -548,10 +545,10 @@ html:has(#welcome[open]) {overflow:hidden}
 
 #welcomeGuide:not([hidden]) {
   display:inline-flex;align-items:center;gap:.45em;min-height:44px;
-  padding:0 .25em;background:transparent;border:0;color:#d0c8d0;font-size:.84rem;
-  text-decoration:underline;text-decoration-color:#776776;text-underline-offset:.25em;
+  padding:0;background:transparent;border:0;color:#fff1f4;font-size:.89rem;font-weight:650;
+  text-decoration:underline;text-decoration-color:#d989a4;text-underline-offset:.25em;
 }
-#welcomeGuide svg {flex:none;color:#d5aebd}
+#welcomeGuide svg {flex:none;color:#ffadc3}
 #welcomeGuide:is(:hover,:focus-visible) {color:#fff3ec}
 
 /* Dialogs use one optical center for their dismiss icon and hit area. */
@@ -603,6 +600,7 @@ dialog button.dismiss:is(:hover,:focus-visible) {color:#ffd4e1;background:#3a293
 footer.language-links {align-items:center;gap:4px 16px}
 footer.language-links #sources {padding:0;background:transparent;border:0;color:inherit;font:inherit}
 footer.language-links #language {width:auto;max-width:min(100%,12rem)}
+footer.language-links .footer-signature {margin-inline-start:auto;opacity:.72;object-fit:contain}
 footer.language-links noscript a {margin-inline-end:12px}
 @media (max-width:680px) {
   .summary>div:first-child {grid-column:1/-1}
@@ -626,8 +624,22 @@ footer.language-links noscript a {margin-inline-end:12px}
 #rideAddress strong,#rideAddress span {display:block}
 #rideAddress strong {color:#b4e5d7}
 
-.tower-print{padding:4px 5px 5px 4px;background:#0b0a10;clip-path:polygon(0 1.8%,99.6% 0,100% 97.6%,.5% 100%)}
-.tower-print img{border-radius:0;clip-path:polygon(0 1.7%,99.6% 0,100% 97.5%,.5% 100%)}
+.tower-print {
+  --frame: clamp(7px, 1vw, 14px);
+  --cut: polygon(0 3%, 99.3% 0, 100% 96.5%, .8% 100%);
+  padding: var(--frame) var(--frame) calc(var(--frame) * 1.2) calc(var(--frame) * .85);
+  background: #0b0a10;
+  clip-path: var(--cut);
+}
+.tower-window {overflow:hidden;clip-path:var(--cut)}
+.tower-print img {border-radius:0;transform-origin:62% 24%}
+@media (prefers-reduced-motion:no-preference) {
+  #welcome[open] .tower-window img {animation:tower-approach 4.8s ease-in-out both}
+}
+@keyframes tower-approach {
+  from {transform:scale(1)}
+  to {transform:scale(1.065)}
+}
 #welcomeClose{display:grid;place-items:center;padding:0}
 .welcome-scene img{object-position:center;aspect-ratio:1.55}
 @media(min-width:741px){.welcome-scene img{object-position:70% 50%}}
