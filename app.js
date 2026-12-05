@@ -57,6 +57,7 @@ $('language').onchange = () => {
   location.assign(GuideLanguages.url(target));
 };
 function choose(id, showDetail = true) {
+  $('welcome').hidden = true;
   if (id !== selected && $('videoDialog').open) $('videoDialog').close();
   if (id !== selected) {
     window.guideStats?.view(id, selected);
@@ -155,7 +156,7 @@ function render() {
   $('landmark').textContent = copy.landmark;
   renderGuidance(p, copy);
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
-  $('gps').href = gps; $('fallback').href = gps;
+  $('gps').href = gps;
   $('videoTime').textContent = Math.floor(p.clip.duration / 60) + ':' + pad(p.clip.duration % 60);
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
@@ -193,6 +194,10 @@ window.addEventListener('storage', e => {
   if (wasCurrent) choose(currentId()); else render();
 });
 $('sources').onclick = () => $('dialog').showModal();
+$('mapCredit').onclick = () => {
+  $('dialog').showModal();
+  $('tileCredit').focus();
+};
 $('close').onclick = () => $('dialog').close();
 $('dialog').onclick = e => { if (e.target === $('dialog') && e.clientX < $('dialog').getBoundingClientRect().left) $('dialog').close(); };
 function switchMode(next) {
@@ -314,7 +319,7 @@ function renderGallery(p) {
     return card;
   }));
 }
-$('gameMap').onclick = () => { showShot(0); $('viewer').showModal(); };
+$('fallback').onclick = $('gameMap').onclick = () => { showShot(0); $('viewer').showModal(); };
 function showShot(i) {
   window.guideStats?.event('photo-view', {checkpoint: selected, image: i + 1});
   const p = point();
@@ -323,7 +328,6 @@ function showShot(i) {
   $('viewTitle').textContent = p.name + ' · ' + photoLabel(view);
   $('largeShot').alt = photoLabel(view) + ' · ' + p.name;
   $('largeShot').src = view.url;
-  $('original').href = view.url;
   $('backShot').disabled = i === 0;
   $('nextShot').disabled = i === p.views.length-1;
 }
@@ -355,7 +359,26 @@ function checkpointFromLink() {
   const number = match ? Number(match[1]) : 0;
   return number >= 1 && number <= total ? number : null;
 }
+const welcome = $('welcome');
+const welcomeKey = 'vice-city-portal.welcome.v1';
+$('welcomeAgain').hidden = false;
+$('welcomeAgain').onclick = () => {
+  welcome.hidden = false;
+  $('welcomeTitle').focus();
+};
+$('welcomeStart').onclick = () => {
+  welcome.hidden = true;
+  $('name').focus();
+};
 const linkedPoint = checkpointFromLink();
+if (!location.hash && selected === 1 && done === 0) {
+  try {
+    if (!localStorage.getItem(welcomeKey) && !localStorage.getItem(key)) {
+      welcome.hidden = false;
+      localStorage.setItem(welcomeKey, 'seen');
+    }
+  } catch { welcome.hidden = false; }
+}
 if (linkedPoint) { selected = linkedPoint; mode = 'detail'; }
 window.addEventListener('hashchange', () => {
   const id = checkpointFromLink();
