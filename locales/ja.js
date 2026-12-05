@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "塔の最上部にある制御室でブレーカーを入れる。部屋の反対側にあるテレビの横のボタンを押す。",
+      "action": "塔の上の制御室でブレーカーを入れる。向かいのテレビの横にあるボタンを押す。",
       "landmark": "電波塔は Nifty Threads Island Wear の北東にある。",
       "signal": "テレビに Malibu Club のロゴが映り、初代 Vice City の効果音が鳴る。",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "チェックポイント",
   "guidance": {
-    "startRule": "ジェイソンで開始。ルートを終えるまでキャラ切り替えとファストトラベルは使わない。",
-    "startCue": "テレビに「Malibu Club」のロゴが映ったら、クエスト開始。",
+    "startRule": "最後までジェイソンのまま、ファストトラベルは使わない。",
+    "startCue": "テレビに「Malibu Club」のロゴが映ったらクエスト開始。",
     "once": "一度だけ操作して次へ進む。",
     "note": "メッセージは最後の変電所を終えた後に届く。",
     "reactorRule": "メッセージ受信後 · ジェイソン · ゲーム内時間19時～翌朝6時",

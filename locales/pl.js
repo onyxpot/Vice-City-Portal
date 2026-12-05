@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "Na szczycie wieży włącz bezpiecznik w sterowni. Następnie naciśnij przycisk obok telewizora na przeciwległej ścianie.",
+      "action": "W sterowni na szczycie wieży włącz bezpiecznik. Naprzeciwko naciśnij przycisk przy telewizorze.",
       "landmark": "Wieża radiowa stoi na północny wschód od Nifty Threads Island Wear.",
       "signal": "Na ekranie pojawia się logo Malibu Club i słychać dźwięk z oryginalnego Vice City.",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Punkty trasy",
   "guidance": {
-    "startRule": "Graj Jasonem. Na całej trasie unikaj zmiany postaci i szybkiej podróży.",
-    "startCue": "Gdy na telewizorze pojawi się logo Malibu Club, zadanie jest aktywne.",
+    "startRule": "Całą trasę pokonaj Jasonem, bez szybkiej podróży.",
+    "startCue": "Logo Malibu Club na telewizorze oznacza, że zadanie trwa.",
     "once": "Aktywuj przełącznik raz i jedź dalej.",
     "note": "SMS przyjdzie po ostatniej podstacji.",
     "reactorRule": "Po SMS-ie · Jason · 19:00–06:00 czasu gry",

@@ -27,7 +27,7 @@ const GUIDE_LOCALE = {
   "captions": {},
   "points": [
     {
-      "action": "Switch on the breaker in the control room at the top of the tower. Then press the button by the TV across the room.",
+      "action": "Switch on the breaker at the top of the tower. Press the button by the TV across the room.",
       "signal": "The TV shows the Malibu Club logo and plays a sound from the original Vice City.",
       "landmark": "The radio tower is northeast of Nifty Threads Island Wear.",
       "location": "Badger R&D Radio Tower"
@@ -113,8 +113,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Checkpoints",
   "guidance": {
-    "startRule": "Play as Jason. Stay with him and avoid fast travel for the whole route.",
-    "startCue": "When the Malibu Club logo appears on the TV, the quest is active.",
+    "startRule": "Stay with Jason for the whole route. No fast travel.",
+    "startCue": "The Malibu Club logo on the TV means the quest is active.",
     "once": "Activate the control once and move on.",
     "note": "The text arrives after the final substation.",
     "reactorRule": "After the text · Jason · 7 PM–6 AM in-game",

@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "到塔頂的控制室合上斷路器，再按房間對面電視旁的按鈕。",
+      "action": "在塔頂控制室合上斷路器，再按對面電視旁的按鈕。",
       "landmark": "無線電塔在 Nifty Threads Island Wear 東北方。",
       "signal": "電視上出現 Malibu Club 的標誌，同時響起原版 Vice City 的音效。",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "檢查點",
   "guidance": {
-    "startRule": "用傑森完成整條路線。途中不要切換角色或使用快速旅行。",
-    "startCue": "電視上出現 Malibu Club 標誌，就表示任務已啟動。",
+    "startRule": "全程使用傑森，不要快速旅行。",
+    "startCue": "電視上出現 Malibu Club 標誌，任務就開始了。",
     "once": "操作一次即可前往下一站。",
     "note": "完成最後一座變電站後才會收到簡訊。",
     "reactorRule": "收到簡訊後 · 傑森 · 遊戲時間 19:00 至次日 06:00",

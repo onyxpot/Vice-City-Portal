@@ -141,10 +141,22 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
 .step-guide {margin:0 16px 10px}
 .step-guide p {margin:0}
 .step-guide .guide-action {font-size:1.04rem;line-height:1.4;margin:4px 0}
-.step-guide .guide-rule, .step-guide #symbol {color:#ffd0d9;font-weight:650;font-size:.9rem}
+.step-guide .guide-rule {color:#c3c6ce;font-size:.87rem}
+.step-guide #symbol {color:#ffd0d9;font-size:.9rem;font-weight:650}
 .step-guide #symbol {font-family:var(--mono)}
 .step-guide .guide-signal, .step-guide .guide-note {font-size:.9rem;line-height:1.4;color:#c7ced5}
-.step-guide .important {margin-top:5px;border-inline-start:3px solid var(--mint);padding:5px 9px;background:#202d2c;color:var(--text)}
+.step-guide .important {position:relative;margin-top:6px;padding:2px 0 2px 26px;color:#dcdfdf}
+.step-guide .important::before {
+  content:"";position:absolute;inset-inline-start:0;top:.23em;width:18px;height:18px;
+  background:var(--mint);mask:var(--cue-icon) center / contain no-repeat;
+}
+.step-guide[data-cue="tv"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2' y='6' width='20' height='14' rx='3'/%3E%3Cpath d='m8 2 4 4 4-4M7 22h10'/%3E%3C/svg%3E")}
+.step-guide[data-cue="sms"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-6 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M7 8h10M7 12h6'/%3E%3C/svg%3E")}
+.step-guide[data-cue="portal"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M7 3h13v18H7M2 12h12m-5-5 5 5-5 5'/%3E%3C/svg%3E")}
+.step-position {display:grid;justify-items:end;align-content:center;gap:3px;flex-shrink:0}
+.step-position .kicker {color:#d1d3da;letter-spacing:.02em}
+.step-position #badge {padding:0;border:0;border-radius:0;background:transparent;font-size:.75rem}
+.detailhead {gap:8px}
 .step-guide strong {color:#a4ead6;display:inline-block}
 .guide-note summary {cursor:pointer;width:fit-content}
 .guide-note p {padding:4px 0 0 1em}

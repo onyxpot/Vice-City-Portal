@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "En haut de la tour, réarme le disjoncteur de la salle de contrôle. Appuie ensuite sur le bouton près du téléviseur, sur le mur d’en face.",
+      "action": "En haut de la tour, enclenche le disjoncteur. En face, appuie sur le bouton près de la télé.",
       "landmark": "La tour radio se trouve au nord-est de Nifty Threads Island Wear.",
       "signal": "Le téléviseur affiche le logo du Malibu Club et joue un son du premier Vice City.",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Étapes",
   "guidance": {
-    "startRule": "Joue avec Jason. Garde ce personnage et évite le voyage rapide sur tout le trajet.",
-    "startCue": "Quand le logo du Malibu Club apparaît sur la télé, la quête est active.",
+    "startRule": "Garde Jason pendant tout le trajet. Évite le voyage rapide.",
+    "startCue": "Le logo du Malibu Club sur la télé confirme le début de la quête.",
     "once": "Actionne la commande une fois et continue.",
     "note": "Le SMS arrive après le dernier poste.",
     "reactorRule": "Après le SMS · Jason · 19 h–6 h en jeu",

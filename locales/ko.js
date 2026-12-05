@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "탑 꼭대기 제어실에서 차단기를 올린 뒤 맞은편 벽의 TV 옆 버튼을 누르세요.",
+      "action": "탑 꼭대기 제어실에서 차단기를 올리세요. 맞은편 TV 옆 버튼을 누르세요.",
       "landmark": "전파탑은 Nifty Threads Island Wear 북동쪽에 있습니다.",
       "signal": "TV에 Malibu Club 로고가 뜨고 원작 Vice City의 효과음이 들립니다.",
       "location": "Badger R&D Radio Tower"
@@ -123,7 +123,7 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "체크포인트",
   "guidance": {
-    "startRule": "제이슨으로 플레이하세요. 경로를 끝낼 때까지 캐릭터 전환과 빠른 이동은 피하세요.",
+    "startRule": "끝까지 제이슨으로 플레이하세요. 빠른 이동은 피하세요.",
     "startCue": "TV에 Malibu Club 로고가 뜨면 퀘스트가 시작된 거예요.",
     "once": "한 번만 작동시키고 다음 지점으로 가세요.",
     "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",

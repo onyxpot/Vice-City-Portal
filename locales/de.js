@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "Schalte oben im Turm den Sicherungsautomaten im Kontrollraum ein. Drücke dann die Taste am Fernseher auf der gegenüberliegenden Seite.",
+      "action": "Schalte oben im Kontrollraum die Sicherung ein. Drücke gegenüber den Knopf am Fernseher.",
       "landmark": "Der Funkturm steht nordöstlich von Nifty Threads Island Wear.",
       "signal": "Der Fernseher zeigt das Malibu-Club-Logo. Ein Sound aus dem ursprünglichen Vice City ertönt.",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Stationen",
   "guidance": {
-    "startRule": "Spiele als Jason. Vermeide auf der gesamten Route Charakterwechsel und Schnellreisen.",
-    "startCue": "Sobald das Malibu Club-Logo auf dem Fernseher erscheint, ist die Quest aktiv.",
+    "startRule": "Bleib die ganze Route über bei Jason. Keine Schnellreise.",
+    "startCue": "Das Malibu Club-Logo auf dem Fernseher zeigt, dass die Quest läuft.",
     "once": "Betätige den Schalter einmal und fahr weiter.",
     "note": "Die SMS kommt nach dem letzten Umspannwerk.",
     "reactorRule": "Nach der SMS · Jason · 19–6 Uhr Spielzeit",

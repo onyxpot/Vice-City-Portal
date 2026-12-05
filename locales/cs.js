@@ -27,7 +27,7 @@ const GUIDE_LOCALE = {
   "captions": {},
   "points": [
     {
-      "action": "Ve velínu na vrcholu věže zapni jistič. Pak stiskni tlačítko u televize na protější straně místnosti.",
+      "action": "Ve velínu nahoře zapni jistič. Naproti stiskni tlačítko u TV.",
       "signal": "Na televizi se objeví logo Malibu Club a zazní zvuk z původního Vice City.",
       "landmark": "Telekomunikační věž severovýchodně od Nifty Threads Island Wear.",
       "location": "Badger R&D Radio Tower"
@@ -113,8 +113,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Checkpointy",
   "guidance": {
-    "startRule": "Hraj za Jasona. Po celou trasu nepřepínej postavu ani nepoužívej rychlé cestování.",
-    "startCue": "Jakmile na TV uvidíš logo Malibu Club, quest je aktivní.",
+    "startRule": "Celou trasu hraj za Jasona. Bez rychlého cestování.",
+    "startCue": "Logo Malibu Club na TV znamená, že quest běží.",
     "once": "Po jedné aktivaci pokračuj.",
     "note": "SMS přijde až po poslední rozvodně.",
     "reactorRule": "Po SMS · Jason · 19.00–06.00 herního času",

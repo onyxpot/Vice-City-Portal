@@ -86,6 +86,7 @@ function renderGuidance(p, copy) {
   const last = p.id === total;
   const sms = p.id === total - 1;
   const note = p.id > 2 && !sms && !last;
+  document.querySelector('.step-guide').dataset.cue = first ? 'tv' : sms ? 'sms' : last ? 'portal' : '';
   const rule = $('rule');
   rule.hidden = !first && !last;
   rule.textContent = first ? startRule : last ? reactorRule : '';
@@ -132,7 +133,7 @@ function render() {
       $('list').scrollLeft += b.getBoundingClientRect().left - $('list').getBoundingClientRect().left - 40;
     }
   });
-  $('kicker').textContent = GUIDE_LOCALE.checkpoint + ' · ' + pad(selected) + ' / ' + total;
+  $('kicker').textContent = pad(selected) + ' / ' + total;
   $('name').textContent = p.name;
   $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
   $('badge').textContent = t(status); $('badge').className = status;

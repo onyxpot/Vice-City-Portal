@@ -37,7 +37,7 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "In cima alla torre, attiva l’interruttore generale nella sala di controllo. Premi il pulsante accanto alla TV sulla parete opposta.",
+      "action": "In cima alla torre, attiva l’interruttore nel quadro elettrico. Premi il pulsante accanto alla TV di fronte.",
       "landmark": "La torre radio è a nord-est di Nifty Threads Island Wear.",
       "signal": "La TV mostra il logo del Malibu Club e riproduce un suono del primo Vice City.",
       "location": "Badger R&D Radio Tower"
@@ -123,8 +123,8 @@ const GUIDE_LOCALE = {
   ],
   "checkpoint": "Tappe",
   "guidance": {
-    "startRule": "Gioca con Jason. Per tutto il percorso evita di cambiare personaggio o usare il viaggio rapido.",
-    "startCue": "Quando sulla TV appare il logo del Malibu Club, la missione è attiva.",
+    "startRule": "Usa Jason per tutto il percorso, senza viaggio rapido.",
+    "startCue": "Il logo del Malibu Club sulla TV indica che la missione è attiva.",
     "once": "Aziona il comando una volta e prosegui.",
     "note": "L’SMS arriva dopo l’ultima sottostazione.",
     "reactorRule": "Dopo l’SMS · Jason · 19:00–06:00 nel gioco",
