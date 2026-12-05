@@ -138,7 +138,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "From Key Lento, cross Abismo Key to Sherwin Boatworks. From the car park, walk through the open gate towards the water. A Maverick can spawn at the end of the dock."
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -146,19 +146,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "Find the Aichi outdoor gym on the waterfront in north Washington Beach. Walk two buildings south to Crimson Palms. Take the elevator to the roof and check for a helicopter."
+      "Look for Crimson Palms in north Washington Beach, two buildings south of the Aichi outdoor gym."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "From Port Gellhorn, head to Wild Hog Airfield. The pad is on the east side, about halfway along the runway."
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "East of Hamlet, look for the compound between two roads. The gate may be guarded. Climb the chain-link fence at the side and walk to the helipad."
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Head to Henry J Edwards Airport in Watson Bay. Find the warehouse just west of the airport and check the water beside it for a Sea Sparrow."
+      ""
     ]
   }
 };

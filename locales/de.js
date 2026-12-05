@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "Fahr von Key Lento über Abismo Key zu Sherwin Boatworks. Geh vom Parkplatz durch das offene Tor zum Wasser. Am Ende des Stegs steht manchmal ein Maverick."
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "Such im Norden von Washington Beach das Aichi-Freiluftstudio am Wasser. Zwei Häuser weiter südlich liegt Crimson Palms. Fahr dort mit dem Aufzug aufs Dach. Mit etwas Glück steht dort ein Helikopter."
+      "Crimson Palms liegt im Norden von Washington Beach, zwei Gebäude südlich des Aichi-Freiluftstudios."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "Fahr von Port Gellhorn zum Wild Hog Airfield. Etwa auf halber Länge der Startbahn liegt östlich der Landeplatz."
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "Östlich von Hamlet liegt ein Gelände zwischen zwei Straßen. Am Tor können Wachen stehen. Klettere an der Seite über den Maschendrahtzaun und geh zum Landeplatz."
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Fahr zum Henry J Edwards Airport in Watson Bay. Gleich westlich des Flughafens steht eine Lagerhalle. Auf der Wasserseite kann ein Sea Sparrow liegen."
+      ""
     ]
   }
 };

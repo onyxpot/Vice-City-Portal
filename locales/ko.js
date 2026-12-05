@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "Key Lento에서 Abismo Key를 지나 Sherwin Boatworks로 가. 주차장에서 열린 문을 지나 물가로 나가면 부두 끝에 Maverick이 있을 때가 있어."
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "워싱턴 비치 북쪽 물가에서 Aichi 야외 체육관을 찾아. 거기서 남쪽으로 두 번째 건물이 Crimson Palms야. 엘리베이터를 타고 옥상에 올라가면 헬기가 있는지 확인할 수 있어."
+      "워싱턴 비치 북쪽, Aichi 야외 헬스장에서 남쪽으로 두 번째 건물이 Crimson Palms다."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "Port Gellhorn에서 Wild Hog 비행장으로 가. 활주로 중간쯤 동쪽에 헬기장이 있어."
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "Hamlet 동쪽에서 두 도로 사이의 울타리 친 부지를 찾자. 정문에는 경비원이 있을 수 있다. 옆쪽 철망을 넘어 헬기장으로 가자."
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson Bay의 Henry J Edwards 공항으로 가자. 공항 바로 서쪽에 창고가 있다. 창고 옆 물가에 Sea Sparrow가 떠 있을 수 있다."
+      ""
     ]
   }
 };

@@ -20,6 +20,8 @@ The checkpoint clips are excerpts from [HelloItsVG’s Vice City Portal walkthro
 
 The share image pairs the [Vice City wordmark](https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_Vice_City_logo.svg) by Rockstar Games with the GTA VI artwork and JSpace signature from the guide’s first cover.
 
+Crimson Palms street access: the pink line traces the street-side curved driveway on the GTADB day tile, not surveyed door or elevator coordinates. The lobby still is from [Hritwik Raj’s in-game walkthrough](https://thebasedotaku.com/guides/gta-6-sniper-meme-easter-egg-guide/). The [DPJ approach and elevator sequence, 3:21–3:41](https://heisthomie.com/gems/tp-internal-affairs-ff-sr-unique-sniper-rifle-a-00fe68) supplies the glass entrance photo at 3:25 and shows the ROOF selection.
+
 ## Private usage statistics
 
 The guide supports an owner-managed Umami Cloud website. To enable it, copy the public website ID and script URL from the website's tracking code into `telemetry.js` and deploy. Leave the Umami share URL disabled to keep the reports private. An empty website ID disables collection.

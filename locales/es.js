@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "Desde Key Lento, cruza Abismo Key hasta Sherwin Boatworks. Desde el aparcamiento, pasa por la verja abierta hacia el agua. Al final del muelle a veces hay un Maverick."
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "Busca el gimnasio al aire libre de Aichi junto al agua, al norte de Washington Beach. Dos edificios más al sur está Crimson Palms. Sube en ascensor a la azotea. Puede haber un helicóptero."
+      "Busca Crimson Palms al norte de Washington Beach, dos edificios al sur del gimnasio al aire libre de Aichi."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "Desde Port Gellhorn, ve al aeródromo Wild Hog. A media pista, en el lado este, está el helipuerto."
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "Al este de Hamlet, busca el recinto entre dos carreteras. Puede haber guardias en la entrada. Salta la valla metálica por un lateral y ve hasta el helipuerto."
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Ve al aeropuerto Henry J Edwards, en Watson Bay. Busca el almacén que hay justo al oeste del aeropuerto. El Sea Sparrow puede estar en el agua junto al almacén."
+      ""
     ]
   }
 };

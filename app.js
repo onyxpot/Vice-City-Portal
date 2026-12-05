@@ -174,11 +174,15 @@ function renderRideMap(wide) {
   marker.hidden = stepLabel.hidden = !wide;
   $('rideMap').setAttribute('aria-labelledby', wide ? 'ridePlace rideMapStep' : 'ridePlace');
 
+  const showApproach = !wide && region === 'isle';
+  $('rideApproachKey').hidden = !showApproach;
   if (!wide) {
-    photo.src = 'maps/ride-' + region + '.webp';
+    photo.src = showApproach ? 'maps/ride-isle-approach.webp' : 'maps/ride-' + region + '.webp';
     photo.style.width = '100%';
     photo.style.left = photo.style.top = '0';
-    aircraft.style.left = aircraft.style.top = '50%';
+    // The street detail is cropped from (225,153) to (450,278); the roof was at (360,200).
+    aircraft.style.left = showApproach ? '60%' : '50%';
+    aircraft.style.top = showApproach ? '37.6%' : '50%';
     return;
   }
 
@@ -227,6 +231,9 @@ if (rideHint) {
   };
   $('rideReveal').onclick = () => {
     renderRideMap(false);
+    if (GUIDE_LOCALE.points[selected - 1].ride === 'isle' && !$('rideWalk').hasChildNodes()) {
+      $('rideWalk').append($('crimsonWalk').content.cloneNode(true));
+    }
     $('rideChoice').hidden = true;
     $('rideAddress').hidden = false;
     $('rideAddress').focus({preventScroll:true});
@@ -264,6 +271,7 @@ function render() {
   $('badge').textContent = t(status); $('badge').className = status;
   $('landmark').textContent = copy.landmark;
   if (rideHint && rideHint.dataset.step !== String(p.id)) {
+    $('rideWalk').replaceChildren();
     const [place, directions] = GUIDE_LOCALE.rides[copy.ride];
     $('ridePlace').textContent = place;
     $('rideDirections').textContent = directions;

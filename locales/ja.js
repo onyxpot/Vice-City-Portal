@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "Key Lento から Abismo Key を通って Sherwin Boatworks へ。駐車場から開いた門を抜けて水辺に出ると、桟橋の先に Maverick がいることがある。"
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "ワシントンビーチ北部の水辺で、Aichi の屋外ジムを探そう。そこから南へ2軒目の Crimson Palms に入り、エレベーターで屋上へ。ヘリが停まっていることがある。"
+      "ワシントンビーチ北部、Aichi の屋外ジムから南へ2棟目が Crimson Palms。"
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "Port Gellhorn から Wild Hog 飛行場へ。滑走路の中ほど、東側にヘリポートがある。"
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "Hamletの東で、2本の道路に挟まれた敷地を探そう。正門には警備員がいることがある。脇の金網をよじ登り、ヘリポートへ。"
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson BayのHenry J Edwards空港へ。空港のすぐ西にある倉庫に向かおう。その脇の水面にSea Sparrowが浮かんでいることがある。"
+      ""
     ]
   }
 };

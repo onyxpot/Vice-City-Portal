@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "Из Key Lento езжай через Abismo Key к Sherwin Boatworks. С парковки пройди через открытые ворота к воде. В конце причала иногда стоит Maverick."
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "На севере Washington Beach найди у воды открытую спортплощадку Aichi. Через два здания к югу от неё — Crimson Palms. Поднимись на лифте на крышу и посмотри, есть ли там вертолёт."
+      "Ищи Crimson Palms на севере Washington Beach, в двух зданиях к югу от открытой спортплощадки Aichi."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "Из Port Gellhorn езжай на аэродром Wild Hog. Площадка находится с восточной стороны примерно посередине полосы."
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "К востоку от Хэмлета найди огороженную площадку между двумя дорогами. У ворот может быть охрана. Перелезь через сетчатый забор сбоку и пройди к вертолётной площадке."
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Езжай к аэропорту Henry J Edwards в Уотсон-Бэй. Сразу к западу от аэропорта стоит склад. Ищи Sea Sparrow на воде рядом со складом."
+      ""
     ]
   }
 };

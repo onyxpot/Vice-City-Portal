@@ -648,3 +648,11 @@ body:has(#stopOverview[open]) {overflow:hidden}
   .layout aside #list {min-width:0;grid-column:1;grid-row:1}
   #allStops {min-height:44px;line-height:1.16}
 }
+
+#rideApproachKey {color:#ffd4df;font-size:.81rem;margin:3px 4px 0}
+#rideApproachKey::before {content:"";display:inline-block;width:1.6em;height:3px;background:#ffabc0;vertical-align:middle;margin-inline-end:.45em}
+.crimson-walk {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:42rem;margin-top:8px}
+.crimson-walk figure {margin:0;min-width:0}
+.crimson-walk img {display:block;width:100%;height:auto}
+.crimson-walk figcaption {padding-top:5px;font-size:.87rem;line-height:1.4}
+.crimson-credit {display:block;margin-top:6px;color:var(--muted);font-size:.68rem}

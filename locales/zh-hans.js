@@ -148,7 +148,7 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": [
       "Southwind · Goose Key",
-      "从 Key Lento 经 Abismo Key 前往 Sherwin Boatworks。从停车场穿过敞开的大门走向水边，码头尽头有时会停着一架 Maverick。"
+      ""
     ],
     "city": [
       "Maven Residences · Downtown",
@@ -156,19 +156,19 @@ const GUIDE_LOCALE = {
     ],
     "isle": [
       "Washington Beach · Crimson Palms",
-      "在华盛顿海滩北部的水边找到 Aichi 露天健身房。往南数第二栋就是 Crimson Palms。进去坐电梯到楼顶，那里有时会停着直升机。"
+      "Crimson Palms 位于华盛顿海滩北部，从 Aichi 露天健身房往南数第二栋就是。"
     ],
     "gellhorn": [
       "Wild Hog Airfield",
-      "从 Port Gellhorn 前往 Wild Hog 机场。停机坪在跑道中段的东侧。"
+      ""
     ],
     "hamlet": [
       "Hamlet",
-      "在 Hamlet 东边找到两条路之间的围场。门口可能有守卫，从侧面翻过铁丝网，再走到停机坪。"
+      ""
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "前往 Watson Bay 的 Henry J Edwards 机场。机场西边紧挨着一座仓库，看看仓库旁的水面，那里有时会停着一架 Sea Sparrow。"
+      ""
     ]
   }
 };
