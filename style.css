@@ -212,3 +212,23 @@ body > header {
 @media (pointer:coarse) {
   .support-invitation {min-height:44px}
 }
+
+/* Coastal dusk stays in the margins around the guide. */
+body {
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 0% 6%, #163039, transparent 53%),
+    radial-gradient(ellipse at 100% 1%, #342535, transparent 52%);
+  background-repeat:no-repeat;
+  background-size:100% 32rem;
+}
+@media (min-width:901px) {
+  body {
+    background-image:
+      linear-gradient(to bottom, transparent 58%, var(--bg)),
+      linear-gradient(to right, #10121748, #101217dc 23%, #101217f2 51%, #101217d6 78%, #10121755),
+      url("coastal-dusk.webp");
+    background-size:100% 56.25vw;
+  }
+}
