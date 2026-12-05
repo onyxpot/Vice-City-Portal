@@ -62,6 +62,9 @@ function choose(id, showDetail = true) {
     window.guideStats?.view(id, selected);
   }
   selected = id;
+  if (checkpointFromLink() && checkpointFromLink() !== id) {
+    history.replaceState(null, '', location.pathname + location.search + '#checkpoint-' + id);
+  }
   if (showDetail) mode = 'detail';
   resetView();
   render();
@@ -296,5 +299,16 @@ try {
     expandLandmarks = restored.landmarks === true;
   }
 } catch { /* Use the current checkpoint on a fresh visit. */ }
+function checkpointFromLink() {
+  const match = /^#checkpoint-(\d+)$/.exec(location.hash);
+  const number = match ? Number(match[1]) : 0;
+  return number >= 1 && number <= total ? number : null;
+}
+const linkedPoint = checkpointFromLink();
+if (linkedPoint) { selected = linkedPoint; mode = 'detail'; }
+window.addEventListener('hashchange', () => {
+  const id = checkpointFromLink();
+  if (id) choose(id);
+});
 render();
 document.querySelector('.landnotes').open = expandLandmarks;
