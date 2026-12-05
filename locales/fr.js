@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Commence à Badger Tower. Quand le logo du Malibu Club apparaît sur le téléviseur, valide cette étape pour ouvrir la suivante.",
   "messages": {
     "done": "Terminée",
     "active": "En cours",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Étapes"
+  "checkpoint": "Étapes",
+  "guidance": {
+    "startRule": "Joue avec Jason. Garde ce personnage et évite le voyage rapide sur tout le trajet.",
+    "startCue": "Quand le logo du Malibu Club apparaît sur la télé, la quête est active.",
+    "once": "Actionne la commande une fois et continue.",
+    "note": "Le SMS arrive après le dernier poste.",
+    "reactorRule": "Après le SMS · Jason · 19 h–6 h en jeu",
+    "reactorAction": "Actionne le levier à gauche des portes de Reactor 2 et traverse le portail violet."
+  }
 };

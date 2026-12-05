@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Badger Tower에서 시작하세요. TV에 Malibu Club 로고가 뜨면 이 지점을 완료로 표시해 다음 지점을 여세요.",
   "messages": {
     "done": "완료",
     "active": "진행 중",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "체크포인트"
+  "checkpoint": "체크포인트",
+  "guidance": {
+    "startRule": "제이슨으로 플레이하세요. 경로를 끝낼 때까지 캐릭터 전환과 빠른 이동은 피하세요.",
+    "startCue": "TV에 Malibu Club 로고가 뜨면 퀘스트가 시작된 거예요.",
+    "once": "한 번만 작동시키고 다음 지점으로 가세요.",
+    "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",
+    "reactorRule": "문자 수신 후 · 제이슨 · 게임 시간 19시~다음 날 6시",
+    "reactorAction": "Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요."
+  }
 };

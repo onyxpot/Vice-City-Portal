@@ -80,6 +80,35 @@ function updateProgress(value) {
   } catch { storageFailed = true; }
   choose(currentId());
 }
+function renderGuidance(p, copy) {
+  const {startRule, startCue, reactorRule, reactorAction} = GUIDE_LOCALE.guidance;
+  const first = p.id === 1;
+  const last = p.id === total;
+  const sms = p.id === total - 1;
+  const note = p.id > 2 && !sms && !last;
+  const rule = $('rule');
+  rule.hidden = !first && !last;
+  rule.textContent = first ? startRule : last ? reactorRule : '';
+  const symbol = $('symbol');
+  symbol.hidden = first || last;
+  symbol.textContent = symbol.hidden ? '' : t('wall') + ' ' + p.wall + ' · ' + t(p.control === 'páka' ? 'lever' : 'button') + ' ' + p.symbol;
+  $('action').textContent = last ? reactorAction : copy.action;
+  const signal = $('signal');
+  signal.hidden = note;
+  signal.classList.toggle('important', first || sms || last);
+  signal.textContent = first ? startCue : copy.signal;
+  const emphasis = first ? 'Malibu Club' : sms ? 'U-235 REACTOR2 19-06' : '';
+  if (emphasis && signal.textContent.includes(emphasis)) {
+    const [before, after] = signal.textContent.split(emphasis);
+    const strong = document.createElement('strong');
+    strong.textContent = emphasis;
+    signal.replaceChildren(before, strong, after);
+  }
+  const details = $('controlNote');
+  if (details.dataset.step !== String(p.id)) details.open = false;
+  details.dataset.step = p.id;
+  details.hidden = !note;
+}
 function render() {
   const p = point();
   const status = stateOf(selected);
@@ -107,10 +136,8 @@ function render() {
   $('name').textContent = p.name;
   $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
   $('badge').textContent = t(status); $('badge').className = status;
-  $('symbol').textContent = selected===1 ? 'TV · Malibu Club' : selected===total ? (language === 'en' ? '7 PM–6 AM' : '19.00–06.00') : t('wall') + ' ' + p.wall + ' · ' + t(p.control === 'páka' ? 'lever' : 'button') + ' ' + p.symbol;
-  for (const field of ['action','landmark']) $(field).textContent = copy[field];
-  document.querySelector('.card.detail').classList.toggle('at-start', selected === 1);
-  $('signal').textContent = copy.signal;
+  $('landmark').textContent = copy.landmark;
+  renderGuidance(p, copy);
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
   $('gps').href = gps; $('fallback').href = gps;
   $('videoTime').textContent = Math.floor(p.clip.duration / 60) + ':' + pad(p.clip.duration % 60);
@@ -130,11 +157,17 @@ points.forEach(p => {
   row.onclick = () => choose(p.id); $('list').append(row);
 });
 $('complete').onclick = () => {
+  const previous = selected;
   if (selected <= done) {
     if (selected < done && !confirm(t('confirm',{n:selected}))) return;
     updateProgress(selected - 1);
   } else if (selected === done + 1) updateProgress(selected);
   else choose(currentId());
+  if (selected !== previous) {
+    const heading = $('name');
+    heading.focus({preventScroll:true});
+    if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView({block:'start'});
+  }
 };
 window.addEventListener('storage', e => {
   if (e.key !== key && e.key !== null) return;

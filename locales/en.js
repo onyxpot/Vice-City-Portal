@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Start at Badger Tower. When the Malibu Club logo appears on the TV, mark this stop complete to open the next one.",
   "messages": {
     "done": "Completed",
     "active": "Current",
@@ -112,5 +111,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Checkpoints"
+  "checkpoint": "Checkpoints",
+  "guidance": {
+    "startRule": "Play as Jason. Stay with him and avoid fast travel for the whole route.",
+    "startCue": "When the Malibu Club logo appears on the TV, the quest is active.",
+    "once": "Activate the control once and move on.",
+    "note": "The text arrives after the final substation.",
+    "reactorRule": "After the text · Jason · 7 PM–6 AM in-game",
+    "reactorAction": "Pull the lever to the left of the Reactor 2 doors and step through the purple portal."
+  }
 };

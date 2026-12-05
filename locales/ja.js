@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "まずは Badger Tower へ。テレビに Malibu Club のロゴが映ったら、この地点を完了にすると次の地点が開きます。",
   "messages": {
     "done": "完了",
     "active": "進行中",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "チェックポイント"
+  "checkpoint": "チェックポイント",
+  "guidance": {
+    "startRule": "ジェイソンで開始。ルートを終えるまでキャラ切り替えとファストトラベルは使わない。",
+    "startCue": "テレビに「Malibu Club」のロゴが映ったら、クエスト開始。",
+    "once": "一度だけ操作して次へ進む。",
+    "note": "メッセージは最後の変電所を終えた後に届く。",
+    "reactorRule": "メッセージ受信後 · ジェイソン · ゲーム内時間19時～翌朝6時",
+    "reactorAction": "Reactor 2 の扉の左にあるレバーを引き、紫のポータルをくぐる。"
+  }
 };

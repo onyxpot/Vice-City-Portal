@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Comece na Badger Tower. Quando o logotipo do Malibu Club aparecer na TV, marque a etapa como concluída para abrir a próxima.",
   "messages": {
     "done": "Concluída",
     "active": "Atual",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Etapas"
+  "checkpoint": "Etapas",
+  "guidance": {
+    "startRule": "Jogue com Jason. Durante o trajeto, evite trocar de personagem ou usar a viagem rápida.",
+    "startCue": "Quando o logo do Malibu Club aparecer na TV, a missão estará ativa.",
+    "once": "Acione o controle uma vez e continue.",
+    "note": "A mensagem chega após a última subestação.",
+    "reactorRule": "Após a mensagem · Jason · 19h–6h no jogo",
+    "reactorAction": "Puxe a alavanca à esquerda das portas de Reactor 2 e atravesse o portal roxo."
+  }
 };

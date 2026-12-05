@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "從 Badger Tower 開始。電視上出現 Malibu Club 的標誌後，將此地點標記為已完成，即可開啟下一站。",
   "messages": {
     "done": "已完成",
     "active": "當前",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "檢查點"
+  "checkpoint": "檢查點",
+  "guidance": {
+    "startRule": "用傑森完成整條路線。途中不要切換角色或使用快速旅行。",
+    "startCue": "電視上出現 Malibu Club 標誌，就表示任務已啟動。",
+    "once": "操作一次即可前往下一站。",
+    "note": "完成最後一座變電站後才會收到簡訊。",
+    "reactorRule": "收到簡訊後 · 傑森 · 遊戲時間 19:00 至次日 06:00",
+    "reactorAction": "拉動 Reactor 2 大門左側的拉桿，穿過紫色傳送門。"
+  }
 };

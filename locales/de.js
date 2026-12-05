@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Beginne am Badger Tower. Sobald das Malibu-Club-Logo auf dem Fernseher erscheint, schließe die Station ab, um die nächste zu öffnen.",
   "messages": {
     "done": "Erledigt",
     "active": "Aktuell",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Stationen"
+  "checkpoint": "Stationen",
+  "guidance": {
+    "startRule": "Spiele als Jason. Vermeide auf der gesamten Route Charakterwechsel und Schnellreisen.",
+    "startCue": "Sobald das Malibu Club-Logo auf dem Fernseher erscheint, ist die Quest aktiv.",
+    "once": "Betätige den Schalter einmal und fahr weiter.",
+    "note": "Die SMS kommt nach dem letzten Umspannwerk.",
+    "reactorRule": "Nach der SMS · Jason · 19–6 Uhr Spielzeit",
+    "reactorAction": "Zieh den Hebel links vom Tor zu Reactor 2 und geh durch das violette Portal."
+  }
 };

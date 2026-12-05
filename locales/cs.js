@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Začni u Badger Tower. Až se na televizi objeví logo Malibu Club, potvrď bod a mapa tě posune dál.",
   "messages": {
     "done": "Dokončeno",
     "active": "Aktuální",
@@ -112,5 +111,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Checkpointy"
+  "checkpoint": "Checkpointy",
+  "guidance": {
+    "startRule": "Hraj za Jasona. Po celou trasu nepřepínej postavu ani nepoužívej rychlé cestování.",
+    "startCue": "Jakmile na TV uvidíš logo Malibu Club, quest je aktivní.",
+    "once": "Po jedné aktivaci pokračuj.",
+    "note": "SMS přijde až po poslední rozvodně.",
+    "reactorRule": "Po SMS · Jason · 19.00–06.00 herního času",
+    "reactorAction": "U dveří Reactor 2 použij páku vlevo a projdi fialovým portálem."
+  }
 };

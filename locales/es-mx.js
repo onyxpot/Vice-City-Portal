@@ -1,5 +1,4 @@
 const GUIDE_LOCALE = {
-  "firstStep": "Empieza en Badger Tower. Cuando veas el logotipo del Malibu Club en la televisión, marca el punto como completado para abrir el siguiente.",
   "messages": {
     "done": "Completado",
     "active": "Actual",
@@ -122,5 +121,13 @@ const GUIDE_LOCALE = {
       "location": "T.H. Power Station"
     }
   ],
-  "checkpoint": "Puntos de control"
+  "checkpoint": "Puntos de control",
+  "guidance": {
+    "startRule": "Juega con Jason. Durante la ruta, evita cambiar de personaje y usar el viaje rápido.",
+    "startCue": "Cuando veas el logo del Malibu Club en la televisión, la misión estará activa.",
+    "once": "Acciona el control una vez y continúa.",
+    "note": "El SMS llega después de la última subestación.",
+    "reactorRule": "Después del SMS · Jason · 19:00–06:00 en el juego",
+    "reactorAction": "Acciona la palanca a la izquierda de las puertas de Reactor 2 y atraviesa el portal morado."
+  }
 };
