@@ -2,7 +2,7 @@
 
 (() => {
   // Paste the public HTTPS address of JSpace's connected payment page here.
-  const supportPage = '';
+  const supportPage = 'https://ko-fi.com/jspace';
   if (!supportPage) return;
 
   let url;
@@ -23,7 +23,7 @@
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'support-link';
-  const destination = ['ko-fi.com', 'www.ko-fi.com'].includes(url.hostname) ? ' · Ko-fi' : '';
-  link.textContent = (labels[document.documentElement.lang] || labels.en) + destination + ' ↗';
+  link.textContent = labels[document.documentElement.lang] || labels.en;
+  link.title = url.hostname + url.pathname;
   footer.insertBefore(link, footer.querySelector('small'));
 })();
