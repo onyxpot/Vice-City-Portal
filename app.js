@@ -38,10 +38,22 @@ const viewKey = 'vice-city-portal.language-switch';
 function t(id, values = {}) {
   return GUIDE_LOCALE.messages[id].replace(/\{(\w+)\}/g, (_, field) => String(values[field]));
 }
-function photoLabel(view) {
-  if (language === 'cs') return view.label;
-  const [kind, suffix] = view.enLabel.split(' · ');
-  return [GUIDE_LOCALE.captions[kind] || kind, suffix].filter(Boolean).join(' · ');
+function photoCaption(view) {
+  const [kind, mark] = (language === 'cs' ? view.label : view.enLabel).split(' · ');
+  return {label: GUIDE_LOCALE.captions[kind] || kind, mark};
+}
+function writePhotoCaption(element, caption, prefix = '') {
+  element.textContent = prefix + caption.label;
+  if (!caption.mark) return;
+  const mark = document.createElement('span');
+  mark.className = 'photo-mark';
+  mark.textContent = caption.mark;
+  if (caption.mark === '•') {
+    mark.classList.add('dot');
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', GUIDE_LOCALE.messages.dotMark);
+  }
+  element.append(' ', mark);
 }
 $('language').onchange = () => {
   const choice = $('language').value;
@@ -315,7 +327,7 @@ function renderGallery(p) {
       img.replaceWith(error);
     };
     const label = document.createElement('b');
-    label.textContent = photoLabel(view);
+    writePhotoCaption(label, photoCaption(view));
     card.append(img,label);
     card.onclick = () => { showShot(i+1); $('viewer').showModal(); };
     return card;
@@ -327,8 +339,10 @@ function showShot(i) {
   const p = point();
   shotIndex = i;
   const view = p.views[i];
-  $('viewTitle').textContent = p.name + ' · ' + photoLabel(view);
-  $('largeShot').alt = photoLabel(view) + ' · ' + p.name;
+  const caption = photoCaption(view);
+  writePhotoCaption($('viewTitle'), caption, p.name + ' — ');
+  const markName = caption.mark === '•' ? GUIDE_LOCALE.messages.dotMark : caption.mark;
+  $('largeShot').alt = [p.name, caption.label, markName].filter(Boolean).join(', ');
   $('largeShot').src = view.url;
   $('backShot').disabled = i === 0;
   $('nextShot').disabled = i === p.views.length-1;

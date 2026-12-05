@@ -1,5 +1,6 @@
 const GUIDE_LOCALE = {
   "messages": {
+    "dotMark": "圓點",
     "done": "已完成",
     "active": "當前",
     "pending": "待完成",

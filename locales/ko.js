@@ -1,5 +1,6 @@
 const GUIDE_LOCALE = {
   "messages": {
+    "dotMark": "점",
     "done": "완료",
     "active": "진행 중",
     "pending": "대기",

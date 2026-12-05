@@ -1,5 +1,6 @@
 const GUIDE_LOCALE = {
   "messages": {
+    "dotMark": "punto",
     "done": "Completado",
     "active": "Actual",
     "pending": "Pendiente",
