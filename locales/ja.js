@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "メッセージを受け取ったら、ゲーム内時間の19時から翌朝6時の間にジェイソンで発電所へ行く。Reactor 2 の扉の左にあるレバーを引き、紫のポータルをくぐる。",
       "landmark": "発電所は Hamlet の東。Reactor 2 と書かれた大きな赤い扉を探す。",
-      "signal": "ポータルをくぐると2002年の Vice City の Malibu Club に着く。",
+      "signal": "ポータルをくぐると2002年の Vice City の Malibu Club に着く。戻るときは、奥の階段からケント・ポールの方へ進もう。帰りのポータルが自動で開く。",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "一度だけ操作して次へ進む。",
     "note": "メッセージは最後の変電所を終えた後に届く。",
     "reactorRule": "メッセージ受信後 · ジェイソン · ゲーム内時間19時～翌朝6時",
+    "reactorCue": "扉の奥が紫色に光れば、ポータルは開いている。",
+    "reactorSpoiler": "ポータルの先には何がある？",
     "reactorAction": "Reactor 2 の扉の左にあるレバーを引き、紫のポータルをくぐる。"
   },
   "rides": {

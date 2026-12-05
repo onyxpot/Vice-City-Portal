@@ -129,7 +129,7 @@ const GUIDE_LOCALE = {
     {
       "ride": "hamlet",
       "action": "Po přijetí SMS přijeď jako Jason mezi 19.00 a 06.00 herního času. U dveří Reactor 2 použij páku vlevo a projdi fialovým portálem.",
-      "signal": "Fialový průchod tě přenese do Malibu Clubu ve Vice City z roku 2002.",
+      "signal": "Fialový průchod tě přenese do Malibu Clubu ve Vice City z roku 2002. Chceš zpátky? Zamiř k zadnímu schodišti u Kenta Paula. Návratový portál se otevře sám.",
       "landmark": "Elektrárna východně od Hamletu. Hledej velké červené dveře s označením Reactor 2.",
       "location": "T.H. Power Station"
     }
@@ -141,6 +141,8 @@ const GUIDE_LOCALE = {
     "once": "Po jedné aktivaci pokračuj.",
     "note": "SMS přijde až po poslední rozvodně.",
     "reactorRule": "Po SMS · Jason · 19.00–06.00 herního času",
+    "reactorCue": "Fialová záře za dveřmi znamená, že je portál otevřený.",
+    "reactorSpoiler": "Co je za portálem?",
     "reactorAction": "U dveří Reactor 2 použij páku vlevo a projdi fialovým portálem."
   }
 };

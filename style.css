@@ -633,6 +633,8 @@ body:has(#stopOverview[open]) {overflow:hidden}
 .overview-head h2 {font-size:clamp(1.13rem,3vw,1.65rem);line-height:1.2}
 #stopOverviewClose {flex:none}
 #stopOverviewBody {line-height:1.5}
+.overview-details {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin-top:.4rem;font-size:.95rem;color:var(--text);cursor:pointer}
+.overview-details input {width:1em;height:1em;margin:0;accent-color:var(--pink)}
 #stopOverviewBody p {margin:.4em 0;color:#bcc1cc}
 #stopOverviewBody > p {margin:1rem 0}
 #stopOverviewBody ol {padding-inline-start:2.2rem}

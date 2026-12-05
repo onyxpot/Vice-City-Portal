@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "Après le SMS, viens avec Jason entre 19 h et 6 h (heure du jeu). Actionne le levier à gauche des portes de Reactor 2 et traverse le portail violet.",
       "landmark": "À la centrale à l’est de Hamlet, cherche les grandes portes rouges de Reactor 2.",
-      "signal": "Le portail mène au Malibu Club de Vice City en 2002.",
+      "signal": "Le portail mène au Malibu Club de Vice City en 2002. Pour rentrer, prends l’escalier du fond en direction de Kent Paul. Le portail de retour s’ouvre tout seul.",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "Actionne la commande une fois et continue.",
     "note": "Le SMS arrive après le dernier poste.",
     "reactorRule": "Après le SMS · Jason · 19 h–6 h en jeu",
+    "reactorCue": "Une lueur violette derrière les portes indique que le portail est ouvert.",
+    "reactorSpoiler": "Qu’y a-t-il de l’autre côté ?",
     "reactorAction": "Actionne le levier à gauche des portes de Reactor 2 et traverse le portail violet."
   },
   "rides": {

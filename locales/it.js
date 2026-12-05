@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "Dopo l’SMS, vai alla centrale con Jason tra le 19 e le 6 nel gioco. Tira la leva a sinistra delle porte di Reactor 2 e attraversa il portale viola.",
       "landmark": "La centrale è a est di Hamlet. Cerca le grandi porte rosse di Reactor 2.",
-      "signal": "Il portale conduce al Malibu Club di Vice City nel 2002.",
+      "signal": "Il portale conduce al Malibu Club di Vice City nel 2002. Per tornare indietro, prendi le scale in fondo verso Kent Paul. Il portale di ritorno si apre da solo.",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "Aziona il comando una volta e prosegui.",
     "note": "L’SMS arriva dopo l’ultima sottostazione.",
     "reactorRule": "Dopo l’SMS · Jason · 19:00–06:00 nel gioco",
+    "reactorCue": "Il bagliore viola oltre le porte indica che il portale è aperto.",
+    "reactorSpoiler": "Cosa c’è oltre il portale?",
     "reactorAction": "Tira la leva a sinistra delle porte di Reactor 2 e attraversa il portale viola."
   },
   "rides": {

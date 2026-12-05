@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "문자를 받으면 게임 시간 19시부터 다음 날 6시 사이에 제이슨으로 발전소에 가세요. Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요.",
       "landmark": "발전소는 Hamlet 동쪽입니다. Reactor 2라고 적힌 커다란 빨간 문을 찾으세요.",
-      "signal": "포털을 통과하면 2002년 Vice City의 Malibu Club에 도착합니다.",
+      "signal": "포털을 통과하면 2002년 Vice City의 Malibu Club에 도착합니다. 돌아가려면 안쪽 계단을 따라 켄트 폴 쪽으로 가세요. 돌아가는 포털이 저절로 열립니다.",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "한 번만 작동시키고 다음 지점으로 가세요.",
     "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",
     "reactorRule": "문자 수신 후 · 제이슨 · 게임 시간 19시~다음 날 6시",
+    "reactorCue": "문 너머로 보라색 빛이 보이면 포털이 열린 겁니다.",
+    "reactorSpoiler": "포털 너머에는 뭐가 있을까?",
     "reactorAction": "Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요."
   },
   "rides": {

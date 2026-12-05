@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "收到短信后，以杰森的身份在游戏时间 19:00 至次日 06:00 之间前往发电站。拉动 Reactor 2 大门左侧的拉杆，穿过紫色传送门。",
       "landmark": "发电站在 Hamlet 以东，寻找写有 Reactor 2 的红色大门。",
-      "signal": "穿过传送门即可来到 2002 年 Vice City 的 Malibu Club。",
+      "signal": "穿过传送门即可来到 2002 年 Vice City 的 Malibu Club。想回去时，走后面的楼梯，朝肯特·保罗的方向走。返回的传送门会自动开启。",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "操作一次即可前往下一站。",
     "note": "完成最后一座变电站后才会收到短信。",
     "reactorRule": "收到短信后 · 杰森 · 游戏时间 19:00 至次日 06:00",
+    "reactorCue": "门后亮起紫光，就说明传送门已经开启。",
+    "reactorSpoiler": "传送门另一边是什么？",
     "reactorAction": "拉动 Reactor 2 大门左侧的拉杆，穿过紫色传送门。"
   },
   "rides": {

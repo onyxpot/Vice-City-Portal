@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "Po otrzymaniu SMS-a przyjedź do elektrowni jako Jason między 19:00 a 6:00 czasu gry. Pociągnij dźwignię na lewo od drzwi Reactor 2 i przejdź przez fioletowy portal.",
       "landmark": "Elektrownia leży na wschód od Hamlet. Szukaj dużych czerwonych drzwi z napisem Reactor 2.",
-      "signal": "Portal prowadzi do Malibu Club w Vice City z 2002 roku.",
+      "signal": "Portal prowadzi do Malibu Club w Vice City z 2002 roku. Aby wrócić, idź schodami z tyłu w stronę Kenta Paula. Portal powrotny otworzy się sam.",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "Aktywuj przełącznik raz i jedź dalej.",
     "note": "SMS przyjdzie po ostatniej podstacji.",
     "reactorRule": "Po SMS-ie · Jason · 19:00–06:00 czasu gry",
+    "reactorCue": "Fioletowa poświata za drzwiami oznacza, że portal jest otwarty.",
+    "reactorSpoiler": "Co jest po drugiej stronie?",
     "reactorAction": "Pociągnij dźwignię na lewo od drzwi Reactor 2 i przejdź przez fioletowy portal."
   },
   "rides": {

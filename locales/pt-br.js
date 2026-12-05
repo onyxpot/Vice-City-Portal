@@ -131,7 +131,7 @@ const GUIDE_LOCALE = {
     {
       "action": "Após receber a mensagem, vá à usina com Jason entre 19h e 6h no jogo. Puxe a alavanca à esquerda das portas de Reactor 2 e atravesse o portal roxo.",
       "landmark": "A usina fica a leste de Hamlet. Procure as grandes portas vermelhas de Reactor 2.",
-      "signal": "O portal leva ao Malibu Club de Vice City em 2002.",
+      "signal": "O portal leva ao Malibu Club de Vice City em 2002. Para voltar, vá até a escada dos fundos em direção a Kent Paul. O portal de volta abre sozinho.",
       "location": "T.H. Power Station",
       "ride": "hamlet"
     }
@@ -143,6 +143,8 @@ const GUIDE_LOCALE = {
     "once": "Acione o controle uma vez e continue.",
     "note": "A mensagem chega após a última subestação.",
     "reactorRule": "Após a mensagem · Jason · 19h–6h no jogo",
+    "reactorCue": "O brilho roxo atrás das portas indica que o portal está aberto.",
+    "reactorSpoiler": "O que tem do outro lado?",
     "reactorAction": "Puxe a alavanca à esquerda das portas de Reactor 2 e atravesse o portal roxo."
   },
   "rides": {

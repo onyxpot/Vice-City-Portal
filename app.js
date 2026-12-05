@@ -112,7 +112,7 @@ if (chuckHint) {
 }
 function hasSwitchHint() { return Boolean(chuckHint) && selected === 4; }
 function renderGuidance(p, copy) {
-  const {startRule, startCue, reactorRule, reactorAction} = GUIDE_LOCALE.guidance;
+  const {startRule, startCue, reactorRule, reactorAction, reactorCue, reactorSpoiler, once, note: controlCue} = GUIDE_LOCALE.guidance;
   const first = p.id === 1;
   const last = p.id === total;
   const sms = p.id === total - 1;
@@ -138,7 +138,7 @@ function renderGuidance(p, copy) {
   const signal = $('signal');
   signal.hidden = note;
   signal.classList.toggle('important', first || sms || last);
-  signal.textContent = first ? startCue : copy.signal;
+  signal.textContent = first ? startCue : last && done < total ? reactorCue : copy.signal;
   const emphasis = first ? 'Malibu Club' : sms ? 'U-235 REACTOR2 19-06' : '';
   if (emphasis && signal.textContent.includes(emphasis)) {
     const [before, after] = signal.textContent.split(emphasis);
@@ -154,7 +154,12 @@ function renderGuidance(p, copy) {
   const details = $('controlNote');
   if (details.dataset.step !== String(p.id)) details.open = false;
   details.dataset.step = p.id;
-  details.hidden = !note || hasSwitchHint();
+  const offerEnding = last && done < total;
+  details.hidden = !offerEnding && (!note || hasSwitchHint());
+  if (!details.hidden) {
+    details.querySelector('summary').textContent = offerEnding ? reactorSpoiler : once;
+    details.querySelector('p').textContent = offerEnding ? copy.signal : controlCue;
+  }
 }
 const rideLocations = {
   keys: [-6250, -6596], city: [-517, 555], isle: [1622, 2511],
@@ -336,11 +341,13 @@ $('detailTab').onclick = () => switchMode('detail');
 $('routeTab').onclick = () => switchMode('route');
 
 const overview = QUEST.overview;
+let routeLayoutKey = '';
 function position(p) {
   return [(p.x-overview.centerX)/overview.unitsPerPixel+overview.size/2,
           (overview.centerY-p.y)/overview.unitsPerPixel+overview.size/2];
 }
 function updateMap() {
+  routeLayoutKey = '';
   const isRoute = mode === 'route', p = point();
   $('locator').hidden = isRoute;
   const [locatorX,locatorY] = position(p);
@@ -369,7 +376,11 @@ function updateMap() {
     marker.textContent = pad(q.id);
     if (isRoute) {
       marker.setAttribute('aria-label',t('openPoint',{n:q.id}) + ' · ' + q.name);
-      marker.title = q.name; marker.onclick = () => choose(q.id);
+      marker.title = q.name;
+      marker.onclick = () => {
+        choose(q.id);
+        $('name').focus();
+      };
     } else {
       const label = document.createElement('span'); label.className = 'pinlabel'; label.textContent = q.name; marker.append(label);
     }
@@ -379,8 +390,64 @@ function updateMap() {
 }
 $('base').onerror = () => { $('mapError').hidden = false; };
 $('base').onload = () => { $('mapError').hidden = true; };
+function placeRouteLabels(w, h, cx, cy, scale) {
+  const key = [w,h,scale].join('/');
+  if (routeLayoutKey === key) return;
+  routeLayoutKey = key;
+  const pins = [...$('markers').children];
+  const radius = pins[0].offsetWidth / 2;
+  const spacing = radius * 2 + 5;
+  const atFit = zoom === 1;
+  const mapBox = map.getBoundingClientRect();
+  const controls = [...map.querySelectorAll('.zoom, .north, .coord')].map(control => {
+    const box = control.getBoundingClientRect();
+    return {left:box.left-mapBox.left, right:box.right-mapBox.left, top:box.top-mapBox.top, bottom:box.bottom-mapBox.top};
+  });
+  const placed = [];
+  const ties = [];
+  const anchors = points.map(position);
+  for (const [i, [x, y]] of anchors.entries()) {
+    const originX = w / 2 + (x - cx) * scale;
+    const originY = h / 2 + (y - cy) * scale;
+    // Keep displacement in screen pixels so the callout shrinks back to its map point on zoom.
+    function fits(px, py) {
+      if (atFit && (px < radius+2 || px > w-radius-2 || py < radius+2 || py > h-radius-2)) return false;
+      if (atFit && controls.some(box => px+radius > box.left && px-radius < box.right && py+radius > box.top && py-radius < box.bottom)) return false;
+      return placed.every(label => Math.hypot(label.x-px, label.y-py) >= spacing);
+    }
+    let dx = 0, dy = 0;
+    if (!fits(originX, originY)) {
+      search: for (let distance = 6; distance < Math.max(w,h); distance += 6) {
+        for (let direction = 0; direction < 16; direction++) {
+          const angle = direction * Math.PI / 8;
+          const testX = Math.cos(angle) * distance, testY = Math.sin(angle) * distance;
+          if (fits(originX+testX,originY+testY)) {
+            dx = testX; dy = testY; break search;
+          }
+        }
+      }
+    }
+    placed.push({x:originX+dx, y:originY+dy});
+    const labelX = x + dx / scale, labelY = y + dy / scale;
+    pins[i].style.left = labelX+'px';
+    pins[i].style.top = labelY+'px';
+    if (dx || dy) ties.push('M'+x+' '+y+' L'+labelX+' '+labelY);
+  }
+  const svg = $('connections');
+  let leaders = svg.querySelector('path');
+  if (!leaders) {
+    leaders = document.createElementNS(svg.namespaceURI,'path');
+    leaders.setAttribute('stroke','#342a3d');
+    leaders.setAttribute('stroke-width','2');
+    leaders.setAttribute('stroke-linecap','round');
+    leaders.setAttribute('vector-effect','non-scaling-stroke');
+    svg.append(leaders);
+  }
+  leaders.setAttribute('d',ties.join(' '));
+}
 function paint() {
   const w = map.clientWidth, h = map.clientHeight;
+  if (!w || !h) return;
   const route = mode === 'route';
   const sw = route ? overview.size : 1280, sh = route ? overview.size : 832;
   let cx = sw/2, cy = sh/2, fit = Math.max(w/sw,h/sh);
@@ -391,6 +458,7 @@ function paint() {
     fit=Math.min((w-82)/(xmax-xmin),(h-56)/(ymax-ymin));
   }
   const scale = fit*zoom;
+  if (route) placeRouteLabels(w,h,cx,cy,scale);
   const clamp = (v,limit) => Math.max(-limit,Math.min(limit,v));
   const boundX = route ? sw*scale/2 : Math.max(0,(sw*scale-w)/2);
   const boundY = route ? sh*scale/2 : Math.max(0,(sh*scale-h)/2);
@@ -585,8 +653,16 @@ if (stopOverview && overviewTrigger && fullGuide) {
   }
   fullGuide.remove();
   const links = Array.from(overviewBody.querySelectorAll('li h3 a'));
+  const directions = overviewBody.querySelectorAll('p');
+  const detailToggle = $('overviewDetails');
+  function showDirections(show) {
+    for (const paragraph of directions) paragraph.hidden = !show;
+  }
+  detailToggle.onchange = () => showDirections(detailToggle.checked);
   overviewTrigger.hidden = false;
   overviewTrigger.onclick = () => {
+    detailToggle.checked = false;
+    showDirections(false);
     links.forEach((link, index) => {
       if (index + 1 === selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
