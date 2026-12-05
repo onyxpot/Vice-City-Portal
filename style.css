@@ -202,7 +202,7 @@ body > header {
     #191b25;
   border-bottom-color:#39323e;
 }
-.guide-meta {align-items:center}
+.guide-meta {align-items:center;margin-block-start:clamp(8px, 1vw, 16px)}
 .byline {display:inline-flex;align-items:center;gap:.32em}
 .byline .support-invitation {position:relative;margin-inline-start:.35em;padding-inline-start:.85em}
 .byline .support-invitation::before {
