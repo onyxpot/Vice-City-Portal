@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Such den Turm südwestlich der Panos Plaza. Der Aufzug in der Lobby bringt dich zum Landeplatz auf dem Dach."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Der Landeplatz ist auf dem Krankenhausdach. Beim Heranzoomen siehst du ein H auf der Spielkarte."
+      "Washington Beach · Crimson Palms",
+      "Such im Norden von Washington Beach das Aichi-Freiluftstudio am Wasser. Zwei Häuser weiter südlich liegt Crimson Palms. Fahr dort mit dem Aufzug aufs Dach. Mit etwas Glück steht dort ein Helikopter."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "Östlich von Hamlet liegt ein eingezäuntes Gelände zwischen zwei Straßen. Der Landeplatz ist dort ebenerdig."
+      "Östlich von Hamlet liegt ein Gelände zwischen zwei Straßen. Am Tor können Wachen stehen. Klettere an der Seite über den Maschendrahtzaun und geh zum Landeplatz."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Schau in Watson Bay aufs Wasser neben der Lagerhalle. Dort liegt manchmal ein Sea Sparrow auf seinen Schwimmern."
+      "Geh in Watson Bay zum Bohrturm und hinaus auf den Steg. Hinter dem Turm oder neben der Lagerhalle kann ein Sea Sparrow auf dem Wasser liegen."
     ]
   }
 };

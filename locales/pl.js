@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Znajdź wieżę na południowy zachód od Panos Plaza. Z holu wjedź windą na lądowisko na dachu."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Lądowisko jest na dachu szpitala. Przybliż mapę gry i poszukaj litery H."
+      "Washington Beach · Crimson Palms",
+      "Na północy Washington Beach znajdź siłownię plenerową Aichi nad wodą. Dwa budynki dalej na południe wejdź do Crimson Palms. Wjedź windą na dach i sprawdź, czy stoi tam śmigłowiec."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "Na wschód od Hamlet szukaj ogrodzonego terenu między dwiema drogami. Lądowisko znajduje się w środku, na poziomie gruntu."
+      "Na wschód od Hamlet znajdź ogrodzony teren między dwiema drogami. Przy bramie mogą stać strażnicy. Przejdź górą przez siatkę z boku i podejdź do lądowiska."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Sprawdź wodę obok magazynu w Watson Bay. Czasem unosi się tam na pływakach Sea Sparrow."
+      "W Watson Bay idź w stronę wieży wiertniczej i wejdź na pomost. Sea Sparrow może stać na wodzie za wieżą albo obok magazynu."
     ]
   }
 };

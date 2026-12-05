@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Panos Plaza 남서쪽의 타워를 찾아. 로비에서 엘리베이터를 타면 옥상 헬기장이야."
     ],
     "isle": [
-      "Penmarch Isle",
-      "병원 옥상에 헬기장이 있어. 게임 지도를 확대해서 H를 찾아봐."
+      "Washington Beach · Crimson Palms",
+      "워싱턴 비치 북쪽 물가에서 Aichi 야외 체육관을 찾아. 거기서 남쪽으로 두 번째 건물이 Crimson Palms야. 엘리베이터를 타고 옥상에 올라가면 헬기가 있는지 확인할 수 있어."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "Hamlet 동쪽에서 두 도로 사이의 울타리 친 부지를 찾아. 안쪽 지상에 헬기장이 있어."
+      "Hamlet 동쪽에서 두 도로 사이의 울타리 친 부지를 찾자. 정문에는 경비원이 있을 수 있다. 옆쪽 철망을 넘어 헬기장으로 가자."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson Bay의 창고 옆 물가를 살펴봐. 플로트가 달린 Sea Sparrow가 가끔 물 위에 떠 있어."
+      "Watson Bay의 석유 시추탑을 찾아 부두로 가자. 탑 뒤쪽이나 창고 옆 물가에 Sea Sparrow가 떠 있을 수 있다."
     ]
   }
 };

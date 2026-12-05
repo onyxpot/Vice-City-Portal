@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Panos Plaza の南西にあるタワーへ。ロビーのエレベーターで屋上のヘリポートに上がれる。"
     ],
     "isle": [
-      "Penmarch Isle",
-      "病院の屋上にヘリポートがある。ゲーム内マップを拡大して H を探そう。"
+      "Washington Beach · Crimson Palms",
+      "ワシントンビーチ北部の水辺で、Aichi の屋外ジムを探そう。そこから南へ2軒目の Crimson Palms に入り、エレベーターで屋上へ。ヘリが停まっていることがある。"
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "Hamlet の東、2本の道路に挟まれたフェンスのある敷地へ。中に地上のヘリポートがある。"
+      "Hamletの東で、2本の道路に挟まれた敷地を探そう。正門には警備員がいることがある。脇の金網をよじ登り、ヘリポートへ。"
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson Bay の倉庫脇の水面を見てみよう。フロート付きの Sea Sparrow がいることがある。"
+      "Watson Bayの石油掘削塔を目印に桟橋へ。塔の裏や倉庫の脇の水面にSea Sparrowが浮かんでいることがある。"
     ]
   }
 };

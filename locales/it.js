@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Cerca la torre a sud-ovest di Panos Plaza. Prendi l’ascensore nell’atrio fino all’eliporto sul tetto."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Guarda sul tetto dell’ospedale. Ingrandisci la mappa di gioco per vedere la H."
+      "Washington Beach · Crimson Palms",
+      "A nord di Washington Beach cerca la palestra all’aperto Aichi sul lungomare. Due edifici più a sud trovi il Crimson Palms. Prendi l’ascensore fino al tetto, dove potresti trovare un elicottero."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "A est di Hamlet cerca un terreno recintato tra due strade. La piazzola è all’interno, a livello del suolo."
+      "A est di Hamlet cerca il recinto tra le due strade. Potrebbero esserci guardie al cancello. Scavalca la rete sul lato e raggiungi a piedi la piazzola."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Guarda in acqua accanto al magazzino di Watson Bay. Puoi trovarci un Sea Sparrow con i galleggianti."
+      "A Watson Bay raggiungi la torre di perforazione e cammina sul molo. Cerca il Sea Sparrow in acqua dietro la torre o accanto al magazzino."
     ]
   }
 };

@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "找到 Panos Plaza 西南方的大樓，從大廳搭電梯到頂樓的直升機坪。"
     ],
     "isle": [
-      "Penmarch Isle",
-      "停機坪在醫院頂樓。放大遊戲地圖，找 H 標記。"
+      "Washington Beach · Crimson Palms",
+      "在華盛頓海灘北部的水邊找到 Aichi 露天健身房。往南數第二棟就是 Crimson Palms。進去搭電梯到頂樓，那裡有時會停著直升機。"
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "在 Hamlet 以東找兩條路之間有圍欄的場地，裡面有一處地面直升機坪。"
+      "在 Hamlet 東邊找到兩條路之間的圍場。門口可能有守衛，從側面翻過鐵絲網，再走到停機坪。"
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "看看 Watson Bay 倉庫旁的水面，那裡有時會停著一架帶浮筒的 Sea Sparrow。"
+      "到 Watson Bay 找到石油鑽塔，走上碼頭。看看塔後和倉庫旁的水面，有時會有一架 Sea Sparrow 停在那裡。"
     ]
   }
 };

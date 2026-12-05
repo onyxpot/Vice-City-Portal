@@ -145,8 +145,8 @@ const GUIDE_LOCALE = {
       "Find the tower southwest of Panos Plaza. Take the lift from the lobby to the rooftop helipad."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Look on the hospital roof. Zoom in on the game map for the H."
+      "Washington Beach · Crimson Palms",
+      "Find the Aichi outdoor gym on the waterfront in north Washington Beach. Walk two buildings south to Crimson Palms. Take the elevator to the roof and check for a helicopter."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -154,11 +154,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "East of Hamlet, look for a fenced compound between two roads. The helipad is at ground level inside."
+      "East of Hamlet, look for the compound between two roads. The gate may be guarded. Climb the chain-link fence at the side and walk to the helipad."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Check the water beside the warehouse in Watson Bay. A Sea Sparrow can spawn there on its floats."
+      "Head for the oil derrick in Watson Bay and walk out onto the dock. Check the water behind the derrick and beside the warehouse for a Sea Sparrow."
     ]
   }
 };

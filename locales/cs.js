@@ -29,10 +29,10 @@ const GUIDE_LOCALE = {
   "rides": {
     "keys": ["Southwind · Goose Key", "Z Key Lento jeď přes Abismo Key k Sherwin Boatworks. Z parkoviště projdi otevřenou bránou k vodě. Na konci mola bývá Maverick."],
     "city": ["Maven Residences · Downtown", "Najdi věž jihozápadně od Panos Plaza. Výtahem z haly vyjeď na střechu k přistávací ploše."],
-    "isle": ["Penmarch Isle · nemocnice", "Přistávací plocha je na střeše místní nemocnice. Na herní mapě ji při přiblížení poznáš podle H."],
+    "isle": ["Washington Beach · Crimson Palms", "Na severu Washington Beach najdi u vody venkovní posilovnu Aichi. O dvě budovy jižněji vejdi do Crimson Palms. Výtahem vyjeď na střechu, kde může stát vrtulník."],
     "gellhorn": ["Wild Hog Airfield", "Z Port Gellhornu zamiř na letiště Wild Hog. Zhruba v půlce dráhy je po východní straně plocha pro vrtulník."],
-    "hamlet": ["Mezi Hamletem a elektrárnou", "Východně od Hamletu hledej oplocený areál mezi dvěma silnicemi. Přistávací plocha je uvnitř na úrovni země."],
-    "sparrow": ["Sea Sparrow · Watson Bay", "Zajeď ke skladišti ve Watson Bay. Sea Sparrow tu může stát na plovácích přímo na vodě vedle budovy."]
+    "hamlet": ["Mezi Hamletem a elektrárnou", "Východně od Hamletu najdi areál mezi dvěma silnicemi. U brány může být ostraha. Přelez pletivo z boku a dojdi k přistávací ploše."],
+    "sparrow": ["Sea Sparrow · Watson Bay", "Ve Watson Bay zamiř k ropné věži a dojdi na molo. Sea Sparrow může kotvit za věží nebo na vodě vedle skladiště."]
   },
   "points": [
     {

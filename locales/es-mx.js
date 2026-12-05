@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Busca la torre al suroeste de Panos Plaza. Toma el elevador del vestíbulo hasta el helipuerto de la azotea."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Busca en la azotea del hospital. Acerca el mapa del juego para ver la H."
+      "Washington Beach · Crimson Palms",
+      "Busca el gimnasio al aire libre de Aichi junto al agua, al norte de Washington Beach. Dos edificios más al sur está Crimson Palms. Toma el elevador hasta la azotea. Ahí puede haber un helicóptero."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "Al este de Hamlet hay un terreno cercado entre dos carreteras. El helipuerto está adentro, a nivel de suelo."
+      "Al este de Hamlet, busca el terreno cercado entre dos carreteras. Puede haber guardias en la entrada. Trepa la malla por un costado y camina hasta el helipuerto."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Busca en el agua junto a la bodega de Watson Bay. Ahí puede aparecer un Sea Sparrow con flotadores."
+      "Ve a la torre de perforación de Watson Bay y camina hasta el muelle. Busca el Sea Sparrow en el agua, detrás de la torre o junto a la bodega."
     ]
   }
 };

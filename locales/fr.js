@@ -155,8 +155,8 @@ const GUIDE_LOCALE = {
       "Cherche la tour au sud-ouest de Panos Plaza. Dans le hall, prends l’ascenseur jusqu’à l’héliport sur le toit."
     ],
     "isle": [
-      "Penmarch Isle",
-      "Regarde sur le toit de l’hôpital. Zoome sur la carte du jeu pour voir le H."
+      "Washington Beach · Crimson Palms",
+      "Au nord de Washington Beach, repère la salle de sport en plein air Aichi au bord de l’eau. Deux immeubles plus au sud, entre dans Crimson Palms. Prends l’ascenseur jusqu’au toit. Un hélico peut s’y trouver."
     ],
     "gellhorn": [
       "Wild Hog Airfield",
@@ -164,11 +164,11 @@ const GUIDE_LOCALE = {
     ],
     "hamlet": [
       "Hamlet",
-      "À l’est de Hamlet, cherche un terrain clôturé entre deux routes. L’héliport est à l’intérieur, au niveau du sol."
+      "À l’est de Hamlet, repère le terrain entre deux routes. Des gardes peuvent surveiller le portail. Escalade le grillage sur le côté et rejoins l’héliport à pied."
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Regarde sur l’eau près de l’entrepôt de Watson Bay. Un Sea Sparrow peut y flotter."
+      "À Watson Bay, va jusqu’à la tour de forage et avance sur le ponton. Regarde sur l’eau derrière la tour et près de l’entrepôt. Un Sea Sparrow peut s’y trouver."
     ]
   }
 };
