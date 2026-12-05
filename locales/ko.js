@@ -38,97 +38,137 @@ const GUIDE_LOCALE = {
   },
   "points": [
     {
-      "action": "탑 꼭대기 제어실에서 차단기를 올리세요. 맞은편 TV 옆 버튼을 누르세요.",
+      "action": "Badger Tower 꼭대기로 올라가. 안에서 차단기를 올리고 TV 옆 버튼을 눌러.",
       "landmark": "전파탑은 Nifty Threads Island Wear 북동쪽에 있습니다.",
       "signal": "TV에 Malibu Club 로고가 뜨고 원작 Vice City의 효과음이 들립니다.",
-      "location": "Badger R&D Radio Tower"
+      "location": "Badger R&D Radio Tower",
+      "ride": "keys"
     },
     {
       "action": "L 표시가 있는 양문으로 들어가 안쪽 패널의 D를 누르세요.",
       "landmark": "변전소는 Zenith 체육관 남서쪽에 있습니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Vice City"
+      "location": "Vice City",
+      "ride": "city"
     },
     {
       "action": "iF 표시가 있는 문으로 본관에 들어가 왼쪽 패널의 D를 누르세요.",
       "landmark": "Balsero 서쪽 끝, Randy의 가게 북서쪽입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Vice City"
+      "location": "Vice City",
+      "ride": "city"
     },
     {
-      "action": "Ei 표시가 있는 문으로 들어가 점이 찍힌 버튼을 누르세요.",
+      "action": "Ei 표시 옆 문으로 들어가.",
       "landmark": "문에는 경보 장치가 있습니다. Key Lento 북동쪽 Sunbelt Highway의 Chuck’s Tackle & Shot 근처입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Mariana County"
+      "location": "Mariana County",
+      "ride": "keys"
     },
     {
       "action": "정문을 지나 오른쪽 울타리를 따라가세요. S 표시가 있는 작은 건물 안에서 A를 누르세요.",
       "landmark": "Washington Island 서쪽에 있는 섬의 북쪽입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Vice Beach"
+      "location": "Vice Beach",
+      "ride": "isle"
     },
     {
       "action": "정문을 지나 본관 왼쪽을 따라가세요. 야외 레버 세 개 중 맨 왼쪽에 있는 점 표시 레버를 당기세요.",
       "landmark": "Bayside 서쪽 NE 5th Avenue에 있습니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Vice City"
+      "location": "Vice City",
+      "ride": "city"
     },
     {
       "action": "정문을 지나 오른쪽으로 가세요. 외벽에서 A를 찾은 뒤 모퉁이를 돌아 A 레버를 당기세요.",
       "landmark": "June Warehouse 근처 본관 옆입니다. 부지 모퉁이의 탑을 찾으세요.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "LPL 변전소"
+      "location": "LPL 변전소",
+      "ride": "gellhorn"
     },
     {
       "action": "부지 모퉁이에 있는 Ss 표시의 작은 건물로 들어가세요. 왼쪽 패널에서 가운데 A 버튼을 누르세요.",
       "landmark": "Big Shot Ammu-Nation 동쪽, 발전소 방향입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "동쪽 지역"
+      "location": "동쪽 지역",
+      "ride": "hamlet"
     },
     {
       "action": "iN 표시가 있는 작은 건물에 들어가 문 맞은편 패널의 A를 누르세요.",
       "landmark": "섬 북서쪽, Catalan Bay 남쪽의 원형 탱크 근처입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Vice City"
+      "location": "Vice City",
+      "ride": "city"
     },
     {
       "action": "G 표시가 있는 건물을 돌아가세요. 외벽 사다리 옆에서 점 표시 레버를 당기세요.",
       "landmark": "Boone Speedway 북쪽 Vine Street에 있습니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Boone Speedway"
+      "location": "Boone Speedway",
+      "ride": "hamlet"
     },
     {
       "action": "정문 맞은편 건물로 가세요. Me 글자 아래의 W 레버를 당기세요.",
       "landmark": "Port Gellhorn 남쪽 끝, Gellhorn Raceway 북쪽의 Dirt Merchants 근처입니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Gellhorn Raceway"
+      "location": "Gellhorn Raceway",
+      "ride": "gellhorn"
     },
     {
       "action": "건물 왼쪽으로 가세요. B 글자 아래의 D 레버를 당기세요.",
       "landmark": "Boone Speedway 남서쪽 Grisette Avenue에 있습니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
-      "location": "Grisette Avenue"
+      "location": "Grisette Avenue",
+      "ride": "hamlet"
     },
     {
       "action": "입구에서 오른쪽으로 가세요. 작은 건물 벽의 Y 아래에 있는 W 레버를 당기세요.",
       "landmark": "Grassrivers 북쪽 끝의 Breakwater Quarry 근처입니다.",
-      "signal": "“U-235 REACTOR2 19-06” 문자를 받은 뒤 원자로로 가세요.",
-      "location": "Mariana County"
+      "signal": "변전소 12곳을 제대로 돌았다는 문자가 바로 와. (U-235 REACTOR2 19-06)",
+      "location": "Mariana County",
+      "ride": "sparrow"
     },
     {
       "action": "문자를 받으면 게임 시간 19시부터 다음 날 6시 사이에 제이슨으로 발전소에 가세요. Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요.",
       "landmark": "발전소는 Hamlet 동쪽입니다. Reactor 2라고 적힌 커다란 빨간 문을 찾으세요.",
       "signal": "포털을 통과하면 2002년 Vice City의 Malibu Club에 도착합니다.",
-      "location": "T.H. Power Station"
+      "location": "T.H. Power Station",
+      "ride": "hamlet"
     }
   ],
   "checkpoint": "체크포인트",
   "guidance": {
     "startRule": "끝까지 제이슨으로 플레이하세요. 빠른 이동은 피하세요.",
-    "startCue": "TV에 Malibu Club 로고가 뜨면 퀘스트가 시작된 거예요.",
+    "startCue": "효과음이 들리고 TV에 Malibu Club 로고가 뜨면 퀘스트가 시작된 거야.",
     "once": "한 번만 작동시키고 다음 지점으로 가세요.",
     "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",
     "reactorRule": "문자 수신 후 · 제이슨 · 게임 시간 19시~다음 날 6시",
     "reactorAction": "Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요."
+  },
+  "rides": {
+    "keys": [
+      "Southwind · Goose Key",
+      "Key Lento에서 Abismo Key를 지나 Sherwin Boatworks로 가. 주차장에서 열린 문을 지나 물가로 나가면 부두 끝에 Maverick이 있을 때가 있어."
+    ],
+    "city": [
+      "Maven Residences · Downtown",
+      "Panos Plaza 남서쪽의 타워를 찾아. 로비에서 엘리베이터를 타면 옥상 헬기장이야."
+    ],
+    "isle": [
+      "Penmarch Isle",
+      "병원 옥상에 헬기장이 있어. 게임 지도를 확대해서 H를 찾아봐."
+    ],
+    "gellhorn": [
+      "Wild Hog Airfield",
+      "Port Gellhorn에서 Wild Hog 비행장으로 가. 활주로 중간쯤 동쪽에 헬기장이 있어."
+    ],
+    "hamlet": [
+      "Hamlet",
+      "Hamlet 동쪽에서 두 도로 사이의 울타리 친 부지를 찾아. 안쪽 지상에 헬기장이 있어."
+    ],
+    "sparrow": [
+      "Sea Sparrow · Watson Bay",
+      "Watson Bay의 창고 옆 물가를 살펴봐. 플로트가 달린 Sea Sparrow가 가끔 물 위에 떠 있어."
+    ]
   }
 };
