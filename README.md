@@ -27,3 +27,11 @@ In Events, filter by checkpoint to see views, completions, corrections, map mode
 Open **Sessions** and select a visitor to see their recorded activity over time. Each guide event includes the selected checkpoint and the number of completed checkpoints. A checkpoint view includes its previous location (0 on opening the page), its status and whether it was seen earlier on the same page. Completion and undo events include the completed count before and after the change. Undoing progress back to zero also emits `progress-reset`.
 
 On completion, `elapsed_seconds` is wall-clock time since the preceding progress change, including breaks and time away from the guide. If this timestamp is unavailable on an older save or on the first step, it starts at the current page opening. The `timed_from` property identifies the baseline. For time spent viewing a specific checkpoint, sum its `guide-visible.seconds` intervals within the visit. The guide cannot measure actions inside the game or recover history after browser data is erased.
+
+## Optional one-time support
+
+1. Create your Ko-fi page under the JSpace display name. In Ko-fi Payment Settings, connect your PayPal or Stripe account and complete the provider's payout setup. For bank payouts with Stripe, add your payout bank account in Stripe.
+2. Copy your public Ko-fi page URL. In `support.js`, paste that URL between the quotes in `const supportPage = '';`. Commit the change to the Pages publishing branch (`main`). A blank value hides the link on every guide and checkpoint page.
+3. After the Pages deployment, open the live guide in a private window. The footer link should open your public page with the correct recipient and one-time payment option. A successful real contribution should appear in PayPal or Stripe. Bank settlement follows the provider's payout schedule.
+
+[Ko-fi payment setup](https://help.ko-fi.com/hc/en-us/articles/115003980093-How-do-I-get-paid) · [Ko-fi fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)

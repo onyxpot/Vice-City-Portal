@@ -135,3 +135,5 @@
 .step-article h1{font-size:clamp(2rem,6vw,3rem);margin:.55em 0 .25em}.step-article h2{margin:1em 0 .25em;font-size:1.2rem}
 .step-article figure{margin:1.4rem 0}.step-map{position:relative}.step-map img,.step-article video{display:block;width:100%;height:auto;border-radius:8px}.step-map b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;padding:.28em;color:#15151a;background:var(--pink);font:700 1rem var(--mono)}
 .step-article figcaption,.step-article footer{font-size:.82rem}.step-open{display:inline-block;background:var(--mint);color:var(--bg);border-radius:6px;padding:.5rem .85rem;font-weight:650}.step-article footer{display:grid;gap:12px;line-height:1.8}
+
+footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.2em}
