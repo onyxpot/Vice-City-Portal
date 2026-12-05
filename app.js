@@ -57,7 +57,7 @@ $('language').onchange = () => {
   location.assign(GuideLanguages.url(target));
 };
 function choose(id, showDetail = true) {
-  $('welcome').hidden = true;
+  if ($('welcome').open) $('welcome').close();
   if (id !== selected && $('videoDialog').open) $('videoDialog').close();
   if (id !== selected) {
     window.guideStats?.view(id, selected);
@@ -361,23 +361,27 @@ function checkpointFromLink() {
 }
 const welcome = $('welcome');
 const welcomeKey = 'vice-city-portal.welcome.v1';
+function showWelcome() {
+  welcome.showModal();
+  $('welcomeTitle').focus({preventScroll:true});
+}
 $('welcomeAgain').hidden = false;
 $('welcomeAgain').onclick = () => {
-  welcome.hidden = false;
-  $('welcomeTitle').focus();
+  $('welcomeAgain').focus({preventScroll:true});
+  showWelcome();
 };
-$('welcomeStart').onclick = () => {
-  welcome.hidden = true;
-  $('name').focus();
-};
+$('welcomeStart').onclick = $('welcomeClose').onclick = () => welcome.close();
+welcome.addEventListener('close', () => {
+  if (document.activeElement === document.body) $('name').focus({preventScroll:true});
+});
 const linkedPoint = checkpointFromLink();
 if (!location.hash && selected === 1 && done === 0) {
   try {
     if (!localStorage.getItem(welcomeKey) && !localStorage.getItem(key)) {
-      welcome.hidden = false;
+      showWelcome();
       localStorage.setItem(welcomeKey, 'seen');
     }
-  } catch { welcome.hidden = false; }
+  } catch { showWelcome(); }
 }
 if (linkedPoint) { selected = linkedPoint; mode = 'detail'; }
 window.addEventListener('hashchange', () => {

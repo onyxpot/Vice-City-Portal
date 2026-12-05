@@ -273,10 +273,15 @@ body {
 }
 
 #welcome {
-  margin:2px 0 14px;padding:clamp(14px,2vw,24px);border:1px solid #49414b;border-radius:12px;
+  margin:auto;width:min(32rem,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);
+  padding:clamp(16px,3vw,28px);border:1px solid #554650;border-radius:16px;box-shadow:0 20px 70px #0007;
   background:linear-gradient(112deg,#24232b,#191d25 75%);
 }
-#welcome h2 {font-size:clamp(1.13rem,2vw,1.52rem);line-height:1.2;letter-spacing:-.025em}
+#welcome::backdrop {background:#080b12bb}
+html:has(#welcome[open]) {overflow:hidden}
+.welcome-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#welcomeClose {flex:none;width:36px;height:36px;line-height:1;font-size:1.35rem}
+#welcome h2 {align-self:center;outline:none;font-size:clamp(1.13rem,2vw,1.52rem);line-height:1.2;letter-spacing:-.025em}
 #welcome ul {margin:10px 0 14px;padding-inline-start:1.12em;color:#d4d7df;font-size:.92rem}
 #welcome li + li {margin-top:4px}
 #welcome li::marker {color:var(--mint)}
@@ -284,12 +289,12 @@ body {
 #welcomeStart {background:var(--mint);color:#15231f;font-weight:650;padding:7px 12px}
 .welcome-thanks {display:inline-flex;align-items:center;gap:6px;color:#dec6cf;font-size:.85rem;text-decoration:none}
 .welcome-thanks:hover {text-decoration:underline}
-body:has(#welcome:not([hidden])) .byline .support-invitation {display:none}
 #welcomeAgain {background:transparent;border:0;color:inherit;padding:0;text-decoration:underline;width:fit-content}
 .credit {padding:2px 9px;background:transparent}
 #mapCredit {background:transparent;border:0;padding:2px 0;color:#a1a7b2;font-family:inherit;font-size:.69rem;line-height:1.35}
 #mapCredit:hover {text-decoration:underline}
 @media (pointer:coarse) {
-  #welcomeStart,.welcome-thanks {min-height:44px}
+  #welcomeStart,.welcome-thanks,#welcomeClose {min-height:44px}
+  #welcomeClose {min-width:44px}
   #mapCredit {min-height:24px}
 }
