@@ -142,8 +142,14 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
 .step-guide p {margin:0}
 .step-guide .guide-action {font-size:1.04rem;line-height:1.4;margin:4px 0}
 .step-guide .guide-rule {color:#c3c6ce;font-size:.87rem}
-.step-guide #symbol {color:#ffd0d9;font-size:.9rem;font-weight:650}
-.step-guide #symbol {font-family:var(--mono)}
+#symbol:not([hidden]) {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 1.15rem;
+  color:var(--muted);font-size:.84rem;
+}
+#symbol > span {white-space:nowrap}
+#symbol strong {
+  margin-inline-start:.12em;font:700 1.08rem/1.2 var(--mono);color:#ffd0d9;
+}
 .step-guide .guide-signal, .step-guide .guide-note {font-size:.9rem;line-height:1.4;color:#c7ced5}
 .step-guide .important {position:relative;margin-top:6px;padding:2px 0 2px 26px;color:#dcdfdf}
 .step-guide .important::before {

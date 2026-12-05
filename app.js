@@ -80,6 +80,13 @@ function updateProgress(value) {
   } catch { storageFailed = true; }
   choose(currentId());
 }
+function labeledMark(label, value) {
+  const pair = document.createElement('span');
+  const mark = document.createElement('strong');
+  mark.textContent = value;
+  pair.append(label + ' ', mark);
+  return pair;
+}
 function renderGuidance(p, copy) {
   const {startRule, startCue, reactorRule, reactorAction} = GUIDE_LOCALE.guidance;
   const first = p.id === 1;
@@ -92,7 +99,12 @@ function renderGuidance(p, copy) {
   rule.textContent = first ? startRule : last ? reactorRule : '';
   const symbol = $('symbol');
   symbol.hidden = first || last;
-  symbol.textContent = symbol.hidden ? '' : t('wall') + ' ' + p.wall + ' · ' + t(p.control === 'páka' ? 'lever' : 'button') + ' ' + p.symbol;
+  if (!symbol.hidden) {
+    symbol.replaceChildren(
+      labeledMark(t('wall'), p.wall), ' ',
+      labeledMark(t(p.control === 'páka' ? 'lever' : 'button'), p.symbol)
+    );
+  }
   $('action').textContent = last ? reactorAction : copy.action;
   const signal = $('signal');
   signal.hidden = note;
