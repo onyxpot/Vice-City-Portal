@@ -1,4 +1,5 @@
 const GUIDE_LOCALE = {
+  "firstStep": "Beginne am Badger Tower. Sobald das Malibu-Club-Logo auf dem Fernseher erscheint, schließe die Station ab, um die nächste zu öffnen.",
   "messages": {
     "done": "Erledigt",
     "active": "Aktuell",

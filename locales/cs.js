@@ -1,4 +1,5 @@
 const GUIDE_LOCALE = {
+  "firstStep": "Začni u Badger Tower. Až se na televizi objeví logo Malibu Club, potvrď bod a mapa tě posune dál.",
   "messages": {
     "done": "Dokončeno",
     "active": "Aktuální",

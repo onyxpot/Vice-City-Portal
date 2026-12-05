@@ -92,7 +92,8 @@ function render() {
   $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
   $('badge').textContent = t(status); $('badge').className = status;
   $('symbol').textContent = selected===1 ? 'TV · Malibu Club' : selected===total ? (language === 'en' ? '7 PM–6 AM' : '19.00–06.00') : t('wall') + ' ' + p.wall + ' · ' + t(p.control === 'páka' ? 'lever' : 'button') + ' ' + p.symbol;
-  for (const field of ['action','landmark','signal']) $(field).textContent = copy[field];
+  for (const field of ['action','landmark']) $(field).textContent = copy[field];
+  $('signal').textContent = selected === 1 && done === 0 ? GUIDE_LOCALE.firstStep : copy.signal;
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
   $('gps').href = gps; $('fallback').href = gps;
   $('videoTime').textContent = Math.floor(p.clip.duration / 60) + ':' + pad(p.clip.duration % 60);

@@ -1,4 +1,5 @@
 const GUIDE_LOCALE = {
+  "firstStep": "從 Badger Tower 開始。電視上出現 Malibu Club 的標誌後，將此地點標記為已完成，即可開啟下一站。",
   "messages": {
     "done": "已完成",
     "active": "當前",

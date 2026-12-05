@@ -1,4 +1,5 @@
 const GUIDE_LOCALE = {
+  "firstStep": "まずは Badger Tower へ。テレビに Malibu Club のロゴが映ったら、この地点を完了にすると次の地点が開きます。",
   "messages": {
     "done": "完了",
     "active": "進行中",
