@@ -114,14 +114,14 @@ const GUIDE_LOCALE = {
     },
     {
       "ride": "hamlet",
-      "action": "Obejdi budovu zleva a podle štítku vyber páku D pod označením B.",
+      "action": "Obejdi budovu zleva. Na stěně s písmenem B zatáhni za páku D.",
       "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "landmark": "Grisette Avenue, jihozápadně od Boone Speedway.",
       "location": "Grisette Avenue"
     },
     {
       "ride": "sparrow",
-      "action": "Po vstupu do areálu se dej vpravo. Na stěně malé budovy zatáhni za páku W pod písmenem Y.",
+      "action": "Po vstupu do areálu se dej vpravo. Na malé budově najdi písmeno Y. Napravo od něj zatáhni za páku W.",
       "signal": "SMS „U-235 REACTOR2 19-06“ potvrzuje, že všech 12 rozvoden máš správně.",
       "landmark": "Severní okraj Grassrivers poblíž lomu Breakwater Quarry.",
       "location": "Mariana County"

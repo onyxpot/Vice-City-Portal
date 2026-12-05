@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "Sigue el lado izquierdo del edificio. Bajo la letra B, acciona la palanca D.",
+      "action": "Rodea el edificio por la izquierda. En la pared marcada con la B, jala la palanca D.",
       "landmark": "En Grisette Avenue, al suroeste de Boone Speedway.",
       "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "Gira a la derecha al entrar. En la pared del edificio pequeño, acciona la palanca W bajo la Y.",
+      "action": "Gira a la derecha al entrar. Busca la Y en el edificio pequeño y jala la palanca W que está a su derecha.",
       "landmark": "En el extremo norte de Grassrivers, cerca de Breakwater Quarry.",
       "signal": "Un mensaje te confirma enseguida que activaste bien las 12 subestaciones. (U-235 REACTOR2 19-06)",
       "location": "Mariana County",

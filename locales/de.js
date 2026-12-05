@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "Geh links am Gebäude entlang. Zieh unter dem Buchstaben B den Hebel D.",
+      "action": "Geh links am Gebäude entlang. Zieh an der Wand mit dem B den Hebel D.",
       "landmark": "An der Grisette Avenue südwestlich von Boone Speedway.",
       "signal": "Betätige den Schalter einmal und fahr weiter. Die SMS kommt nach dem letzten Umspannwerk.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "Biege am Eingang rechts ab. Zieh am kleinen Gebäude unter dem Y den Hebel W.",
+      "action": "Geh hinter dem Tor nach rechts. Such das Y am kleinen Gebäude und zieh rechts davon den Hebel W.",
       "landmark": "Am Nordrand von Grassrivers bei Breakwater Quarry.",
       "signal": "Eine SMS bestätigt dir sofort, dass du alle zwölf Umspannwerke richtig aktiviert hast. (U-235 REACTOR2 19-06)",
       "location": "Mariana County",

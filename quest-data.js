@@ -538,7 +538,7 @@ const QUEST = {
       "location": "Grisette Avenue",
       "wall": "B",
       "symbol": "D",
-      "action": "Obejdi budovu zleva a podle štítku vyber páku D pod označením B.",
+      "action": "Obejdi budovu zleva. Na stěně s písmenem B zatáhni za páku D.",
       "landmark": "Grisette Avenue, jihozápadně od Boone Speedway.",
       "x": -2826,
       "y": -3587,
@@ -567,7 +567,7 @@ const QUEST = {
         }
       ],
       "en": {
-        "action": "Follow the left side of the building. Under the letter B, check the label and pull the lever marked D.",
+        "action": "Follow the left side of the building. On the wall marked B, pull lever D.",
         "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
       },
@@ -585,7 +585,7 @@ const QUEST = {
       "location": "Mariana County",
       "wall": "Y",
       "symbol": "W",
-      "action": "Po vstupu do areálu se dej vpravo. Na stěně malé budovy zatáhni za páku W pod písmenem Y.",
+      "action": "Po vstupu do areálu se dej vpravo. Na malé budově najdi písmeno Y. Napravo od něj zatáhni za páku W.",
       "landmark": "Severní okraj Grassrivers poblíž lomu Breakwater Quarry.",
       "x": -3760,
       "y": -1704,
@@ -614,7 +614,7 @@ const QUEST = {
         }
       ],
       "en": {
-        "action": "Turn right as you enter the compound. On the wall of the small building, pull the lever marked W under the letter Y.",
+        "action": "Turn right inside the gate. Find the Y on the small building and pull the W lever to its right.",
         "landmark": "On the northern edge of Grassrivers, near Breakwater Quarry.",
         "signal": "After the final lever, look for the text “U-235 REACTOR2 19-06”. Once it arrives, head to the reactor."
       },

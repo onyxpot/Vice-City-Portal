@@ -624,7 +624,7 @@ footer.language-links noscript a {margin-inline-end:12px}
   .map-views .switch button[aria-pressed=true] {box-shadow:none;text-decoration:underline;text-decoration-color:#ff9aab;text-underline-offset:.3em}
 }
 
-#allStops {padding:5px 8px;min-height:32px;background:transparent;border:0;color:#ffb1c0;font-size:.81rem;font-weight:650;text-decoration:underline;text-underline-offset:.23em}
+#allStops {padding:0;min-height:32px;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:start;text-decoration:underline;text-decoration-color:#c28799;text-decoration-thickness:1px;text-underline-offset:.23em}
 #allStops:hover {color:#ffdadf}
 #stopOverview {box-sizing:border-box;position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#14161d;color:var(--text);overscroll-behavior:contain}
 body:has(#stopOverview[open]) {overflow:hidden}
@@ -644,9 +644,9 @@ body:has(#stopOverview[open]) {overflow:hidden}
 @media (max-width:900px) {
   .layout aside:has(#allStops) {display:grid;grid-template-columns:minmax(0,1fr) auto}
   .layout aside .sidehead:has(#allStops) {display:flex;grid-column:2;grid-row:1;padding:0 4px;max-width:32vw;border:0;border-inline-start:1px solid var(--line)}
-  .sidehead:has(#allStops) h2 {display:none}
+  .sidehead:has(#allStops) h2 {font-size:.84rem;margin:0}
   .layout aside #list {min-width:0;grid-column:1;grid-row:1}
-  #allStops {min-height:44px;line-height:1.16}
+  #allStops {min-height:44px;padding-inline:4px;line-height:1.16;overflow-wrap:anywhere}
 }
 
 #rideApproachKey {color:#ffd4df;font-size:.81rem;margin:3px 4px 0}

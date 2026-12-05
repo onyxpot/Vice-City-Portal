@@ -105,14 +105,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "Follow the left side of the building. Under the letter B, check the label and pull the lever marked D.",
+      "action": "Follow the left side of the building. On the wall marked B, pull lever D.",
       "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "Turn right as you enter the compound. On the wall of the small building, pull the lever marked W under the letter Y.",
+      "action": "Turn right inside the gate. Find the Y on the small building and pull the W lever to its right.",
       "signal": "A text immediately confirms you got all 12 substations right. (U-235 REACTOR2 19-06)",
       "landmark": "On the northern edge of Grassrivers, near Breakwater Quarry.",
       "location": "Mariana County",

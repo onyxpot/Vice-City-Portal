@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "건물 왼쪽으로 가세요. B 글자 아래의 D 레버를 당기세요.",
+      "action": "건물 왼쪽으로 가세요. B가 적힌 벽에서 D 레버를 당기세요.",
       "landmark": "Boone Speedway 남서쪽 Grisette Avenue에 있습니다.",
       "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "입구에서 오른쪽으로 가세요. 작은 건물 벽의 Y 아래에 있는 W 레버를 당기세요.",
+      "action": "입구에서 오른쪽으로 가세요. 작은 건물 벽의 Y를 찾고 글자 오른쪽의 W 레버를 당기세요.",
       "landmark": "Grassrivers 북쪽 끝의 Breakwater Quarry 근처입니다.",
       "signal": "변전소 12곳을 제대로 돌았다는 문자가 바로 와. (U-235 REACTOR2 19-06)",
       "location": "Mariana County",

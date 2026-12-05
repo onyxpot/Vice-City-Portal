@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "沿建築左側走，在 B 字樣下找到並拉動 D 拉桿。",
+      "action": "沿建築左側走，在寫有 B 的牆上拉動 D 拉桿。",
       "landmark": "位於 Boone Speedway 西南方的 Grisette Avenue。",
       "signal": "操作一次即可前往下一站。完成最後一座變電站後才會收到簡訊。",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "進門後右轉，在小樓外牆找到 Y，拉動下面標有 W 的拉桿。",
+      "action": "進門後右轉。在小樓外牆找到 Y，拉動字母右側標有 W 的拉桿。",
       "landmark": "在 Grassrivers 北端，靠近 Breakwater Quarry。",
       "signal": "簡訊會立刻傳來，表示你把 12 座變電站都走對了。 (U-235 REACTOR2 19-06)",
       "location": "Mariana County",

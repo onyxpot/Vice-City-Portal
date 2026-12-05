@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "Longe le bâtiment par la gauche. Sous la lettre B, actionne le levier D.",
+      "action": "Longe le bâtiment par la gauche. Sur le mur marqué B, actionne le levier D.",
       "landmark": "Sur Grisette Avenue, au sud-ouest de Boone Speedway.",
       "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "Tourne à droite à l’entrée. Sur le mur du petit bâtiment, actionne le levier W sous la lettre Y.",
+      "action": "Tourne à droite après le portail. Repère le Y sur le petit bâtiment et actionne le levier W à droite de la lettre.",
       "landmark": "Au nord de Grassrivers, près de Breakwater Quarry.",
       "signal": "Un SMS te confirme aussitôt que tu as activé les 12 postes dans le bon ordre. (U-235 REACTOR2 19-06)",
       "location": "Mariana County",

@@ -115,14 +115,14 @@ const GUIDE_LOCALE = {
       "ride": "gellhorn"
     },
     {
-      "action": "Idź wzdłuż lewej strony budynku. Pod literą B pociągnij dźwignię D.",
+      "action": "Idź wzdłuż lewej strony budynku. Na ścianie z literą B pociągnij dźwignię D.",
       "landmark": "Przy Grisette Avenue, na południowy zachód od Boone Speedway.",
       "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
     {
-      "action": "Za wjazdem skręć w prawo. Na ścianie małego budynku pociągnij dźwignię W pod literą Y.",
+      "action": "Za bramą skręć w prawo. Znajdź Y na małym budynku i pociągnij dźwignię W na prawo od litery.",
       "landmark": "Na północnym krańcu Grassrivers, blisko Breakwater Quarry.",
       "signal": "SMS od razu potwierdzi, że wszystkie 12 podstacji działa jak trzeba. (U-235 REACTOR2 19-06)",
       "location": "Mariana County",
