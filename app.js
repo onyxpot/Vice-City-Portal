@@ -162,8 +162,10 @@ $('complete').onclick = () => {
   if (selected <= done) {
     if (selected < done && !confirm(t('confirm',{n:selected}))) return;
     updateProgress(selected - 1);
-  } else if (selected === done + 1) updateProgress(selected);
-  else choose(currentId());
+  } else if (selected === done + 1) {
+    updateProgress(selected);
+    document.dispatchEvent(new Event('guide:checkpoint-completed'));
+  } else choose(currentId());
   if (selected !== previous) {
     const heading = $('name');
     heading.focus({preventScroll:true});

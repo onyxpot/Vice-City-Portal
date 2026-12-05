@@ -168,3 +168,26 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
   .detail .actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px}
   .detail .actions button {padding-inline:7px;line-height:1.2}
 }
+
+.support-invitation {
+  display:inline-flex; align-items:center; gap:5px; min-height:24px;
+  font-size:.84rem; font-weight:550; color:#e7c7d2; text-decoration:none;
+}
+.support-heart {
+  width:16px; height:16px; flex:none; background:#ffa7be;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 4.9a5.3 5.3 0 0 0-7.5 0L12 6l-1-1.1a5.3 5.3 0 0 0-7.5 7.5L12 21l8.5-8.6a5.3 5.3 0 0 0 0-7.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.support-invitation:is(:hover,:focus-visible) {color:#ffd2df;text-decoration:underline;text-underline-offset:.2em}
+.step-article header {flex-wrap:wrap;column-gap:10px;row-gap:2px}
+.step-article header > span {margin-inline-end:auto;white-space:nowrap}
+@media (max-width:680px) {
+  .support-invitation {font-size:.77rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .support-invitation.acknowledge .support-heart {animation:support-heartbeat .75s ease-out 1}
+  @keyframes support-heartbeat {
+    0%,100% {transform:scale(1)}
+    32% {transform:scale(1.19)}
+    62% {transform:scale(.97)}
+  }
+}

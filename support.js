@@ -1,7 +1,6 @@
 'use strict';
 
 (() => {
-  // Paste the public HTTPS address of JSpace's connected payment page here.
   const supportPage = 'https://ko-fi.com/jspace';
   if (!supportPage) return;
 
@@ -10,12 +9,15 @@
   if (url.protocol !== 'https:' || url.username || url.password) return;
 
   const labels = {
-    cs: 'Podpořit JSpace', en: 'Support JSpace', de: 'JSpace unterstützen',
-    es: 'Apoyar a JSpace', 'es-MX': 'Apoyar a JSpace', fr: 'Soutenir JSpace',
-    it: 'Sostieni JSpace', pl: 'Wesprzyj JSpace', 'pt-BR': 'Apoiar JSpace',
-    ru: 'Поддержать JSpace', ja: 'JSpaceを応援する', ko: 'JSpace 후원하기',
-    'zh-Hans': '支持 JSpace', 'zh-Hant': '支持 JSpace'
+    cs: ['Podpořit JSpace', 'Poděkovat'], en: ['Support JSpace', 'Say thanks'],
+    de: ['JSpace unterstützen', 'Danke sagen'], es: ['Apoyar a JSpace', 'Dar las gracias'],
+    'es-MX': ['Apoyar a JSpace', 'Dar las gracias'], fr: ['Soutenir JSpace', 'Dire merci'],
+    it: ['Sostieni JSpace', 'Ringrazia'], pl: ['Wesprzyj JSpace', 'Podziękuj'],
+    'pt-BR': ['Apoiar JSpace', 'Agradecer'], ru: ['Поддержать JSpace', 'Поблагодарить'],
+    ja: ['JSpaceを応援する', '応援する'], ko: ['JSpace 후원하기', '응원하기'],
+    'zh-Hans': ['支持 JSpace', '表示感谢'], 'zh-Hant': ['支持 JSpace', '表達感謝']
   };
+  const [fullLabel, shortLabel] = labels[document.documentElement.lang] || labels.en;
   const footer = document.querySelector('footer');
   if (!footer) return;
   const link = document.createElement('a');
@@ -23,7 +25,37 @@
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'support-link';
-  link.textContent = labels[document.documentElement.lang] || labels.en;
+  link.textContent = fullLabel;
   link.title = url.hostname + url.pathname;
   footer.insertBefore(link, footer.querySelector('small'));
+
+  const byline = document.querySelector('.byline');
+  const articleHeader = document.querySelector('.step-article header');
+  if (!byline && !articleHeader) return;
+  const invitation = link.cloneNode(false);
+  invitation.className = 'support-invitation';
+  invitation.textContent = shortLabel;
+  invitation.setAttribute('aria-label', shortLabel + ' · ' + fullLabel + ' (Ko-fi)');
+  invitation.title = fullLabel + ' · Ko-fi';
+  const heart = document.createElement('span');
+  heart.className = 'support-heart';
+  heart.setAttribute('aria-hidden', 'true');
+  invitation.prepend(heart);
+  if (byline) byline.after(invitation);
+  else articleHeader.append(invitation);
+
+  if (!byline) return;
+  document.addEventListener('guide:checkpoint-completed', () => {
+    const key = 'vice-city-portal.support-heart.v1';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try { if (sessionStorage.getItem(key)) return; } catch { /* Optional storage. */ }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try { sessionStorage.setItem(key, '1'); } catch { /* Once per page without storage. */ }
+      invitation.classList.add('acknowledge');
+    }, {threshold:0.75});
+    observer.observe(invitation);
+  }, {once:true});
 })();
