@@ -602,3 +602,49 @@ footer.language-links noscript a {margin-inline-end:12px}
   mask-image:linear-gradient(110deg,#0009,#000 46%);
 }
 @media(min-width:901px) { .guide-mark img {top:-7px} }
+
+/* Map and stills share one surface. Captions sit directly beneath the prints. */
+.visuals {border:0;background:transparent}
+.visuals .gallery {border:0;padding:7px 10px 6px}
+.visuals .shot {border:0;border-radius:0;background:transparent;overflow:visible}
+.visuals .shot b {padding:3px 4px 2px;font-weight:600;line-height:1.28}
+.visuals .shot:hover b, .visuals .shot:focus-visible b {color:#ffd4dc;text-decoration:underline;text-underline-offset:.2em}
+.visuals .shot-frame {--ink-cut:polygon(0 3%,99% 0,100% 97%,1% 100%)}
+.visuals .shot:nth-child(even) .shot-frame {--ink-cut:polygon(1% 0,100% 3%,99% 100%,0 97%)}
+.map-views .switch {border:0;background:transparent;padding:0;gap:3px}
+.map-views .switch button {min-height:32px;padding:4px 10px}
+.detail .actions {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 10px}
+.detail .actions button {flex:0 1 auto;max-width:100%;line-height:1.25}
+#complete {padding:6px 11px;min-height:34px;font-size:.88rem}
+#video {min-height:34px;padding:5px 4px;background:transparent;border:0;color:#a6d9cd;font-size:.84rem;gap:.4rem}
+#video:hover, #video:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+@media (pointer:coarse) {
+  .map-views .switch button, #complete, #video {min-height:44px}
+  .map-views .switch button, #complete {border-block:4px solid transparent;background-clip:padding-box}
+  .map-views .switch button[aria-pressed=true] {box-shadow:none;text-decoration:underline;text-decoration-color:#ff9aab;text-underline-offset:.3em}
+}
+
+#allStops {padding:5px 8px;min-height:32px;background:transparent;border:0;color:#ffb1c0;font-size:.81rem;font-weight:650;text-decoration:underline;text-underline-offset:.23em}
+#allStops:hover {color:#ffdadf}
+#stopOverview {box-sizing:border-box;position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#14161d;color:var(--text);overscroll-behavior:contain}
+body:has(#stopOverview[open]) {overflow:hidden}
+.overview-inner {width:min(100%,48rem);margin-inline:auto;padding:0 clamp(16px,4vw,36px) 5rem}
+.overview-head {position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 12px;background:#14161d;border-bottom:1px solid var(--line)}
+.overview-head h2 {font-size:clamp(1.13rem,3vw,1.65rem);line-height:1.2}
+#stopOverviewClose {flex:none}
+#stopOverviewBody {line-height:1.5}
+#stopOverviewBody p {margin:.4em 0;color:#bcc1cc}
+#stopOverviewBody > p {margin:1rem 0}
+#stopOverviewBody ol {padding-inline-start:2.2rem}
+#stopOverviewBody li {padding:0 0 .85rem .35rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+#stopOverviewBody li::marker {color:#ffa0b2;font:600 .85rem var(--mono)}
+#stopOverviewBody h3 {font-size:1.03rem}
+#stopOverviewBody a {color:var(--text);text-underline-offset:.2em}
+#stopOverviewBody a[aria-current] {color:#ffa0b2}
+@media (max-width:900px) {
+  .layout aside:has(#allStops) {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .layout aside .sidehead:has(#allStops) {display:flex;grid-column:2;grid-row:1;padding:0 4px;max-width:32vw;border:0;border-inline-start:1px solid var(--line)}
+  .sidehead:has(#allStops) h2 {display:none}
+  .layout aside #list {min-width:0;grid-column:1;grid-row:1}
+  #allStops {min-height:44px;line-height:1.16}
+}

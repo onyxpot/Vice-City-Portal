@@ -487,7 +487,7 @@ try {
   }
 } catch { /* Use the current checkpoint on a fresh visit. */ }
 function checkpointFromLink() {
-  const match = /^#checkpoint-(\d+)$/.exec(location.hash);
+  const match = /^#checkpoint-(\d+)(?:-helicopter)?$/.exec(location.hash);
   const number = match ? Number(match[1]) : 0;
   return number >= 1 && number <= total ? number : null;
 }
@@ -547,10 +547,55 @@ if (linkedPoint) {
   selected = linkedPoint;
   if (linkedPoint !== restoredPoint) mode = 'detail';
 }
+function openLinkedRideHint() {
+  if (!rideHint || !checkpointFromLink() || !location.hash.endsWith('-helicopter')) return;
+  document.querySelector('.landnotes').open = true;
+  rideHint.open = false;
+  const trigger = rideHint.querySelector('summary');
+  trigger.focus({preventScroll:true});
+  trigger.scrollIntoView({block:'center'});
+}
 window.addEventListener('hashchange', () => {
   if (openWelcomeLink()) return;
   const id = checkpointFromLink();
-  if (id) choose(id);
+  if (id) {
+    choose(id);
+    openLinkedRideHint();
+  }
 });
 render();
 document.querySelector('.landnotes').open = expandLandmarks;
+openLinkedRideHint();
+
+const stopOverview = $('stopOverview');
+const overviewTrigger = $('allStops');
+const fullGuide = document.querySelector('details.walkthrough');
+if (stopOverview && overviewTrigger && fullGuide) {
+  const overviewBody = $('stopOverviewBody');
+  for (const child of Array.from(fullGuide.children)) {
+    if (child.tagName !== 'SUMMARY') overviewBody.append(child);
+  }
+  fullGuide.remove();
+  const links = Array.from(overviewBody.querySelectorAll('li h3 a'));
+  overviewTrigger.hidden = false;
+  overviewTrigger.onclick = () => {
+    links.forEach((link, index) => {
+      if (index + 1 === selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    stopOverview.showModal();
+    stopOverview.scrollTop = 0;
+    $('stopOverviewTitle').focus({preventScroll:true});
+  };
+  $('stopOverviewClose').onclick = () => stopOverview.close();
+  overviewBody.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    const index = links.indexOf(link);
+    if (index < 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    stopOverview.close();
+    choose(index + 1);
+    $('name').focus({preventScroll:true});
+    $('name').scrollIntoView({block:'start'});
+  });
+}
