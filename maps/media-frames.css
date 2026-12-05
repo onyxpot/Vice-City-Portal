@@ -1,0 +1,55 @@
+/* The ink sits behind the inset media. Interactive corners remain usable. */
+.ink-frame {
+  --ink-size: clamp(7px, 1.15vw, 15px);
+  --ink-cut: polygon(
+    0 calc(.48 * var(--ink-size)), calc(100% - .38 * var(--ink-size)) 0,
+    100% calc(100% - .62 * var(--ink-size)), calc(.34 * var(--ink-size)) 100%
+  );
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--ink-size) var(--ink-size) calc(1.13 * var(--ink-size)) calc(.91 * var(--ink-size));
+}
+
+.ink-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #0b0a10;
+  clip-path: var(--ink-cut);
+  pointer-events: none;
+}
+
+.ink-frame > .ink-image { clip-path: var(--ink-cut); }
+
+.checkpoint-map-frame {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.ride-map-frame { max-width: 42rem; }
+.ride-map-frame > .ride-map { border-radius: 0; }
+
+.shot-frame, .hint-frame { display: block; }
+.shot-frame { --ink-size: clamp(3px, .55vw, 6px); }
+.hint-frame { --ink-size: clamp(5px, .8vw, 9px); max-width: 28rem; }
+button.hint-shot { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.viewer-frame { margin: 10px auto; }
+.viewer-frame > #largeShot {
+  margin: 0;
+  max-height: calc(70dvh - 2.2 * var(--ink-size));
+}
+.article-map-frame > .step-map { clip-path: var(--ink-cut); }
+.article-map-frame .step-map img { border-radius: 0; }
+
+.step-guide[data-cue="tv"] .important::before {
+  box-sizing: border-box;
+  border: 3px solid #0b0a10;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #0b0a10;
+  clip-path: polygon(0 3%, 98% 0, 100% 97%, 2% 100%);
+}

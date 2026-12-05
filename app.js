@@ -427,17 +427,21 @@ function renderGallery(p) {
   $('pictures').replaceChildren(...p.views.slice(1).map((view,i) => {
     const card = document.createElement('button');
     card.className = 'shot';
+    const frame = document.createElement('span');
+    frame.className = 'ink-frame shot-frame';
     const img = document.createElement('img');
+    img.className = 'ink-image';
     img.loading = 'lazy'; img.alt = ''; img.src = view.url;
     img.onerror = () => {
       const error = document.createElement('span');
       error.className = 'badPhoto';
       error.textContent = t('photoError');
-      img.replaceWith(error);
+      frame.replaceWith(error);
     };
     const label = document.createElement('b');
     writePhotoCaption(label, photoCaption(view));
-    card.append(img,label);
+    frame.append(img);
+    card.append(frame,label);
     card.onclick = () => { showShot(i+1); $('viewer').showModal(); };
     return card;
   }));
