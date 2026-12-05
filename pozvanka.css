@@ -641,10 +641,10 @@ footer.language-links noscript a {margin-inline-end:12px}
 
 
 .tower-print {
-  --frame: clamp(7px, 1vw, 14px);
-  --cut: polygon(0 3%, 99.3% 0, 100% 96.5%, .8% 100%);
-  padding: var(--frame) var(--frame) calc(var(--frame) * 1.2) calc(var(--frame) * .85);
-  background: #0b0a10;
+  --frame: clamp(14px, 2.2vw, 29px);
+  --cut: polygon(0 3.8%, 99% 0, 100% 96%, 1% 100%);
+  padding: calc(var(--frame) * .85) var(--frame) calc(var(--frame) * 1.28) calc(var(--frame) * .8);
+  background: #07070b;
   clip-path: var(--cut);
 }
 .tower-window {overflow:hidden;clip-path:var(--cut)}
