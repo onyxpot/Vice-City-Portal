@@ -23,6 +23,7 @@
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'support-link';
-  link.textContent = (labels[document.documentElement.lang] || labels.en) + ' ↗';
+  const destination = ['ko-fi.com', 'www.ko-fi.com'].includes(url.hostname) ? ' · Ko-fi' : '';
+  link.textContent = (labels[document.documentElement.lang] || labels.en) + destination + ' ↗';
   footer.insertBefore(link, footer.querySelector('small'));
 })();
