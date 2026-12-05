@@ -653,6 +653,7 @@ body:has(#stopOverview[open]) {overflow:hidden}
 #rideApproachKey::before {content:"";display:inline-block;width:1.6em;height:3px;background:#ffabc0;vertical-align:middle;margin-inline-end:.45em}
 .crimson-walk {max-width:28rem;margin-top:8px}
 .crimson-walk figure {margin:0;min-width:0}
-.crimson-walk img {display:block;width:100%;aspect-ratio:2.4;object-fit:cover;object-position:center 38%;height:auto}
+.crimson-door {aspect-ratio:2.4;overflow:hidden}
+.crimson-door img {display:block;width:143%;max-width:none;height:auto;transform:translate(-28%, -12%);filter:brightness(1.12)}
 .crimson-walk figcaption, .crimson-walk .crimson-lift {padding-top:5px;font-size:.87rem;line-height:1.4}
 .crimson-credit {display:block;margin-top:6px;color:var(--muted);font-size:.68rem}
