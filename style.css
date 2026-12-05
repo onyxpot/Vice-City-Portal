@@ -107,3 +107,6 @@
 #clipPhases button{padding:6px 12px;font-size:.88rem;min-height:36px}
 #clipPhases button[aria-current=step]{background:#244039;border-color:var(--mint);color:#c3ffeb}
 @media (max-height:520px) and (orientation:landscape){#videoDialog{max-height:98dvh}#videoScreen{height:55dvh;min-height:0}#videoScreen video{min-height:0}}
+
+.author-contact{font-size:.84rem;color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:680px){.author-contact{font-size:.76rem}}
