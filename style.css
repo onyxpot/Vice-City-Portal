@@ -275,8 +275,8 @@ body {
   width:min(80rem,calc(100% - clamp(20px,5vw,72px)));
   max-width:none; max-height:calc(100dvh - clamp(16px,5vh,48px)); margin:auto; padding:0;
   border:3px solid transparent; border-radius:14px; overscroll-behavior:contain;
-  background:linear-gradient(115deg,#231e29,#181b23 65%) padding-box,
-    linear-gradient(125deg,#ec71ad,#ff98c2 19%,#94426b 48%,#c45d93 73%,#f887ba) border-box;
+  background:linear-gradient(116deg,#29202d,#1d1c29 54%,#181d2b) padding-box,
+    linear-gradient(125deg,#f9ae76,#fa85a4 24%,#9c5688 52%,#8472ac 78%,#f69cb3) border-box;
   box-shadow:0 0 16px #f247953f,0 24px 80px #0008;
 }
 #welcome::backdrop {background:#080b12cd}
@@ -287,7 +287,9 @@ html:has(#welcome[open]) {overflow:hidden}
   column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
   min-height:min(80svh,51rem);
 }
-.welcome-logo {grid-area:logo;width:min(100%,21rem);height:auto;display:block;margin-left:-2%}
+.welcome-mast {grid-area:logo;display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.welcome-game {width:clamp(50px,5.8vw,82px);height:auto;flex:none}
+.welcome-logo {width:min(66%,18rem);height:auto;display:block}
 .welcome-scene {grid-area:scene;margin:0;align-self:center;min-width:0}
 .welcome-scene img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:50% 35%;border-radius:4px}
 .welcome-scene figcaption {margin-top:8px;color:#c1b9c4;font:.76rem/1.4 var(--mono)}
@@ -296,26 +298,45 @@ html:has(#welcome[open]) {overflow:hidden}
 .welcome-letter p {font-size:clamp(1rem,1.28vw,1.16rem);line-height:1.45;color:#e5e2e6;margin:13px 0 0;max-width:39ch}
 .welcome-letter .welcome-signal {margin-top:5px;color:#c9d4d0}
 .welcome-signal strong {color:#b0ebd8}
-#welcomeStart {display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:46px;margin:20px 0 0;padding:10px 20px;border:0;border-radius:8px;background:#a0e8d2;color:#132e27;font-weight:700}
-#welcomeStart span {font-size:1.2em;line-height:1}
+#welcomeStart {
+  position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;
+  min-height:46px;margin:17px 0 0;padding:5px 3px 8px;
+  color:#ffd5b5;background:transparent;border:0;border-radius:0;font-weight:690;
+}
+#welcomeStart::before {
+  content:"";position:absolute;bottom:5px;left:25px;right:3px;height:2px;
+  background:linear-gradient(90deg,#ffb999b3,#f88faa99);
+}
+#welcomeStart::after {
+  content:"";position:absolute;right:0;bottom:3px;width:6px;height:6px;border-radius:50%;background:#ffa7ac;
+}
+#welcomeStart .waypoint {
+  position:relative;width:14px;height:14px;flex:none;margin:0 1px 3px;
+  border:2px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+}
+#welcomeStart .waypoint::after {
+  content:"";position:absolute;width:4px;height:4px;left:3px;top:3px;border-radius:50%;background:currentColor;
+}
+#welcomeStart:is(:hover,:focus-visible) {color:#fff2df}
+#welcomeStart:is(:hover,:focus-visible)::before {background:currentColor}
 #welcomeClose {position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;background:transparent;border:0;color:#e0d6df;font-size:1.65rem;line-height:1}
 .welcome-rules {
   grid-area:rules; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr) minmax(0,1fr);
   margin:clamp(22px,4vh,42px) 0 0; padding:0; list-style:none; line-height:1.4;
 }
 .welcome-rules li {
-  --ink:#f2bfd2;
+  --ink:#ffca9e;
   --panel:polygon(0 10px,100% 0,calc(100% - 23px) calc(100% - 6px),0 100%);
   position:relative; isolation:isolate; display:grid; align-content:center; gap:4px;
   min-width:0; padding:22px 26px; overflow-wrap:anywhere; text-wrap:pretty;
 }
 .welcome-rules li:nth-child(2) {
-  --ink:#d7cbea;
+  --ink:#ffc0cb;
   --panel:polygon(23px 0,calc(100% - 18px) 7px,100% 100%,0 calc(100% - 6px));
   margin-left:-16px; padding-inline:34px;
 }
 .welcome-rules li:last-child {
-  --ink:#b6ded8;
+  --ink:#d3c7f7;
   --panel:polygon(0 7px,100% 0,100% calc(100% - 8px),18px 100%);
   margin-left:-11px; padding-inline-start:31px;
 }
@@ -325,16 +346,16 @@ html:has(#welcome[open]) {overflow:hidden}
 }
 /* Each panel carries a different print detail, concentrated at its trailing edge. */
 .welcome-rules li {
-  --paper:linear-gradient(112deg,#3b2c37 0%,#362934 61%,#543245 100%);
-  --print:radial-gradient(circle,#f2a6ca99 .85px,transparent 1.15px) right top / 4px 4px repeat;
+  --paper:linear-gradient(112deg,#403032 0%,#3e2d33 61%,#694543 100%);
+  --print:radial-gradient(circle,#ffc391aa .85px,transparent 1.15px) right top / 4px 4px repeat;
 }
 .welcome-rules li:nth-child(2) {
-  --paper:linear-gradient(126deg,#383144 0%,#2d2939 65%,#40354e 100%);
-  --print:linear-gradient(125deg,transparent 72%,#ccabd64d 72% 73%,transparent 73% 76%,#d1b3e94d 76% 76.6%,transparent 76.6%);
+  --paper:linear-gradient(126deg,#402d3e 0%,#372a3c 65%,#603a51 100%);
+  --print:linear-gradient(125deg,transparent 72%,#f6a7c65a 72% 73%,transparent 73% 76%,#f6b3cb66 76% 76.6%,transparent 76.6%);
 }
 .welcome-rules li:last-child {
-  --paper:linear-gradient(110deg,#253638 0%,#253338 60%,#34454a 100%);
-  --print:repeating-radial-gradient(circle at 115% 140%,transparent 0 11px,#a4d5cc55 11px 12px,transparent 12px 19px);
+  --paper:linear-gradient(110deg,#2e3046 0%,#302d46 60%,#41405c 100%);
+  --print:repeating-radial-gradient(circle at 115% 140%,transparent 0 11px,#c1ade36b 11px 12px,transparent 12px 19px);
 }
 .welcome-rules li::before {
   background:var(--paper);
@@ -350,7 +371,9 @@ html:has(#welcome[open]) {overflow:hidden}
 @media (max-width:740px) {
   #welcome {border-width:3px}
   .welcome-card {grid-template-columns:1fr;grid-template-areas:"logo" "scene" "letter" "rules";min-height:0;padding:20px clamp(18px,6vw,40px) 28px}
-  .welcome-logo {width:clamp(135px,41vw,245px)}
+  .welcome-mast {gap:14px}
+  .welcome-game {width:clamp(43px,12vw,63px)}
+  .welcome-logo {width:clamp(135px,39vw,215px)}
   .welcome-scene {margin:12px calc(7px - clamp(18px,6vw,40px)) 0}
   .welcome-scene img {height:clamp(128px,26svh,260px);max-height:56vw;object-position:50% 20%}
   .welcome-scene figcaption {margin:6px calc(clamp(18px,6vw,40px) - 7px) 0;font-size:.68rem}
