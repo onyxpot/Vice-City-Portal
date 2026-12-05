@@ -7,10 +7,17 @@ const key = 'vice-city-portal.progress.v1';
 const pad = n => String(n).padStart(2, '0');
 let done = QUEST.initialDone;
 let storageFailed = false;
+let stepStartedAt;
 function readProgress() {
+  stepStartedAt = null;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (Number.isInteger(saved?.done) && saved.done >= 0 && saved.done <= total) return saved.done;
+    if (Number.isInteger(saved?.done) && saved.done >= 0 && saved.done <= total) {
+      if (Number.isSafeInteger(saved.stepStartedAt) && saved.stepStartedAt > 0 && saved.stepStartedAt <= Date.now()) {
+        stepStartedAt = saved.stepStartedAt;
+      }
+      return saved.done;
+    }
   } catch (error) {
     storageFailed = error.name !== 'SyntaxError';
   }
@@ -52,8 +59,7 @@ $('language').onchange = () => {
 function choose(id, showDetail = true) {
   if (id !== selected && $('videoDialog').open) $('videoDialog').close();
   if (id !== selected) {
-    window.guideStats?.flush();
-    window.guideStats?.event('checkpoint-view', {checkpoint: id});
+    window.guideStats?.view(id, selected);
   }
   selected = id;
   if (showDetail) mode = 'detail';
@@ -62,10 +68,11 @@ function choose(id, showDetail = true) {
 }
 function resetView() { zoom = 1; panX = 0; panY = 0; }
 function updateProgress(value) {
-  window.guideStats?.event(value > done ? 'checkpoint-complete' : 'checkpoint-undo', {checkpoint: selected});
+  window.guideStats?.progress(value);
+  stepStartedAt = Date.now();
   done = value;
   try {
-    localStorage.setItem(key, JSON.stringify({done}));
+    localStorage.setItem(key, JSON.stringify({done, stepStartedAt}));
     storageFailed = false;
   } catch { storageFailed = true; }
   choose(currentId());

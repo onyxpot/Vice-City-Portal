@@ -11,25 +11,31 @@
   try {
     if (localStorage.getItem('vice-city-portal.stats-consent') === 'no') return;
   } catch { /* Storage is optional. */ }
+  const openedAt = Date.now();
+  const seen = new Set();
+  const pending = [];
   let started = false;
   let interacted = false;
   let since = null;
 
   function send(name, data) {
-    if (!started || !window.umami) return;
-    Promise.resolve(window.umami.track(name, data)).catch(() => {});
+    const properties = {checkpoint: selected, completed: done, ...data};
+    if (!started) {
+      if (pending.length < 50) pending.push([name, properties]);
+      return;
+    }
+    Promise.resolve(window.umami.track(name, properties)).catch(() => {});
   }
 
   function flush() {
     if (since === null) return;
     const now = performance.now();
-    const seconds = Math.floor(Math.min(now - since, 120000) / 1000);
+    const seconds = Math.round((now - since) / 100) / 10;
     since = now;
     if (seconds > 0) send('guide-visible', {seconds, checkpoint: selected});
   }
 
   function visibility() {
-    if (!started) return;
     if (document.visibilityState === 'visible') {
       if (since === null) since = performance.now();
     } else {
@@ -38,12 +44,31 @@
     }
   }
 
+  function view(id, from) {
+    flush();
+    send('checkpoint-view', {
+      checkpoint: id, from_checkpoint: from, revisit: seen.has(id), status: stateOf(id)
+    });
+    seen.add(id);
+  }
+
+  function progress(next) {
+    flush();
+    const advancing = next > done;
+    const change = {before: done, completed: next};
+    if (advancing) {
+      change.elapsed_seconds = Math.max(0, Math.round((Date.now() - (stepStartedAt ?? openedAt)) / 1000));
+      change.timed_from = stepStartedAt ? 'previous-progress-change' : 'guide-open';
+    }
+    send(advancing ? 'checkpoint-complete' : 'checkpoint-undo', change);
+    if (next === 0 && done > 0) send('progress-reset', change);
+  }
+
   function begin() {
     if (started || !window.umami) return;
     started = true;
     Promise.resolve(window.umami.track()).catch(() => {});
-    send('checkpoint-view', {checkpoint: selected});
-    visibility();
+    for (const [name, properties] of pending.splice(0)) send(name, properties);
     setInterval(flush, 120000);
   }
 
@@ -62,7 +87,9 @@
     doNotTrack: 'true', beforeSend: 'guideStatsBeforeSend'
   });
   script.onload = begin;
-  window.guideStats = {event: send, flush};
+  window.guideStats = {event: send, view, progress};
+  view(selected, 0);
+  visibility();
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', () => { flush(); since = null; });
   window.addEventListener('pageshow', visibility);
