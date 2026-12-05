@@ -97,9 +97,13 @@
 #videoTitle{font-size:clamp(1rem,3vw,1.4rem)}
 #videoClose{min-width:40px;height:40px;font-size:1.4rem}
 #videoScreen{background:#090a0d;aspect-ratio:16/9;min-height:200px}
-#videoScreen iframe{width:100%;height:100%;min-height:200px;display:block;border:0}
+#videoScreen video{object-fit:contain;width:100%;height:100%;min-height:200px;display:block;border:0}
 .video-nav{display:flex;align-items:center;gap:8px;margin-top:10px}.video-nav button{min-height:40px;padding:5px 14px}.video-nav a{margin-left:auto;font-size:.9rem}
 .language-links{display:flex;gap:.4rem 1rem;flex-wrap:wrap}
 .language-entry{padding-block:3rem}.language-entry nav{margin-top:1.5rem}
 @media(max-width:680px){#video,#complete{min-height:44px}.brand span{letter-spacing:.025em}.preferences{gap:4px}.quest-subtitle{font-size:.72rem}}
 @media(max-width:460px){.brand span i,.brand span i+span{display:none}.brand span{max-width:100px;font-size:.62rem}.toolbar{flex-wrap:wrap;row-gap:5px}}
+#clipPhases{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#clipPhases button{padding:6px 12px;font-size:.88rem;min-height:36px}
+#clipPhases button[aria-current=step]{background:#244039;border-color:var(--mint);color:#c3ffeb}
+@media (max-height:520px) and (orientation:landscape){#videoDialog{max-height:98dvh}#videoScreen{height:55dvh;min-height:0}#videoScreen video{min-height:0}}

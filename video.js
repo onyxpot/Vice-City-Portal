@@ -1,88 +1,96 @@
 'use strict';
 
 const videoDialog = $('videoDialog');
-const videoId = 'RQKhlKn6AEQ';
-let player;
-let frame;
-let playerReady = false;
-let apiScript;
-let clip;
+const videoScreen = $('videoScreen');
+const phaseButtons = Array.from($('clipPhases').querySelectorAll('button'));
+let clipPlayer;
+let phaseStarts = [];
 
-function attachPlayer() {
-  if (!frame?.isConnected || !window.YT?.Player || player) return;
-  player = new YT.Player(frame, {
-    events: {
-      onReady(event) {
-        if (event.target !== player) return;
-        playerReady = true;
-        $('seekBack').disabled = $('seekForward').disabled = false;
-        event.target.getIframe().focus();
-      },
-      onError(event) {
-        if (event.target !== player) return;
-        $('videoError').hidden = false;
-        $('seekBack').disabled = $('seekForward').disabled = true;
-        playerReady = false;
-      }
-    }
+function highlightPhase() {
+  if (!clipPlayer) return;
+  const time = clipPlayer.currentTime;
+  const current = time >= phaseStarts[2] ? 2 : time >= phaseStarts[1] ? 1 : 0;
+  phaseButtons.forEach((button, index) => {
+    if (index === current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
   });
 }
-window.onYouTubeIframeAPIReady = attachPlayer;
-function openVideo() {
-  const p = point();
-  clip = {start: p.seconds, end: points[selected]?.seconds};
-  $('videoTitle').textContent = pad(selected) + ' · ' + p.name;
-  $('videoExternal').href = 'https://www.youtube.com/watch?v=' + videoId + '&t=' + clip.start + 's';
-  $('seekBack').disabled = $('seekForward').disabled = true;
-  $('videoError').hidden = true;
-  videoDialog.showModal();
 
-  const url = new URL('https://www.youtube.com/embed/' + videoId);
-  const params = {start: clip.start, playsinline: 1, autoplay: 1, controls: 1, enablejsapi: 1, hl: language, rel: 0};
-  if (location.origin !== 'null') params.origin = location.origin;
-  if (clip.end) params.end = clip.end;
-  url.search = new URLSearchParams(params);
-  frame = document.createElement('iframe');
-  frame.title = $('videoTitle').textContent;
-  frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.src = url;
-  $('videoScreen').replaceChildren(frame);
-  frame.focus();
-  if (window.YT?.Player) attachPlayer();
-  else if (!apiScript) {
-    apiScript = document.createElement('script');
-    apiScript.src = 'https://www.youtube.com/iframe_api';
-    apiScript.onerror = () => { apiScript.remove(); apiScript = null; };
-    document.head.append(apiScript);
-  }
+phaseButtons.forEach((button, index) => {
+  button.onclick = () => {
+    if (!clipPlayer || !Number.isFinite(clipPlayer.duration)) return;
+    clipPlayer.currentTime = phaseStarts[index];
+    highlightPhase();
+  };
+});
+
+function seekClip(offset) {
+  if (!clipPlayer || !Number.isFinite(clipPlayer.duration)) return;
+  clipPlayer.currentTime = Math.max(0, Math.min(clipPlayer.currentTime + offset, clipPlayer.duration));
 }
-function seekClip(seconds) {
-  if (!playerReady) return;
-  const time = player.getCurrentTime() + seconds;
-  player.seekTo(Math.max(clip.start, Math.min(time, clip.end ?? Infinity)), true);
+
+function openVideo() {
+  const {id, name, clip} = point();
+  $('videoTitle').textContent = pad(id) + ' · ' + name;
+  $('videoExternal').href = 'https://www.youtube.com/watch?v=RQKhlKn6AEQ&t=' + Math.floor(clip.sourceStart) + 's';
+  $('videoError').hidden = true;
+  $('seekBack').disabled = $('seekForward').disabled = true;
+
+  phaseStarts = [0, clip.arrival, clip.action];
+  phaseButtons.forEach(button => { button.disabled = true; });
+  const actionButton = phaseButtons[2];
+  actionButton.textContent = id === total ? actionButton.dataset.portalLabel : actionButton.dataset.controlLabel;
+  const media = document.createElement('video');
+  media.addEventListener('timeupdate', highlightPhase);
+  media.controls = true;
+  media.playsInline = true;
+  media.preload = 'metadata';
+  media.tabIndex = 0;
+  media.setAttribute('aria-labelledby', 'videoTitle');
+  media.addEventListener('loadedmetadata', () => {
+    if (clipPlayer !== media) return;
+    $('seekBack').disabled = $('seekForward').disabled = false;
+    phaseButtons.forEach(button => { button.disabled = false; });
+  });
+  media.addEventListener('error', () => {
+    if (clipPlayer !== media) return;
+    $('videoError').hidden = false;
+    phaseButtons.forEach(button => { button.disabled = true; });
+    $('seekBack').disabled = $('seekForward').disabled = true;
+  });
+  clipPlayer = media;
+  highlightPhase();
+  media.src = clip.src;
+  videoScreen.replaceChildren(media);
+  videoDialog.showModal();
+  media.focus({preventScroll: true});
+  media.play().catch(() => { /* The native play control stays available if autoplay is blocked. */ });
 }
+
 $('video').onclick = openVideo;
 $('seekBack').onclick = () => seekClip(-5);
 $('seekForward').onclick = () => seekClip(5);
 $('videoClose').onclick = () => videoDialog.close();
 videoDialog.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
+    event.stopPropagation();
     seekClip(event.key === 'ArrowLeft' ? -5 : 5);
   }
-});
+}, {capture:true});
 videoDialog.addEventListener('click', event => {
   if (event.target !== videoDialog) return;
   const r = videoDialog.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) videoDialog.close();
 });
 videoDialog.addEventListener('close', () => {
-  playerReady = false;
-  player?.destroy();
-  player = null;
-  frame = null;
-  $('videoScreen').replaceChildren();
+  if (videoDialog.open || !clipPlayer) return;
+  const media = clipPlayer;
+  clipPlayer = null;
+  media.pause();
+  media.removeAttribute('src');
+  media.load();
+  videoScreen.replaceChildren();
   $('video').focus({preventScroll: true});
 });

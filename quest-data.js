@@ -51,6 +51,13 @@ const QUEST = {
         "action": "Switch on the breaker in the control room at the top of the tower. Then press the button by the TV across the room.",
         "landmark": "The radio tower is northeast of Nifty Threads Island Wear.",
         "signal": "The TV shows the Malibu Club logo and plays a sound from the original Vice City."
+      },
+      "clip": {
+        "src": "clips/01.mp4",
+        "duration": 44,
+        "sourceStart": 59,
+        "arrival": 7.5,
+        "action": 24.8
       }
     },
     {
@@ -91,6 +98,13 @@ const QUEST = {
         "action": "Go through the double doors beside the letter L. Press D on the panel inside.",
         "landmark": "The substation is southwest of the Zenith gym.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/02.mp4",
+        "duration": 27,
+        "sourceStart": 117,
+        "arrival": 10.3,
+        "action": 19
       }
     },
     {
@@ -131,6 +145,13 @@ const QUEST = {
         "action": "Enter the main building through the doors marked iF. Press D on the panel to your left.",
         "landmark": "On the western edge of Balsero, northwest of Randy’s shop.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/03.mp4",
+        "duration": 31,
+        "sourceStart": 162,
+        "arrival": 8.5,
+        "action": 22
       }
     },
     {
@@ -171,6 +192,13 @@ const QUEST = {
         "action": "Find the doors marked Ei. Inside, press the button marked with a dot.",
         "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/04.mp4",
+        "duration": 28,
+        "sourceStart": 212,
+        "arrival": 8,
+        "action": 20
       }
     },
     {
@@ -211,6 +239,13 @@ const QUEST = {
         "action": "Keep right along the fence after entering the gate. Find the small building marked S and press A inside.",
         "landmark": "On the north side of the island, west of Washington Island.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/05.mp4",
+        "duration": 22,
+        "sourceStart": 245,
+        "arrival": 6.5,
+        "action": 15.5
       }
     },
     {
@@ -251,6 +286,13 @@ const QUEST = {
         "action": "Go through the gate and follow the left side of the main building. Of the three outdoor levers, pull the far-left one, marked with a dot.",
         "landmark": "On NE 5th Avenue in western Bayside.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/06.mp4",
+        "duration": 32,
+        "sourceStart": 278,
+        "arrival": 10.5,
+        "action": 22
       }
     },
     {
@@ -292,6 +334,13 @@ const QUEST = {
         "landmark": "Look near June Warehouse. The levers are on the side of the main building, near the tower in the corner of the site.",
         "signal": "Activate the control once and move on. The text arrives after the final substation.",
         "location": "LPL substation"
+      },
+      "clip": {
+        "src": "clips/07.mp4",
+        "duration": 31,
+        "sourceStart": 319,
+        "arrival": 8.4,
+        "action": 20
       }
     },
     {
@@ -333,6 +382,13 @@ const QUEST = {
         "landmark": "East of Big Shot Ammu-Nation, toward the power station.",
         "signal": "Activate the control once and move on. The text arrives after the final substation.",
         "location": "East side"
+      },
+      "clip": {
+        "src": "clips/08.mp4",
+        "duration": 19,
+        "sourceStart": 350.8,
+        "arrival": 5.0,
+        "action": 13.3
       }
     },
     {
@@ -373,6 +429,13 @@ const QUEST = {
         "action": "Enter the small building marked iN. Press A on the panel directly opposite the door.",
         "landmark": "On the northwest side of the island, near the circular tanks south of Catalan Bay.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/09.mp4",
+        "duration": 16,
+        "sourceStart": 376.8,
+        "arrival": 7.7,
+        "action": 12.2
       }
     },
     {
@@ -413,6 +476,13 @@ const QUEST = {
         "action": "Walk around the building marked G. Pull the lever marked with a dot on the outside wall beside the ladder.",
         "landmark": "On Vine Street, north of Boone Speedway.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/10.mp4",
+        "duration": 23,
+        "sourceStart": 393.2,
+        "arrival": 5.3,
+        "action": 10.8
       }
     },
     {
@@ -453,6 +523,13 @@ const QUEST = {
         "action": "Find the building opposite the main gate. Pull the lever marked W below the letters Me.",
         "landmark": "On the southern edge of Port Gellhorn, north of Gellhorn Raceway and near Dirt Merchants.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/11.mp4",
+        "duration": 34,
+        "sourceStart": 420.5,
+        "arrival": 4.0,
+        "action": 22.5
       }
     },
     {
@@ -493,6 +570,13 @@ const QUEST = {
         "action": "Follow the left side of the building. Under the letter B, check the label and pull the lever marked D.",
         "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
         "signal": "Activate the control once and move on. The text arrives after the final substation."
+      },
+      "clip": {
+        "src": "clips/12.mp4",
+        "duration": 34,
+        "sourceStart": 463,
+        "arrival": 7.8,
+        "action": 18.8
       }
     },
     {
@@ -533,6 +617,13 @@ const QUEST = {
         "action": "Turn right as you enter the compound. On the wall of the small building, pull the lever marked W under the letter Y.",
         "landmark": "On the northern edge of Grassrivers, near Breakwater Quarry.",
         "signal": "After the final lever, look for the text “U-235 REACTOR2 19-06”. Once it arrives, head to the reactor."
+      },
+      "clip": {
+        "src": "clips/13.mp4",
+        "duration": 26,
+        "sourceStart": 499,
+        "arrival": 5,
+        "action": 13
       }
     },
     {
@@ -573,6 +664,13 @@ const QUEST = {
         "action": "After the text arrives, go to the power station as Jason between 7 PM and 6 AM in-game. Pull the lever to the left of the Reactor 2 doors and step through the purple portal.",
         "landmark": "The power station is east of Hamlet. Look for the large red doors marked Reactor 2.",
         "signal": "The portal takes you to the Malibu Club in the 2002 version of Vice City."
+      },
+      "clip": {
+        "src": "clips/14.mp4",
+        "duration": 36,
+        "sourceStart": 578,
+        "arrival": 11.7,
+        "action": 24
       }
     }
   ]

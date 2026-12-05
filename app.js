@@ -49,6 +49,7 @@ $('language').onchange = () => {
   location.assign(GuideLanguages.url(target));
 };
 function choose(id, showDetail = true) {
+  if (id !== selected && $('videoDialog').open) $('videoDialog').close();
   selected = id;
   if (showDetail) mode = 'detail';
   resetView();
@@ -94,7 +95,7 @@ function render() {
   for (const field of ['action','landmark','signal']) $(field).textContent = copy[field];
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
   $('gps').href = gps; $('fallback').href = gps;
-  $('videoTime').textContent = Math.floor(p.seconds / 60) + ':' + pad(p.seconds % 60);
+  $('videoTime').textContent = Math.floor(p.clip.duration / 60) + ':' + pad(p.clip.duration % 60);
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
   complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');
