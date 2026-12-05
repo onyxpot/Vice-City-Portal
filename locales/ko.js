@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson Bay의 석유 시추탑을 찾아 부두로 가자. 탑 뒤쪽이나 창고 옆 물가에 Sea Sparrow가 떠 있을 수 있다."
+      "Watson Bay의 Henry J Edwards 공항으로 가자. 공항 바로 서쪽에 창고가 있다. 창고 옆 물가에 Sea Sparrow가 떠 있을 수 있다."
     ]
   }
 };

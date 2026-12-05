@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "A Watson Bay raggiungi la torre di perforazione e cammina sul molo. Cerca il Sea Sparrow in acqua dietro la torre o accanto al magazzino."
+      "Raggiungi l’aeroporto Henry J Edwards a Watson Bay. Cerca il magazzino subito a ovest dell’aeroporto. Il Sea Sparrow può trovarsi in acqua accanto al magazzino."
     ]
   }
 };

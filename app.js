@@ -156,6 +156,54 @@ function renderGuidance(p, copy) {
   details.dataset.step = p.id;
   details.hidden = !note || hasSwitchHint();
 }
+const rideLocations = {
+  keys: [-6250, -6596], city: [-517, 555], isle: [1622, 2511],
+  gellhorn: [-7321, 3221], hamlet: [-1971, -3557], sparrow: [-6040, -2429]
+};
+
+function renderRideMap(wide) {
+  const checkpoint = point();
+  const region = GUIDE_LOCALE.points[checkpoint.id - 1].ride;
+  const [x, y] = rideLocations[region];
+  const photo = $('rideMapImage');
+  const aircraft = $('rideAircraft');
+  const marker = $('rideCheckpoint');
+  const stepLabel = $('rideMapStep');
+  $('rideDetail').setAttribute('aria-pressed', String(!wide));
+  $('rideArea').setAttribute('aria-pressed', String(wide));
+  marker.hidden = stepLabel.hidden = !wide;
+  $('rideMap').setAttribute('aria-labelledby', wide ? 'ridePlace rideMapStep' : 'ridePlace');
+
+  if (!wide) {
+    photo.src = 'maps/ride-' + region + '.webp';
+    photo.style.width = '100%';
+    photo.style.left = photo.style.top = '0';
+    aircraft.style.left = aircraft.style.top = '50%';
+    return;
+  }
+
+  const {size, centerX, centerY, unitsPerPixel, photo: overview} = QUEST.overview;
+  const px = worldX => size / 2 + (worldX - centerX) / unitsPerPixel;
+  const py = worldY => size / 2 - (worldY - centerY) / unitsPerPixel;
+  const startX = px(checkpoint.x), startY = py(checkpoint.y);
+  const endX = px(x), endY = py(y);
+  const aspect = 9 / 5;
+  const width = Math.min(size, Math.max(100, 1.4 * Math.abs(endX - startX), 1.4 * aspect * Math.abs(endY - startY)));
+  const height = width / aspect;
+  const left = Math.max(0, Math.min(size - width, (startX + endX - width) / 2));
+  const top = Math.max(0, Math.min(size - height, (startY + endY - height) / 2));
+  photo.src = overview;
+  photo.style.width = (100 * size / width) + '%';
+  photo.style.left = (-100 * left / width) + '%';
+  photo.style.top = (-100 * top / height) + '%';
+  aircraft.style.left = (100 * (endX - left) / width) + '%';
+  aircraft.style.top = (100 * (endY - top) / height) + '%';
+  marker.style.left = (100 * (startX - left) / width) + '%';
+  marker.style.top = (100 * (startY - top) / height) + '%';
+  marker.textContent = pad(checkpoint.id);
+  stepLabel.textContent = pad(checkpoint.id) + ' · ' + checkpoint.name;
+}
+
 const rideHint = $('rideHint');
 if (rideHint) {
   const closeRide = () => {
@@ -171,7 +219,14 @@ if (rideHint) {
     closeRide();
     rideHint.querySelector('summary').focus();
   };
+  $('rideDetail').onclick = () => renderRideMap(false);
+  $('rideArea').onclick = () => renderRideMap(true);
+  $('rideMapCredit').onclick = () => {
+    $('dialog').showModal();
+    $('tileCredit').focus();
+  };
   $('rideReveal').onclick = () => {
+    renderRideMap(false);
     $('rideChoice').hidden = true;
     $('rideAddress').hidden = false;
     $('rideAddress').focus({preventScroll:true});

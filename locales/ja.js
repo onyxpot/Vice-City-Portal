@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Watson Bayの石油掘削塔を目印に桟橋へ。塔の裏や倉庫の脇の水面にSea Sparrowが浮かんでいることがある。"
+      "Watson BayのHenry J Edwards空港へ。空港のすぐ西にある倉庫に向かおう。その脇の水面にSea Sparrowが浮かんでいることがある。"
     ]
   }
 };

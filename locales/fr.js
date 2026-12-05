@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "À Watson Bay, va jusqu’à la tour de forage et avance sur le ponton. Regarde sur l’eau derrière la tour et près de l’entrepôt. Un Sea Sparrow peut s’y trouver."
+      "Rejoins l’aéroport Henry J Edwards à Watson Bay. Repère l’entrepôt juste à l’ouest de l’aéroport. Le Sea Sparrow peut se trouver sur l’eau, le long de l’entrepôt."
     ]
   }
 };

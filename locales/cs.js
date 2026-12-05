@@ -32,7 +32,7 @@ const GUIDE_LOCALE = {
     "isle": ["Washington Beach · Crimson Palms", "Na severu Washington Beach najdi u vody venkovní posilovnu Aichi. O dvě budovy jižněji vejdi do Crimson Palms. Výtahem vyjeď na střechu, kde může stát vrtulník."],
     "gellhorn": ["Wild Hog Airfield", "Z Port Gellhornu zamiř na letiště Wild Hog. Zhruba v půlce dráhy je po východní straně plocha pro vrtulník."],
     "hamlet": ["Mezi Hamletem a elektrárnou", "Východně od Hamletu najdi areál mezi dvěma silnicemi. U brány může být ostraha. Přelez pletivo z boku a dojdi k přistávací ploše."],
-    "sparrow": ["Sea Sparrow · Watson Bay", "Ve Watson Bay zamiř k ropné věži a dojdi na molo. Sea Sparrow může kotvit za věží nebo na vodě vedle skladiště."]
+    "sparrow": ["Sea Sparrow · Watson Bay", "Ve Watson Bay zajeď k letišti Henry J Edwards. Hned západně od letiště stojí skladiště. Na jeho straně u vody hledej Sea Sparrow."]
   },
   "points": [
     {

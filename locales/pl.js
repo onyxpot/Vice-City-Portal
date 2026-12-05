@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "W Watson Bay idź w stronę wieży wiertniczej i wejdź na pomost. Sea Sparrow może stać na wodzie za wieżą albo obok magazynu."
+      "Jedź na lotnisko Henry J Edwards w Watson Bay. Tuż na zachód od lotniska stoi magazyn. Sea Sparrow może stać na wodzie obok niego."
     ]
   }
 };

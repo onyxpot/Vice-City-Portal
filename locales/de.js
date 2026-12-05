@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Geh in Watson Bay zum Bohrturm und hinaus auf den Steg. Hinter dem Turm oder neben der Lagerhalle kann ein Sea Sparrow auf dem Wasser liegen."
+      "Fahr zum Henry J Edwards Airport in Watson Bay. Gleich westlich des Flughafens steht eine Lagerhalle. Auf der Wasserseite kann ein Sea Sparrow liegen."
     ]
   }
 };

@@ -168,7 +168,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "到 Watson Bay 找到石油钻塔，走上码头。看看塔后和仓库旁的水面，那里有时会停着一架 Sea Sparrow。"
+      "前往 Watson Bay 的 Henry J Edwards 机场。机场西边紧挨着一座仓库，看看仓库旁的水面，那里有时会停着一架 Sea Sparrow。"
     ]
   }
 };

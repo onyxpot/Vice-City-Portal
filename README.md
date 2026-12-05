@@ -12,6 +12,8 @@ An interactive guide in 14 languages and regional variants to the 14 checkpoints
 
 Map tiles © GTADB and contributors. The guide stitches and crops the tiles, converts them to WebP and adds checkpoint markers. [Map source](https://map.gtadb.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+The optional helicopter maps mark a helipad, rooftop or waterside pickup. Aircraft availability varies. Positions were checked against [Open GTA 6 Map](https://github.com/fbritoferreira/gta6/blob/main/public/data/locations.json), [GTADB landmarks](https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json), [Southwind's aircraft pin](https://gta6gps.com/?p=pin-918109) and [the Maven Residences rooftop](https://gtatown.com/locations/base-jump-008-maven-residences-downtown). The Washington Beach approach follows the [Crimson Palms walkthrough](https://www.dualshockers.com/gta-6-find-helicopters/).
+
 Gameplay imagery © Rockstar Games. The welcome card shows Badger Tower at dusk, from the [GTA6.house location entry](https://gta6.house/library/locations/lpl-tower). Screenshot and walkthrough credits are listed under **Sources** in the guide.
 
 The checkpoint clips are excerpts from [HelloItsVG’s Vice City Portal walkthrough](https://www.youtube.com/watch?v=RQKhlKn6AEQ). Each clip links to its original source.

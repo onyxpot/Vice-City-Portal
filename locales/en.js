@@ -158,7 +158,7 @@ const GUIDE_LOCALE = {
     ],
     "sparrow": [
       "Sea Sparrow · Watson Bay",
-      "Head for the oil derrick in Watson Bay and walk out onto the dock. Check the water behind the derrick and beside the warehouse for a Sea Sparrow."
+      "Head to Henry J Edwards Airport in Watson Bay. Find the warehouse just west of the airport and check the water beside it for a Sea Sparrow."
     ]
   }
 };
