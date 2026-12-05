@@ -283,7 +283,7 @@ body {
 html:has(#welcome[open]) {overflow:hidden}
 .welcome-card {
   position:relative; display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
-  grid-template-areas:"logo scene" "letter scene" "rules scene"; align-content:center;
+  grid-template-areas:"logo scene" "letter scene" "rules rules"; align-content:center;
   column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
   min-height:min(80svh,51rem);
 }
@@ -299,10 +299,32 @@ html:has(#welcome[open]) {overflow:hidden}
 #welcomeStart {display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:46px;margin:20px 0 0;padding:10px 20px;border:0;border-radius:8px;background:#a0e8d2;color:#132e27;font-weight:700}
 #welcomeStart span {font-size:1.2em;line-height:1}
 #welcomeClose {position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;background:transparent;border:0;color:#e0d6df;font-size:1.65rem;line-height:1}
-.welcome-rules {grid-area:rules;display:flex;flex-direction:column;gap:7px;margin:clamp(22px,4vh,45px) 0 0;padding:0;list-style:none;color:#bcb9c4;font-size:.92rem;line-height:1.45}
-.welcome-rules li {padding-inline-start:15px;position:relative;text-wrap:pretty}
-.welcome-rules li::before {content:"";position:absolute;inset:.6em auto auto 0;width:4px;height:4px;border-radius:50%;background:#c7779c}
-.welcome-rules b {color:#eee7ec;font-weight:625}
+.welcome-rules {
+  grid-area:rules; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr) minmax(0,1fr);
+  margin:clamp(22px,4vh,42px) 0 0; padding:0; list-style:none; line-height:1.4;
+}
+.welcome-rules li {
+  --ink:#f2bfd2; --wash:#382c37;
+  --panel:polygon(0 10px,100% 0,calc(100% - 23px) calc(100% - 6px),0 100%);
+  position:relative; isolation:isolate; display:grid; align-content:center; gap:4px;
+  min-width:0; padding:22px 26px; overflow-wrap:anywhere; text-wrap:pretty;
+}
+.welcome-rules li:nth-child(2) {
+  --ink:#d7cbea; --wash:#302c3c;
+  --panel:polygon(23px 0,calc(100% - 18px) 7px,100% 100%,0 calc(100% - 6px));
+  margin-left:-16px; padding-inline:34px;
+}
+.welcome-rules li:last-child {
+  --ink:#b6ded8; --wash:#253338;
+  --panel:polygon(0 7px,100% 0,100% calc(100% - 8px),18px 100%);
+  margin-left:-11px; padding-inline-start:31px;
+}
+.welcome-rules li::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--wash); clip-path:var(--panel); pointer-events:none;
+}
+.welcome-rules b {color:var(--ink);font-size:1.06rem;font-weight:680;line-height:1.2}
+.welcome-rules span {color:#d7d2d9;font-size:.9rem}
 @media (max-width:740px) {
   #welcome {border-width:3px}
   .welcome-card {grid-template-columns:1fr;grid-template-areas:"logo" "scene" "letter" "rules";min-height:0;padding:20px clamp(18px,6vw,40px) 28px}
@@ -313,7 +335,21 @@ html:has(#welcome[open]) {overflow:hidden}
   .welcome-letter {margin-top:17px}
   .welcome-letter p {margin-top:8px}
   #welcomeStart {margin-top:13px}
-  .welcome-rules {margin-top:20px;gap:6px;font-size:.86rem}
+  .welcome-rules {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);margin:21px -8px 0}
+  .welcome-rules li {padding:16px 15px 19px;gap:4px;align-content:start}
+  .welcome-rules li:first-child {--panel:polygon(0 6px,100% 0,calc(100% - 15px) calc(100% - 4px),0 100%)}
+  .welcome-rules li:nth-child(2) {
+    --panel:polygon(15px 0,100% 5px,100% calc(100% - 15px),0 calc(100% - 4px));
+    margin-left:-10px;padding:14px 12px 25px 22px;
+  }
+  .welcome-rules li:last-child {
+    --panel:polygon(0 15px,100% 0,100% 100%,0 calc(100% - 3px));
+    grid-column:1/-1;margin:-10px 0 0;padding:24px 15px 13px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  .welcome-rules b {font-size:.94rem}
+  .welcome-rules span {font-size:.85rem}
+  .welcome-rules li:last-child b {flex:none;max-width:48%}
 }
 footer.language-links {align-items:baseline;gap:0 12px;color:#8b919d;font-size:.79rem}
 footer.language-links :is(a,button) {display:inline-flex;align-items:center;min-height:28px;text-decoration:none}
