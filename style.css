@@ -484,3 +484,10 @@ footer.language-links :is(a,button):is(:hover,:focus-visible) {text-decoration:u
 }
 #welcomeGuide svg {flex:none;color:#d5aebd}
 #welcomeGuide:is(:hover,:focus-visible) {color:#fff3ec}
+
+/* The mast uses the same lockup as the welcome card. */
+.brand-mark {display:block;flex:none;width:auto;height:36px}
+@media (max-width:680px) {
+  .brand-mark {height:29px}
+  .mast .brand {min-width:0;margin-inline-end:6px}
+}
