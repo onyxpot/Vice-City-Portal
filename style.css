@@ -150,7 +150,17 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
   content:"";position:absolute;inset-inline-start:0;top:.23em;width:18px;height:18px;
   background:var(--mint);mask:var(--cue-icon) center / contain no-repeat;
 }
-.step-guide[data-cue="tv"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2' y='6' width='20' height='14' rx='3'/%3E%3Cpath d='m8 2 4 4 4-4M7 22h10'/%3E%3C/svg%3E")}
+.step-guide[data-cue="tv"] .important {
+  --screen-width:clamp(72px, 8vw, 100px);
+  min-height:calc(var(--screen-width) * 70 / 158);
+  padding-inline-start:calc(var(--screen-width) + 10px);
+  align-content:center;
+}
+.step-guide[data-cue="tv"] .important::before {
+  top:50%;transform:translateY(-50%);width:var(--screen-width);height:auto;aspect-ratio:158 / 70;
+  mask:none;background:url("maps/malibu-tv.webp") center / contain no-repeat;
+  border-radius:4px;box-shadow:0 0 0 1px #ffffff1a;
+}
 .step-guide[data-cue="sms"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-6 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M7 8h10M7 12h6'/%3E%3C/svg%3E")}
 .step-guide[data-cue="portal"] {--cue-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M7 3h13v18H7M2 12h12m-5-5 5 5-5 5'/%3E%3C/svg%3E")}
 .step-position {display:grid;justify-items:end;align-content:center;gap:3px;flex-shrink:0}
@@ -174,7 +184,10 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
   font-size:.84rem; font-weight:550; color:#e7c7d2; text-decoration:none;
 }
 .support-heart {
-  width:20px; height:20px; flex:none; background:#ffa7be;
+  width:20px; height:20px; flex:none; color:#ffa7be;
+}
+.support-heart::before {
+  content:"";display:block;width:100%;height:100%;background:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 4.9a5.3 5.3 0 0 0-7.5 0L12 6l-1-1.1a5.3 5.3 0 0 0-7.5 7.5L12 21l8.5-8.6a5.3 5.3 0 0 0 0-7.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .support-invitation:is(:hover,:focus-visible) {color:#ffd2df;text-decoration:underline;text-underline-offset:.2em}
@@ -184,12 +197,12 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
   .support-invitation {font-size:.77rem}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .support-invitation.acknowledge .support-heart {animation:support-heartbeat 1.15s cubic-bezier(.45,0,.25,1) 1}
+  .support-invitation.acknowledge .support-heart {animation:support-heartbeat 1.35s cubic-bezier(.4,0,.2,1) 1}
   @keyframes support-heartbeat {
-    0%,100% {transform:scale(1)}
-    34% {transform:scale(1.22)}
-    62% {transform:scale(1.045)}
-    75% {transform:scale(1.075)}
+    0%,100% {transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
+    27% {transform:scale(1.3);color:#ffc0d0;filter:drop-shadow(0 0 3px #ff87aa99)}
+    49% {transform:scale(1.02);filter:drop-shadow(0 0 1px #ff87aa33)}
+    68% {transform:scale(1.16);filter:drop-shadow(0 0 2px #ff87aa77)}
   }
 }
 
@@ -231,4 +244,24 @@ body {
       url("coastal-dusk.webp");
     background-size:100% 56.25vw;
   }
+}
+
+@media (min-width:901px) {
+  .meter {width:clamp(380px, 44%, 640px)}
+}
+#segments {gap:clamp(2px, .35vw, 5px)}
+#segments i {height:7px;background:#373943}
+#segments i.filled {background:var(--pink)}
+#segments i.in-progress {
+  background:#402934;box-shadow:inset 0 0 0 1.5px #ffadc0, 0 0 7px #ff8c9f55;
+}
+@media (min-width:681px) and (max-width:900px) {
+  .summary {flex-wrap:wrap;row-gap:6px}
+  .summary .meter {width:100%;flex-basis:100%}
+}
+@media (max-width:680px) {
+  .summary .meter {width:100%;display:flex;align-items:center;gap:10px;grid-column:1 / -1}
+  .meter > div:first-child {float:none;order:1}
+  #segments {flex:1;margin:0}
+  #segments i {height:6px}
 }

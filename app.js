@@ -113,6 +113,7 @@ function renderGuidance(p, copy) {
 function render() {
   const p = point();
   const status = stateOf(selected);
+  document.dispatchEvent(new CustomEvent('guide:active-step', {detail:status === 'active' ? selected : 0}));
   const copy = GUIDE_LOCALE.points[selected - 1];
   $('current').hidden = selected === currentId() && done < total;
   $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
@@ -122,6 +123,7 @@ function render() {
   $('segments').replaceChildren(...points.map(({id}) => {
     const bar = document.createElement('i');
     if (id <= done) bar.className = 'filled';
+    else if (id === done + 1) bar.className = 'in-progress';
     return bar;
   }));
   [...$('list').children].forEach((b, i) => {
@@ -165,7 +167,6 @@ $('complete').onclick = () => {
     updateProgress(selected - 1);
   } else if (selected === done + 1) {
     updateProgress(selected);
-    document.dispatchEvent(new Event('guide:checkpoint-completed'));
   } else choose(currentId());
   if (selected !== previous) {
     const heading = $('name');

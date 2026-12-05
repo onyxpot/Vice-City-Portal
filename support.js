@@ -53,18 +53,29 @@
   if (byline) byline.append(invitation);
   else articleHeader.append(invitation);
 
-  if (!byline) return;
-  document.addEventListener('guide:checkpoint-completed', () => {
-    const key = 'vice-city-portal.support-heart.v1';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try { if (sessionStorage.getItem(key)) return; } catch { /* Optional storage. */ }
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+  const challengingSteps = new Set([6, 13, 14]);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastStep;
+  let observer;
+
+  function enterStep(step) {
+    if (step === lastStep) return;
+    lastStep = step;
+    observer?.disconnect();
+    invitation.classList.remove('acknowledge');
+    if (!challengingSteps.has(step) || reducedMotion.matches) return;
+    observer = new IntersectionObserver(entries => {
+      if (step !== lastStep || !entries.some(entry => entry.intersectionRatio >= .75)) return;
       observer.disconnect();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      try { sessionStorage.setItem(key, '1'); } catch { /* Once per page without storage. */ }
-      invitation.classList.add('acknowledge');
-    }, {threshold:0.75});
+      if (!reducedMotion.matches) invitation.classList.add('acknowledge');
+    }, {threshold:.75});
     observer.observe(invitation);
-  }, {once:true});
+  }
+
+  if (byline) {
+    document.addEventListener('guide:active-step', event => enterStep(event.detail));
+    enterStep(stateOf(selected) === 'active' ? selected : 0);
+  } else {
+    enterStep(Number(document.documentElement.dataset.step));
+  }
 })();
