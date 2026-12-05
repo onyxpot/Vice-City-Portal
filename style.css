@@ -485,14 +485,6 @@ footer.language-links :is(a,button):is(:hover,:focus-visible) {text-decoration:u
 #welcomeGuide svg {flex:none;color:#d5aebd}
 #welcomeGuide:is(:hover,:focus-visible) {color:#fff3ec}
 
-/* The mast uses the same lockup as the welcome card. */
-.brand-mark {display:block;flex:none;width:auto;height:36px}
-@media (max-width:680px) {
-  .brand-mark {height:29px}
-  .mast .brand {min-width:0;margin-inline-end:6px}
-}
-
-
 /* Dialogs use one optical center for their dismiss icon and hit area. */
 dialog .dialoghead {gap:12px;align-items:center}
 dialog .dialoghead h2 {min-width:0;overflow-wrap:anywhere}
@@ -506,12 +498,6 @@ dialog button.dismiss:is(:hover,:focus-visible) {color:#ffd4e1;background:#3a293
 #welcomeClose.dismiss {color:#f3c9d6;background:#211e28e0;border-radius:50%}
 .zoom button {display:grid;place-items:center;padding:0}
 #sources {display:inline-flex;align-items:center;justify-content:center;gap:.32em;white-space:nowrap}
-@media (max-width:680px) {
-  .mast .preferences {flex:none}
-  .mast {height:auto;min-height:44px;padding-block:2px;gap:4px}
-  .mast #language {width:clamp(74px,23vw,106px);max-width:100%}
-  .mast #sources {padding-inline:7px}
-}
 
 .shot b:has(.photo-mark) {display:flex;align-items:center;justify-content:space-between;gap:.45em;text-align:start}
 .photo-mark {
@@ -524,4 +510,15 @@ dialog button.dismiss:is(:hover,:focus-visible) {color:#ffd4e1;background:#3a293
 @media (max-width:680px) {
   #videoScreen {width:100%;min-height:0}
   #videoScreen video {min-height:0}
+}
+
+.guide-title {display:flex;align-items:center;gap:clamp(10px,1vw,16px)}
+.guide-title img {display:block;flex:none;width:auto;height:clamp(32px,3.8vw,52px)}
+footer.language-links {align-items:center;gap:4px 16px}
+footer.language-links #sources {padding:0;background:transparent;border:0;color:inherit;font:inherit}
+footer.language-links #language {width:auto;max-width:min(100%,12rem)}
+footer.language-links noscript a {margin-inline-end:12px}
+@media (max-width:680px) {
+  .summary>div:first-child {grid-column:1/-1}
+  footer.language-links :is(button,select,.support-link) {min-height:44px}
 }

@@ -357,12 +357,14 @@ $('viewer').onkeydown = e => {
 new ResizeObserver(paint).observe(map);
 $('language').value = language;
 let expandLandmarks = false;
+let restoredPoint = null;
 try {
   const restored = JSON.parse(sessionStorage.getItem(viewKey));
   sessionStorage.removeItem(viewKey);
   if (restored?.target === language && Number.isInteger(restored.selected) &&
       restored.selected >= 1 && restored.selected <= total) {
     selected = restored.selected;
+    restoredPoint = selected;
     mode = restored.mode === 'route' ? 'route' : 'detail';
     zoom = Math.max(1, Math.min(8, Number(restored.zoom) || 1));
     panX = Number(restored.panX) || 0;
@@ -413,7 +415,10 @@ if (!openWelcomeLink() && !location.hash && selected === 1 && done === 0) {
     }
   } catch { showWelcome(); }
 }
-if (linkedPoint) { selected = linkedPoint; mode = 'detail'; }
+if (linkedPoint) {
+  selected = linkedPoint;
+  if (linkedPoint !== restoredPoint) mode = 'detail';
+}
 window.addEventListener('hashchange', () => {
   if (openWelcomeLink()) return;
   const id = checkpointFromLink();
