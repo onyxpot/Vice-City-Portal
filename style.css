@@ -273,49 +273,57 @@ body {
 }
 
 #welcome {
-  width:min(42rem, calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 24px);
-  margin:auto; padding:0; overscroll-behavior:contain;
-  border:1px solid #51505a; border-radius:18px;
-  background:#1b1d24; box-shadow:0 24px 80px #0008;
+  width:min(60rem, calc(100% - clamp(16px,5vw,64px)));
+  max-width:none; max-height:calc(100dvh - clamp(16px,5vh,48px)); margin:auto; padding:0;
+  overscroll-behavior:contain; border:1px solid #444851; border-radius:18px;
+  background:#1b1e24; box-shadow:0 24px 80px #0008;
 }
 #welcome::backdrop {background:#080b12ba}
 html:has(#welcome[open]) {overflow:hidden}
 .welcome-cover {
   position:relative; isolation:isolate; display:flex; align-items:flex-end;
-  min-height:clamp(128px,20vw,202px); padding:22px clamp(20px,4vw,36px);
-  background-color:#20232b; border-bottom:1px solid #41434b;
+  min-height:clamp(142px,31vw,300px); padding:clamp(15px,3vw,32px) clamp(20px,4vw,48px);
+  background-color:#253944;
 }
 #welcome[open] .welcome-cover::before {
   content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(90deg,#20232b 27%,#20232bfa 34%,#20232b88 52%,transparent 75%),
-    url("maps/badger-room.webp") right 42% / auto 128% no-repeat;
+  background:linear-gradient(0deg,#1b1e24 0%,#1520298c 19%,transparent 64%),
+    url("maps/leonida-keys.webp") center 55% / cover no-repeat;
 }
 #welcome h2 {
-  max-width:55%; margin:0; outline:none; color:#fff0df; text-wrap:balance;
-  font:italic 700 clamp(1.9rem,4vw,3rem)/1.02 Georgia,serif; letter-spacing:-.045em;
-  text-shadow:0 1px 5px #17171b;
+  max-width:80%; margin:0; outline:none; color:#fff6e8; text-wrap:balance;
+  font:italic 700 clamp(2.1rem,5vw,3.8rem)/1.04 Georgia,serif; letter-spacing:-.043em;
+  text-shadow:0 2px 6px #131c26aa;
 }
 #welcomeClose {
-  position:absolute; inset:9px 9px auto auto; width:44px; height:44px;
-  display:grid; place-items:center; background:#14161bcf; border:1px solid #ffffff3b;
+  position:absolute; inset:12px 12px auto auto; width:44px; height:44px;
+  display:grid; place-items:center; background:#141a20b8; border:1px solid #ffffff54;
   border-radius:50%; font-size:1.55rem; line-height:1;
 }
-.welcome-body {padding:clamp(19px,3vw,30px) clamp(20px,4vw,36px)}
-#welcome .welcome-lead {max-width:49ch;margin:0;color:#e0e1e4;font-size:clamp(1rem,1.8vw,1.13rem);line-height:1.5}
+.welcome-body {padding:clamp(18px,3.5vw,38px) clamp(20px,4vw,48px) clamp(22px,4vw,44px)}
+#welcome .welcome-lead {max-width:49ch;margin:0;color:#e0e1e4;font-size:clamp(1rem,1.8vw,1.17rem);line-height:1.55}
 .welcome-lead strong {color:#b0ead8}
 #welcome ul {
-  display:grid; gap:11px; margin:clamp(16px,3vw,24px) 0; padding:0; list-style:none;
-  color:#bfc3cc; font-size:.94rem; line-height:1.45;
+  display:grid; gap:13px; margin:clamp(16px,3vw,24px) 0; padding:0; list-style:none;
+  color:#bfc3cc; font-size:.96rem; line-height:1.48;
 }
-#welcome li {position:relative;padding-inline-start:16px}
-#welcome li::before {content:"";position:absolute;inset:0.62em auto auto 1px;width:5px;height:5px;background:#d8939f;border-radius:50%}
+#welcome li {position:relative;padding-inline-start:15px}
+#welcome li::before {content:"";position:absolute;inset:0.62em auto auto 1px;width:4px;height:4px;background:#d8939f;border-radius:50%}
 #welcome li strong {color:#f6edef;font-weight:650}
 #welcomeStart {min-height:44px;padding:8px 18px;background:var(--mint);color:#15231f;font-weight:650;border:0}
 #welcomeStart span {margin-inline-start:.45em}
-@media (max-width:440px) {
-  #welcome[open] .welcome-cover::before {background-position:center,right 42%;background-size:auto,auto 100%}
-  #welcome h2 {max-width:56%}
-  #welcome ul {gap:9px}
+@media (min-width:760px) {
+  .welcome-body {display:grid;grid-template-columns:0.9fr 1.1fr;grid-template-rows:auto 1fr;align-items:start;gap:22px clamp(36px,5vw,66px)}
+  #welcome ul {grid-area:1 / 2 / span 2 / 3;margin:0}
+  #welcomeStart {justify-self:start}
+}
+@media (max-width:480px) {
+  #welcome[open] .welcome-cover::before {background-position:center,60% 56%}
+  #welcome ul {gap:10px}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .welcome-cover {min-height:100px;padding-block:12px}
+  .welcome-body {padding-block:14px}
 }
 #welcomeAgain {background:transparent;border:0;color:inherit;padding:0;text-decoration:underline;width:fit-content}
 .credit {padding:2px 9px;background:transparent}

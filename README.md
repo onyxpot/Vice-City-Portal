@@ -10,7 +10,7 @@ An interactive guide in 14 languages and regional variants to the 14 checkpoints
 
 Map tiles © GTADB and contributors. The guide stitches and crops the tiles, converts them to WebP and adds checkpoint markers. [Map source](https://map.gtadb.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Gameplay imagery © Rockstar Games. Screenshot and walkthrough credits are listed under **Sources** in the guide.
+Gameplay imagery © Rockstar Games. The welcome panorama uses the official *Leonida Keys 01* screenshot from [Rockstar’s Leonida Keys gallery](https://www.rockstargames.com/VI/only-in-leonida/leonida-keys). Screenshot and walkthrough credits are listed under **Sources** in the guide.
 
 The checkpoint clips are excerpts from [HelloItsVG’s Vice City Portal walkthrough](https://www.youtube.com/watch?v=RQKhlKn6AEQ). Each clip links to its original source.
 
