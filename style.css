@@ -342,27 +342,27 @@ html:has(#welcome[open]) {overflow:hidden}
   content:""; position:absolute; inset:0; z-index:-1;
   clip-path:var(--panel); pointer-events:none;
 }
-/* Each panel carries a different print detail, concentrated at its trailing edge. */
-.welcome-rules li {
-  --paper:linear-gradient(112deg,#403032 0%,#3e2d33 61%,#694543 100%);
-  --print:radial-gradient(circle,#ffc391aa .85px,transparent 1.15px) right top / 4px 4px repeat;
-}
-.welcome-rules li:nth-child(2) {
-  --paper:linear-gradient(126deg,#402d3e 0%,#372a3c 65%,#603a51 100%);
-  --print:linear-gradient(125deg,transparent 72%,#f6a7c65a 72% 73%,transparent 73% 76%,#f6b3cb66 76% 76.6%,transparent 76.6%);
-}
-.welcome-rules li:last-child {
-  --paper:linear-gradient(110deg,#2e3046 0%,#302d46 60%,#41405c 100%);
-  --print:repeating-radial-gradient(circle at 115% 140%,transparent 0 11px,#c1ade36b 11px 12px,transparent 12px 19px);
-}
+/* Right-hand crops come from the guide's own checkpoint clips. */
+.welcome-rules li {--base:#332730;--still:url("maps/rule-jason.webp");--anchor:right 28%;--size:auto 155%}
+.welcome-rules li:nth-child(2) {--base:#302837;--still:url("maps/rule-switch.webp");--anchor:right center;--size:auto 105%}
+.welcome-rules li:last-child {--base:#252939;--still:url("maps/rule-reactor.webp");--anchor:right 35%;--size:auto 100%}
 .welcome-rules li::before {
-  background:var(--paper);
-  box-shadow:inset 0 -3px 8px #11101b24;
+  background:linear-gradient(90deg,var(--base) 15%,transparent 100%),var(--base);
 }
 .welcome-rules li::after {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; clip-path:var(--panel);
-  background:var(--print);
-  mask-image:linear-gradient(100deg,transparent 42%,#0002 62%,#000c 100%);
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--panel);
+  background:var(--still) var(--anchor) / var(--size) no-repeat;
+  filter:saturate(.83) contrast(1.09) brightness(1.12);
+  mask-image:linear-gradient(98deg,transparent 30%,#0001 44%,#0009 77%,#000 100%);
+}
+.welcome-rules li :is(b,span) {position:relative;z-index:1;text-shadow:0 1px 3px #13121b}
+.welcome-rules li {padding-inline-end:clamp(38px,5.2vw,80px)}
+@media(max-width:740px) {
+  .welcome-rules li::after {
+    background-size:auto 90%;background-position:right top;
+    mask-image:linear-gradient(90deg,transparent 15%,#0004 54%,#000b 100%);
+  }
+  .welcome-rules li:last-child::after {background-size:auto 100%;mask-image:linear-gradient(90deg,transparent 30%,#0002 60%,#000a)}
 }
 .welcome-rules b {color:var(--ink);font-size:1.06rem;font-weight:680;line-height:1.2}
 .welcome-rules span {color:#d7d2d9;font-size:.9rem}
