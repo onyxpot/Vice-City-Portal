@@ -1,6 +1,6 @@
 # GTA VI – Vice City Portal Quest Guide
 
-**Original guide creator · JSpace** · [onyxpot@gmail.com](mailto:onyxpot@gmail.com)
+**Original guide creator · [JSpace](mailto:onyxpot@gmail.com)**
 
 [Česká mapa a návod](https://onyxpot.github.io/Vice-City-Portal/cs/) · [English map and walkthrough](https://onyxpot.github.io/Vice-City-Portal/en/)
 
