@@ -2,7 +2,7 @@
 
 (() => {
   // Public identifier from the owner's Umami tracking snippet.
-  const websiteId = '';
+  const websiteId = 'b843a769-965a-4d1a-8966-84c2d1fdb801';
   const scriptURL = 'https://cloud.umami.is/script.js';
   const production = location.hostname === 'onyxpot.github.io' && location.pathname.startsWith('/Vice-City-Portal/');
   if (!websiteId || !production || navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
