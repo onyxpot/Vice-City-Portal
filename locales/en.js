@@ -1,0 +1,115 @@
+const GUIDE_LOCALE = {
+  "messages": {
+    "done": "Completed",
+    "active": "Current",
+    "pending": "Upcoming",
+    "finished": "Quest complete · Reactor 2",
+    "current": "Current checkpoint {n}",
+    "count": "{n} of {total} complete",
+    "wall": "Wall",
+    "lever": "Lever",
+    "button": "Button",
+    "undo": "Undo checkpoint {n}",
+    "rewind": "Rewind to checkpoint {n}",
+    "return": "Return to checkpoint {n}",
+    "finish": "Finish quest",
+    "continue": "✓  Complete and continue",
+    "storage": "Your browser couldn’t save your progress. It will last only on this page.",
+    "confirm": "Mark checkpoint {n} and all later completed checkpoints as unfinished?",
+    "routeAlt": "Map of Leonida showing all 14 checkpoints",
+    "detailAlt": "In-game map around {name}",
+    "routeLabel": "14 STOPS · VISIT ORDER",
+    "routeHint": "Lines show the order of the stops. Follow the in-game roads between them.",
+    "units": "Map units · {source} · approximate in-game location",
+    "openPoint": "Open checkpoint {n}",
+    "photoError": "Screenshot unavailable"
+  },
+  "captions": {},
+  "points": [
+    {
+      "action": "Switch on the breaker in the control room at the top of the tower. Then press the button by the TV across the room.",
+      "signal": "The TV shows the Malibu Club logo and plays a sound from the original Vice City.",
+      "landmark": "The radio tower is northeast of Nifty Threads Island Wear.",
+      "location": "Badger R&D Radio Tower"
+    },
+    {
+      "action": "Go through the double doors beside the letter L. Press D on the panel inside.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "The substation is southwest of the Zenith gym.",
+      "location": "Vice City"
+    },
+    {
+      "action": "Enter the main building through the doors marked iF. Press D on the panel to your left.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On the western edge of Balsero, northwest of Randy’s shop.",
+      "location": "Vice City"
+    },
+    {
+      "action": "Find the doors marked Ei. Inside, press the button marked with a dot.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed.",
+      "location": "Mariana County"
+    },
+    {
+      "action": "Keep right along the fence after entering the gate. Find the small building marked S and press A inside.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On the north side of the island, west of Washington Island.",
+      "location": "Vice Beach"
+    },
+    {
+      "action": "Go through the gate and follow the left side of the main building. Of the three outdoor levers, pull the far-left one, marked with a dot.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On NE 5th Avenue in western Bayside.",
+      "location": "Vice City"
+    },
+    {
+      "action": "Turn right after the main gate. Find A on the outside wall, go around the corner and pull the lever marked A.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "Look near June Warehouse. The levers are on the side of the main building, near the tower in the corner of the site.",
+      "location": "LPL substation"
+    },
+    {
+      "action": "Find the small building marked Ss in the corner of the compound. On your left as you enter, press the middle button, marked A.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "East of Big Shot Ammu-Nation, toward the power station.",
+      "location": "East side"
+    },
+    {
+      "action": "Enter the small building marked iN. Press A on the panel directly opposite the door.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On the northwest side of the island, near the circular tanks south of Catalan Bay.",
+      "location": "Vice City"
+    },
+    {
+      "action": "Walk around the building marked G. Pull the lever marked with a dot on the outside wall beside the ladder.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On Vine Street, north of Boone Speedway.",
+      "location": "Boone Speedway"
+    },
+    {
+      "action": "Find the building opposite the main gate. Pull the lever marked W below the letters Me.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On the southern edge of Port Gellhorn, north of Gellhorn Raceway and near Dirt Merchants.",
+      "location": "Gellhorn Raceway"
+    },
+    {
+      "action": "Follow the left side of the building. Under the letter B, check the label and pull the lever marked D.",
+      "signal": "Activate the control once and move on. The text arrives after the final substation.",
+      "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
+      "location": "Grisette Avenue"
+    },
+    {
+      "action": "Turn right as you enter the compound. On the wall of the small building, pull the lever marked W under the letter Y.",
+      "signal": "After the final lever, look for the text “U-235 REACTOR2 19-06”. Once it arrives, head to the reactor.",
+      "landmark": "On the northern edge of Grassrivers, near Breakwater Quarry.",
+      "location": "Mariana County"
+    },
+    {
+      "action": "After the text arrives, go to the power station as Jason between 7 PM and 6 AM in-game. Pull the lever to the left of the Reactor 2 doors and step through the purple portal.",
+      "signal": "The portal takes you to the Malibu Club in the 2002 version of Vice City.",
+      "landmark": "The power station is east of Hamlet. Look for the large red doors marked Reactor 2.",
+      "location": "T.H. Power Station"
+    }
+  ],
+  "checkpoint": "Checkpoints"
+};

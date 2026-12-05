@@ -27,29 +27,26 @@ const stateOf = id => id <= done ? 'done' : id === done + 1 ? 'active' : 'pendin
 const currentId = () => Math.min(done + 1, total);
 const point = () => points[selected - 1];
 const language = document.documentElement.lang;
-const languageKey = 'vice-city-portal.language';
 const viewKey = 'vice-city-portal.language-switch';
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
-function languageURL(target) {
-  const localFile = location.protocol === 'file:' ? 'index.html' : '';
-  return new URL((target === 'en' ? 'en/' : './') + localFile, document.baseURI);
-}
-if (['en', 'cs'].includes(requestedLanguage) && location.protocol !== 'file:') {
-  location.replace(languageURL(requestedLanguage));
-}
 function t(id, values = {}) {
-  return MESSAGES[id][language].replace(/\{(\w+)\}/g, (_, field) => String(values[field]));
+  return GUIDE_LOCALE.messages[id].replace(/\{(\w+)\}/g, (_, field) => String(values[field]));
 }
-function photoLabel(view) { return language === 'en' ? view.enLabel : view.label; }
+function photoLabel(view) {
+  if (language === 'cs') return view.label;
+  const [kind, suffix] = view.enLabel.split(' · ');
+  return [GUIDE_LOCALE.captions[kind] || kind, suffix].filter(Boolean).join(' · ');
+}
 $('language').onchange = () => {
-  const target = $('language').value;
+  const choice = $('language').value;
+  const target = choice === 'auto' ? GuideLanguages.device() : choice;
   try {
-    localStorage.setItem(languageKey, target);
+    if (choice === 'auto') localStorage.removeItem(GuideLanguages.key);
+    else localStorage.setItem(GuideLanguages.key, target);
     sessionStorage.setItem(viewKey, JSON.stringify({
       target, selected, mode, zoom, panX, panY, landmarks: document.querySelector('.landnotes').open
     }));
   } catch { /* The guide also works with storage disabled. */ }
-  location.assign(languageURL(target));
+  location.assign(GuideLanguages.url(target));
 };
 function choose(id, showDetail = true) {
   selected = id;
@@ -69,7 +66,7 @@ function updateProgress(value) {
 function render() {
   const p = point();
   const status = stateOf(selected);
-  const copy = language === 'en' ? p.en : p;
+  const copy = GUIDE_LOCALE.points[selected - 1];
   $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
   $('pct').textContent = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:0}).format(done / total);
   $('count').textContent = t('count',{n:done,total});
@@ -89,7 +86,7 @@ function render() {
       $('list').scrollLeft += b.getBoundingClientRect().left - $('list').getBoundingClientRect().left - 40;
     }
   });
-  $('kicker').textContent = 'CHECKPOINT ' + pad(selected) + ' / ' + total;
+  $('kicker').textContent = GUIDE_LOCALE.checkpoint + ' · ' + pad(selected) + ' / ' + total;
   $('name').textContent = p.name;
   $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
   $('badge').textContent = t(status); $('badge').className = status;
@@ -97,7 +94,7 @@ function render() {
   for (const field of ['action','landmark','signal']) $(field).textContent = copy[field];
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
   $('gps').href = gps; $('fallback').href = gps;
-  $('video').href = 'https://www.youtube.com/watch?v=RQKhlKn6AEQ&t=' + p.seconds + 's';
+  $('videoTime').textContent = Math.floor(p.seconds / 60) + ':' + pad(p.seconds % 60);
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
   complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');

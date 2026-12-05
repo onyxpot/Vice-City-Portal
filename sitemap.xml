@@ -1,9 +1,48 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://onyxpot.github.io/Vice-City-Portal/</loc>
   </url>
   <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/cs/</loc>
+  </url>
+  <url>
     <loc>https://onyxpot.github.io/Vice-City-Portal/en/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/de/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/es/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/es-mx/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/fr/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/it/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/pl/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/pt-br/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/ru/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/ja/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/ko/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/zh-hans/</loc>
+  </url>
+  <url>
+    <loc>https://onyxpot.github.io/Vice-City-Portal/zh-hant/</loc>
   </url>
 </urlset>
