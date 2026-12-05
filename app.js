@@ -367,11 +367,13 @@ function showWelcome() {
   welcome.showModal();
   $('welcomeTitle').focus({preventScroll:true});
 }
-$('welcomeAgain').hidden = false;
-$('welcomeAgain').onclick = () => {
-  $('welcomeAgain').focus({preventScroll:true});
-  showWelcome();
-};
+for (const trigger of [$('welcomeGuide'), $('welcomeAgain')]) {
+  trigger.hidden = false;
+  trigger.onclick = () => {
+    trigger.focus({preventScroll:true});
+    showWelcome();
+  };
+}
 $('welcomeClose').onclick = () => welcome.close();
 $('welcomeStart').onclick = () => {
   choose(1);
