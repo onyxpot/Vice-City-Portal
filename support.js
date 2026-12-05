@@ -53,14 +53,6 @@
   if (byline) byline.append(invitation);
   else articleHeader.append(invitation);
 
-  const welcomeActions = document.querySelector('.welcome-actions');
-  if (welcomeActions) {
-    const thanks = invitation.cloneNode(true);
-    thanks.className = 'welcome-thanks';
-    trackLink(thanks, 'kofi-welcome-click');
-    welcomeActions.append(thanks);
-  }
-
   const challengingSteps = new Set([6, 13, 14]);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let lastStep;

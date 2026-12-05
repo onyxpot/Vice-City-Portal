@@ -273,28 +273,85 @@ body {
 }
 
 #welcome {
-  margin:auto;width:min(32rem,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);
-  padding:clamp(16px,3vw,28px);border:1px solid #554650;border-radius:16px;box-shadow:0 20px 70px #0007;
-  background:linear-gradient(112deg,#24232b,#191d25 75%);
+  width:min(42rem, calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 24px);
+  margin:auto; padding:0; overscroll-behavior:contain;
+  border:1px solid #51505a; border-radius:18px;
+  background:#1b1d24; box-shadow:0 24px 80px #0008;
 }
-#welcome::backdrop {background:#080b12bb}
+#welcome::backdrop {background:#080b12ba}
 html:has(#welcome[open]) {overflow:hidden}
-.welcome-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-#welcomeClose {flex:none;width:36px;height:36px;line-height:1;font-size:1.35rem}
-#welcome h2 {align-self:center;outline:none;font-size:clamp(1.13rem,2vw,1.52rem);line-height:1.2;letter-spacing:-.025em}
-#welcome ul {margin:10px 0 14px;padding-inline-start:1.12em;color:#d4d7df;font-size:.92rem}
-#welcome li + li {margin-top:4px}
-#welcome li::marker {color:var(--mint)}
-.welcome-actions {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-#welcomeStart {background:var(--mint);color:#15231f;font-weight:650;padding:7px 12px}
-.welcome-thanks {display:inline-flex;align-items:center;gap:6px;color:#dec6cf;font-size:.85rem;text-decoration:none}
-.welcome-thanks:hover {text-decoration:underline}
+.welcome-cover {
+  position:relative; isolation:isolate; display:flex; align-items:flex-end;
+  min-height:clamp(128px,20vw,202px); padding:22px clamp(20px,4vw,36px);
+  background-color:#20232b; border-bottom:1px solid #41434b;
+}
+#welcome[open] .welcome-cover::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#20232b 27%,#20232bfa 34%,#20232b88 52%,transparent 75%),
+    url("maps/badger-room.webp") right 42% / auto 128% no-repeat;
+}
+#welcome h2 {
+  max-width:55%; margin:0; outline:none; color:#fff0df; text-wrap:balance;
+  font:italic 700 clamp(1.9rem,4vw,3rem)/1.02 Georgia,serif; letter-spacing:-.045em;
+  text-shadow:0 1px 5px #17171b;
+}
+#welcomeClose {
+  position:absolute; inset:9px 9px auto auto; width:44px; height:44px;
+  display:grid; place-items:center; background:#14161bcf; border:1px solid #ffffff3b;
+  border-radius:50%; font-size:1.55rem; line-height:1;
+}
+.welcome-body {padding:clamp(19px,3vw,30px) clamp(20px,4vw,36px)}
+#welcome .welcome-lead {max-width:49ch;margin:0;color:#e0e1e4;font-size:clamp(1rem,1.8vw,1.13rem);line-height:1.5}
+.welcome-lead strong {color:#b0ead8}
+#welcome ul {
+  display:grid; gap:11px; margin:clamp(16px,3vw,24px) 0; padding:0; list-style:none;
+  color:#bfc3cc; font-size:.94rem; line-height:1.45;
+}
+#welcome li {position:relative;padding-inline-start:16px}
+#welcome li::before {content:"";position:absolute;inset:0.62em auto auto 1px;width:5px;height:5px;background:#d8939f;border-radius:50%}
+#welcome li strong {color:#f6edef;font-weight:650}
+#welcomeStart {min-height:44px;padding:8px 18px;background:var(--mint);color:#15231f;font-weight:650;border:0}
+#welcomeStart span {margin-inline-start:.45em}
+@media (max-width:440px) {
+  #welcome[open] .welcome-cover::before {background-position:center,right 42%;background-size:auto,auto 100%}
+  #welcome h2 {max-width:56%}
+  #welcome ul {gap:9px}
+}
 #welcomeAgain {background:transparent;border:0;color:inherit;padding:0;text-decoration:underline;width:fit-content}
 .credit {padding:2px 9px;background:transparent}
 #mapCredit {background:transparent;border:0;padding:2px 0;color:#a1a7b2;font-family:inherit;font-size:.69rem;line-height:1.35}
 #mapCredit:hover {text-decoration:underline}
 @media (pointer:coarse) {
-  #welcomeStart,.welcome-thanks,#welcomeClose {min-height:44px}
+  #welcomeStart,#welcomeClose {min-height:44px}
   #welcomeClose {min-width:44px}
   #mapCredit {min-height:24px}
+}
+
+/* Keep each instruction and its confirmation together, with space before the next task. */
+.layout {gap:clamp(12px,1.5vw,24px)}
+.detail .step-guide {margin-block-end:clamp(12px,1.4vw,20px)}
+.detail .guide-action {margin-block:7px;line-height:1.48}
+.detail .brief {padding-block:clamp(12px,1.4vw,20px)}
+.detail .actions {gap:10px}
+.walkthrough {line-height:1.55}
+@media (min-width:901px) {
+  .detail .detailhead {padding-top:18px}
+  .summary {padding-block:16px}
+}
+#souvenir {margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:38rem}
+#souvenir h3 {margin:0 0 12px;font-size:1.25rem}
+#souvenir canvas {display:block;width:100%;height:auto;border-radius:6px;background:#21212a}
+.souvenir-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.souvenir-actions button,.souvenir-actions a {padding:9px 12px;min-height:44px;align-content:center;border-radius:7px;font-size:.9rem}
+.souvenir-actions a {border:1px solid var(--line);text-decoration:none}
+#share-card,#share-card[hidden] + #save-card {background:var(--mint);color:#17251f;font-weight:650}
+#copy-guide {background:transparent}
+#share-status:not(:empty) {display:block;margin-top:8px;color:var(--mint)}
+#share-status input {width:100%;font:inherit}
+@media (min-width:681px) and (max-width:900px) and (max-height:480px) {
+  .summary {display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,32%);gap:18px}
+  .summary .meter {display:flex;align-items:center;gap:12px}
+  .meter > div:first-child {float:none;order:1}
+  .meter > div:first-child span,.meter small {display:none}
+  .meter #segments {flex:1;margin:0}
 }

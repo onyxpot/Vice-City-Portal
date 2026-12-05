@@ -161,6 +161,7 @@ function render() {
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
   complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');
+  setPostcardVisible(done === total && selected === total, stepStartedAt);
   $('storage').hidden = !storageFailed;
   $('storage').textContent = storageFailed ? t('storage') : '';
   $('detailTab').setAttribute('aria-pressed',mode==='detail'); $('routeTab').setAttribute('aria-pressed',mode==='route');
@@ -180,6 +181,7 @@ $('complete').onclick = () => {
     updateProgress(selected - 1);
   } else if (selected === done + 1) {
     updateProgress(selected);
+    if (done === total) $('souvenir-title').focus();
   } else choose(currentId());
   if (selected !== previous) {
     const heading = $('name');
