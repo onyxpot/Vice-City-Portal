@@ -170,11 +170,11 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
 }
 
 .support-invitation {
-  display:inline-flex; align-items:center; gap:5px; min-height:24px;
+  display:inline-flex; align-items:center; gap:6px; min-height:32px;
   font-size:.84rem; font-weight:550; color:#e7c7d2; text-decoration:none;
 }
 .support-heart {
-  width:16px; height:16px; flex:none; background:#ffa7be;
+  width:20px; height:20px; flex:none; background:#ffa7be;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 4.9a5.3 5.3 0 0 0-7.5 0L12 6l-1-1.1a5.3 5.3 0 0 0-7.5 7.5L12 21l8.5-8.6a5.3 5.3 0 0 0 0-7.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .support-invitation:is(:hover,:focus-visible) {color:#ffd2df;text-decoration:underline;text-underline-offset:.2em}
@@ -184,10 +184,31 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
   .support-invitation {font-size:.77rem}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .support-invitation.acknowledge .support-heart {animation:support-heartbeat .75s ease-out 1}
+  .support-invitation.acknowledge .support-heart {animation:support-heartbeat 1.15s cubic-bezier(.45,0,.25,1) 1}
   @keyframes support-heartbeat {
     0%,100% {transform:scale(1)}
-    32% {transform:scale(1.19)}
-    62% {transform:scale(.97)}
+    34% {transform:scale(1.22)}
+    62% {transform:scale(1.045)}
+    75% {transform:scale(1.075)}
   }
+}
+
+body > header {
+  background:
+    linear-gradient(90deg, #15171c 18%, transparent 76%),
+    linear-gradient(90deg, transparent 53%, #bc83704d 71%, transparent 92%) bottom / 100% 1px no-repeat,
+    radial-gradient(circle 48px at 71% calc(100% + 33px), #ac786b55 96%, transparent 100%),
+    radial-gradient(ellipse at 86% 108%, #66454a 0, #392d42 25%, transparent 65%),
+    #191b25;
+  border-bottom-color:#39323e;
+}
+.guide-meta {align-items:center}
+.byline {display:inline-flex;align-items:center;gap:.32em}
+.byline .support-invitation {position:relative;margin-inline-start:.35em;padding-inline-start:.85em}
+.byline .support-invitation::before {
+  content:"";position:absolute;inset-inline-start:0;top:50%;
+  height:1em;border-inline-start:1px solid #49414a;transform:translateY(-50%);
+}
+@media (pointer:coarse) {
+  .support-invitation {min-height:44px}
 }

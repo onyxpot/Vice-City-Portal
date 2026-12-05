@@ -29,6 +29,14 @@
   link.title = url.hostname + url.pathname;
   footer.insertBefore(link, footer.querySelector('small'));
 
+  function trackLink(element, name) {
+    element.addEventListener('click', () => window.guideStats?.event(name));
+    element.addEventListener('auxclick', event => {
+      if (event.button === 1) window.guideStats?.event(name);
+    });
+  }
+  trackLink(link, 'kofi-footer-click');
+
   const byline = document.querySelector('.byline');
   const articleHeader = document.querySelector('.step-article header');
   if (!byline && !articleHeader) return;
@@ -41,7 +49,8 @@
   heart.className = 'support-heart';
   heart.setAttribute('aria-hidden', 'true');
   invitation.prepend(heart);
-  if (byline) byline.after(invitation);
+  trackLink(invitation, 'kofi-heart-click');
+  if (byline) byline.append(invitation);
   else articleHeader.append(invitation);
 
   if (!byline) return;

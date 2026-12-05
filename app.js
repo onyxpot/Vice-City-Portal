@@ -114,6 +114,7 @@ function render() {
   const p = point();
   const status = stateOf(selected);
   const copy = GUIDE_LOCALE.points[selected - 1];
+  $('current').hidden = selected === currentId() && done < total;
   $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
   $('pct').textContent = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:0}).format(done / total);
   $('count').textContent = t('count',{n:done,total});
