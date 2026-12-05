@@ -1,5 +1,5 @@
 const QUEST = {
-  "initialDone": 6,
+  "initialDone": 0,
   "overview": {
     "photo": "maps/trasa.webp",
     "centerX": -2600,

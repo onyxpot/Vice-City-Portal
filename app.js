@@ -26,44 +26,30 @@ const stateOf = id => id <= done ? 'done' : id === done + 1 ? 'active' : 'pendin
 
 const currentId = () => Math.min(done + 1, total);
 const point = () => points[selected - 1];
+const language = document.documentElement.lang;
 const languageKey = 'vice-city-portal.language';
+const viewKey = 'vice-city-portal.language-switch';
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
-let language = 'cs';
-try {
-  if (localStorage.getItem(languageKey) === 'en') language = 'en';
-} catch { /* Private storage may be unavailable. */ }
-if (['cs','en'].includes(requestedLanguage)) language = requestedLanguage;
-
-const staticLabels = [];
-for (const attribute of ['textContent','aria-label','title']) {
-  const marker = attribute === 'textContent' ? 'data-i18n' : 'data-i18n-' + attribute;
-  for (const element of document.querySelectorAll('[' + marker + ']')) {
-    const cs = attribute === 'textContent' ? element.textContent : element.getAttribute(attribute);
-    staticLabels.push({element, attribute, cs, en: ENGLISH_UI[element.getAttribute(marker)]});
-  }
+function languageURL(target) {
+  const localFile = location.protocol === 'file:' ? 'index.html' : '';
+  return new URL((target === 'en' ? 'en/' : './') + localFile, document.baseURI);
 }
-function translateStatic() {
-  document.documentElement.lang = language;
-  $('language').value = language;
-  for (const label of staticLabels) {
-    if (label.attribute === 'textContent') label.element.textContent = label[language];
-    else label.element.setAttribute(label.attribute,label[language]);
-  }
+if (['en', 'cs'].includes(requestedLanguage) && location.protocol !== 'file:') {
+  location.replace(languageURL(requestedLanguage));
 }
 function t(id, values = {}) {
   return MESSAGES[id][language].replace(/\{(\w+)\}/g, (_, field) => String(values[field]));
 }
 function photoLabel(view) { return language === 'en' ? view.enLabel : view.label; }
 $('language').onchange = () => {
-  language = $('language').value;
-  try { localStorage.setItem(languageKey,language); } catch { /* Keep the choice for this page. */ }
-  const url = new URL(location.href);
-  if (url.searchParams.has('lang') && location.protocol !== 'file:') {
-    url.searchParams.set('lang',language);
-    history.replaceState(null,'',url);
-  }
-  translateStatic();
-  render();
+  const target = $('language').value;
+  try {
+    localStorage.setItem(languageKey, target);
+    sessionStorage.setItem(viewKey, JSON.stringify({
+      target, selected, mode, zoom, panX, panY, landmarks: document.querySelector('.landnotes').open
+    }));
+  } catch { /* The guide also works with storage disabled. */ }
+  location.assign(languageURL(target));
 };
 function choose(id, showDetail = true) {
   selected = id;
@@ -279,5 +265,20 @@ $('viewer').onkeydown = e => {
   if (e.key === 'ArrowRight' && shotIndex < point().views.length-1) {e.preventDefault();showShot(shotIndex+1);}
 };
 new ResizeObserver(paint).observe(map);
-translateStatic();
+$('language').value = language;
+let expandLandmarks = false;
+try {
+  const restored = JSON.parse(sessionStorage.getItem(viewKey));
+  sessionStorage.removeItem(viewKey);
+  if (restored?.target === language && Number.isInteger(restored.selected) &&
+      restored.selected >= 1 && restored.selected <= total) {
+    selected = restored.selected;
+    mode = restored.mode === 'route' ? 'route' : 'detail';
+    zoom = Math.max(1, Math.min(8, Number(restored.zoom) || 1));
+    panX = Number(restored.panX) || 0;
+    panY = Number(restored.panY) || 0;
+    expandLandmarks = restored.landmarks === true;
+  }
+} catch { /* Use the current checkpoint on a fresh visit. */ }
 render();
+document.querySelector('.landnotes').open = expandLandmarks;
