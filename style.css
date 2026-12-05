@@ -282,14 +282,14 @@ body {
 #welcome::backdrop {background:#080b12cd}
 html:has(#welcome[open]) {overflow:hidden}
 .welcome-card {
-  position:relative; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-  grid-template-areas:"logo scene" "letter scene" "rules rules"; align-content:center;
+  position:relative; display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+  grid-template-areas:"logo scene" "letter scene" "rules scene"; align-content:center;
   column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
   min-height:min(80svh,51rem);
 }
-.welcome-logo {grid-area:logo;width:min(100%,25rem);height:auto;display:block;margin-left:-2%}
-.welcome-scene {grid-area:scene;margin:0;align-self:center}
-.welcome-scene img {display:block;width:100%;height:auto;border-radius:4px}
+.welcome-logo {grid-area:logo;width:min(100%,21rem);height:auto;display:block;margin-left:-2%}
+.welcome-scene {grid-area:scene;margin:0;align-self:center;min-width:0}
+.welcome-scene img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:50% 35%;border-radius:4px}
 .welcome-scene figcaption {margin-top:8px;color:#c1b9c4;font:.76rem/1.4 var(--mono)}
 .welcome-letter {grid-area:letter;margin-top:clamp(14px,2.4vh,30px)}
 #welcomeTitle {font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.05em;color:#fff4ed;outline:none;text-wrap:balance}
@@ -307,9 +307,9 @@ html:has(#welcome[open]) {overflow:hidden}
   #welcome {border-width:3px}
   .welcome-card {grid-template-columns:1fr;grid-template-areas:"logo" "scene" "letter" "rules";min-height:0;padding:20px clamp(18px,6vw,40px) 28px}
   .welcome-logo {width:clamp(135px,41vw,245px)}
-  .welcome-scene {margin-top:8px}
-  .welcome-scene img {max-height:23svh;object-fit:cover;object-position:center 27%}
-  .welcome-scene figcaption {font-size:.68rem;margin-top:5px}
+  .welcome-scene {margin:12px calc(7px - clamp(18px,6vw,40px)) 0}
+  .welcome-scene img {height:clamp(128px,26svh,260px);max-height:56vw;object-position:50% 20%}
+  .welcome-scene figcaption {margin:6px calc(clamp(18px,6vw,40px) - 7px) 0;font-size:.68rem}
   .welcome-letter {margin-top:17px}
   .welcome-letter p {margin-top:8px}
   #welcomeStart {margin-top:13px}
