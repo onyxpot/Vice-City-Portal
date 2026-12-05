@@ -19,6 +19,7 @@ function highlightPhase() {
 phaseButtons.forEach((button, index) => {
   button.onclick = () => {
     if (!clipPlayer || !Number.isFinite(clipPlayer.duration)) return;
+    window.guideStats?.event('video-chapter', {checkpoint: selected, chapter: button.dataset.phase});
     clipPlayer.currentTime = phaseStarts[index];
     highlightPhase();
   };
@@ -41,6 +42,8 @@ function openVideo() {
   const actionButton = phaseButtons[2];
   actionButton.textContent = id === total ? actionButton.dataset.portalLabel : actionButton.dataset.controlLabel;
   const media = document.createElement('video');
+  media.addEventListener('playing', () => window.guideStats?.event('video-play', {checkpoint: id}), {once:true});
+  media.addEventListener('ended', () => window.guideStats?.event('video-end', {checkpoint: id}), {once:true});
   media.addEventListener('timeupdate', highlightPhase);
   media.controls = true;
   media.playsInline = true;

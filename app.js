@@ -46,10 +46,15 @@ $('language').onchange = () => {
       target, selected, mode, zoom, panX, panY, landmarks: document.querySelector('.landnotes').open
     }));
   } catch { /* The guide also works with storage disabled. */ }
+  window.guideStats?.event('language-change', {target});
   location.assign(GuideLanguages.url(target));
 };
 function choose(id, showDetail = true) {
   if (id !== selected && $('videoDialog').open) $('videoDialog').close();
+  if (id !== selected) {
+    window.guideStats?.flush();
+    window.guideStats?.event('checkpoint-view', {checkpoint: id});
+  }
   selected = id;
   if (showDetail) mode = 'detail';
   resetView();
@@ -57,6 +62,7 @@ function choose(id, showDetail = true) {
 }
 function resetView() { zoom = 1; panX = 0; panY = 0; }
 function updateProgress(value) {
+  window.guideStats?.event(value > done ? 'checkpoint-complete' : 'checkpoint-undo', {checkpoint: selected});
   done = value;
   try {
     localStorage.setItem(key, JSON.stringify({done}));
@@ -128,7 +134,10 @@ window.addEventListener('storage', e => {
 $('sources').onclick = () => $('dialog').showModal();
 $('close').onclick = () => $('dialog').close();
 $('dialog').onclick = e => { if (e.target === $('dialog') && e.clientX < $('dialog').getBoundingClientRect().left) $('dialog').close(); };
-function switchMode(next) { mode = next; resetView(); render(); }
+function switchMode(next) {
+  if (next !== mode) window.guideStats?.event('map-mode', {mode: next, checkpoint: selected});
+  mode = next; resetView(); render();
+}
 $('detailTab').onclick = () => switchMode('detail');
 $('routeTab').onclick = () => switchMode('route');
 
@@ -246,6 +255,7 @@ function renderGallery(p) {
 }
 $('gameMap').onclick = () => { showShot(0); $('viewer').showModal(); };
 function showShot(i) {
+  window.guideStats?.event('photo-view', {checkpoint: selected, image: i + 1});
   const p = point();
   shotIndex = i;
   const view = p.views[i];
