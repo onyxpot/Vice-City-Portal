@@ -706,3 +706,24 @@ footer.language-links noscript a {margin-inline-end:12px}
   mask-image:linear-gradient(110deg,#0009,#000 46%);
 }
 @media(min-width:901px) { .guide-mark img {top:-7px} }
+
+.welcome-letter .ink-sentence {
+  display: block;
+  position: relative;
+  padding-bottom: 1px;
+}
+.ink-sentence + .ink-sentence { margin-top: 2px; }
+.welcome-letter:has(.ink-sentence) .welcome-signal { margin-top: 9px; }
+.ink-sentence::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: -2px;
+  bottom: 1px;
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, #ed90af9e, #ed90af70 68%, transparent);
+  clip-path: polygon(0 42%, 100% 0, 94% 55%, 0 100%);
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
