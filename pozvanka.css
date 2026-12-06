@@ -18,7 +18,8 @@ html:has(#welcome[open]) {overflow:hidden}
   column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
   min-height:min(80svh,51rem);
 }
-.welcome-logo {grid-area:logo;width:min(100%,26rem);height:auto;display:block;margin-left:-2%}
+.welcome-card .welcome-logo {grid-area:logo;align-self:start;width:min(100%,26rem);aspect-ratio:330 / 176;margin-left:-2%}
+.welcome-card .welcome-logo::before {content:none}
 .welcome-scene {grid-area:scene;margin:0;align-self:center;min-width:0}
 .welcome-scene img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:50% 35%;border-radius:4px}
 .welcome-scene figcaption {margin-top:8px;color:#c1b9c4;font:.76rem/1.4 var(--mono)}
@@ -102,7 +103,6 @@ html:has(#welcome[open]) {overflow:hidden}
 @media (max-width:740px) {
   #welcome {border-width:3px}
   .welcome-card {grid-template-columns:1fr;grid-template-areas:"logo" "scene" "letter" "rules";min-height:0;padding:20px clamp(18px,6vw,40px) 28px}
-  .welcome-logo {width:clamp(135px,41vw,245px)}
   .welcome-scene {margin:12px calc(7px - clamp(18px,6vw,40px)) 0}
   .welcome-scene img {height:clamp(128px,26svh,260px);max-height:56vw;object-position:50% 20%}
   .welcome-scene figcaption {margin:6px calc(clamp(18px,6vw,40px) - 7px) 0;font-size:.68rem}
@@ -173,7 +173,7 @@ html:has(#welcome[open]) {overflow:hidden}
 
 @media (max-width:740px) {
   .welcome-card {grid-template-areas:"scene" "letter" "rules"}
-  .welcome-logo {
+  .welcome-card .welcome-logo {
     grid-area:scene;align-self:start;justify-self:start;z-index:1;
     width:clamp(150px,45vw,216px);margin:0;
     transform:rotate(-2deg);pointer-events:none;
