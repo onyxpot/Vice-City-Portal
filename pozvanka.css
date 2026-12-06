@@ -648,13 +648,16 @@ footer.language-links noscript a {margin-inline-end:12px}
   clip-path: var(--cut);
 }
 .tower-window {overflow:hidden;clip-path:var(--cut)}
-.tower-print img {border-radius:0;transform-origin:62% 24%}
+.tower-print img {border-radius:0;transform-origin:55% 48%}
+@media (max-width:740px) {
+  .tower-print img {transform-origin:67% 48%}
+}
 @media (prefers-reduced-motion:no-preference) {
-  #welcome[open] .tower-window img {animation:tower-approach 10s ease-in-out both}
+  #welcome[open] .tower-window img {animation:tower-approach 14s ease-in-out both}
 }
 @keyframes tower-approach {
   from {transform:scale(1)}
-  to {transform:scale(1.18)}
+  to {transform:scale(1.82)}
 }
 #welcomeClose{display:grid;place-items:center;padding:0}
 .welcome-scene img{object-position:center;aspect-ratio:1.55}
