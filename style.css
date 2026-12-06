@@ -514,21 +514,12 @@ dialog button.dismiss:is(:hover,:focus-visible) {color:#ffd4e1;background:#3a293
 
 .summary > div:first-child:has(.guide-title) {flex:1;min-width:0}
 .guide-title {
-  display:grid;grid-template-columns:max-content minmax(0,1fr);
-  align-items:center;column-gap:12px;min-height:clamp(54px,7vw,74px);
-}
-.guide-title img {
-  display:block;justify-self:end;width:min(100%,clamp(94px,21vw,155px));height:auto;
-  max-height:clamp(54px,7vw,74px);object-fit:contain;object-position:right;
-  margin-block:-18px;transform:translateY(2px);pointer-events:none;
-  opacity:.46;filter:saturate(.76);
-  mask-image:linear-gradient(165deg,#000 38%,#000c 73%,#0004);
+  display: grid;
+  align-items: center;
+  min-height: clamp(48px, 5vw, 65px);
 }
 @media(min-width:681px) and (max-width:900px) {
   .summary > div:first-child:has(.guide-title) {flex-basis:100%}
-}
-@media(max-width:680px) {
-  .guide-title img {width:min(100%,clamp(94px,25vw,120px));opacity:.40}
 }
 
 footer.language-links {align-items:center;gap:4px 16px}
@@ -592,18 +583,34 @@ footer.language-links noscript a {margin-inline-end:12px}
 .map-caption #gameMap:is(:hover,:focus-visible) {color:#b4eddf}
 .map-caption #mapCredit {margin-inline-start:auto}
 
-.summary > div:first-child:has(.guide-mark) {position:relative;isolation:isolate}
-.guide-title:has(.guide-mark) {grid-template-columns:max-content;min-height:clamp(48px,5vw,65px)}
-.guide-mark {
-  position:absolute;z-index:-1;inset:0 0 0 auto;width:46%;overflow:hidden;pointer-events:none;
-  mask-image:linear-gradient(to bottom,#000 22%,#000c 51%,transparent 90%);
+/* Crop the decorative mark at the checkpoint edge, beneath the instructions. */
+.card.detail, .step-article {
+  position: relative;
+  isolation: isolate;
 }
-.guide-mark img {
-  position:absolute;top:0;right:-7%;width:clamp(130px,35vw,215px);max-width:100%;
-  max-height:none;height:auto;margin:0;transform:none;opacity:.40;
-  mask-image:linear-gradient(110deg,#0009,#000 46%);
+.step-article {overflow: clip}
+.card.detail::before, .step-article::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(330px, 38vw, 530px);
+  aspect-ratio: 259 / 146;
+  top: clamp(-68px, -4vw, -30px);
+  right: clamp(-96px, -5vw, -36px);
+  background: url("maps/vice-city-mark-header.svg") center / contain no-repeat;
+  opacity: .155;
+  filter: saturate(.72);
+  mask-image: linear-gradient(110deg, transparent 4%, #0009 32%, #000 68%);
 }
-@media(min-width:901px) { .guide-mark img {top:-7px} }
+@media (max-width:680px) {
+  .card.detail::before, .step-article::before {
+    width: clamp(232px, 70vw, 315px);
+    top: -25px;
+    right: -44px;
+    opacity: .13;
+  }
+}
 
 /* Map and stills share one surface. Captions sit directly beneath the prints. */
 .visuals {border:0;background:transparent}
