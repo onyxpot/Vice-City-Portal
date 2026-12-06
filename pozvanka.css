@@ -447,23 +447,23 @@ html:has(#welcome[open]) {overflow:hidden}
 .welcome-letter .welcome-signal {margin-top:5px;color:#c9d4d0}
 .welcome-signal strong {color:#b0ebd8}
 #welcomeStart {
-  position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;
-  min-height:46px;margin:17px 0 0;padding:5px 3px 8px;
+  position:relative;display:inline-flex;align-items:center;gap:.65em;max-width:100%;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.2;text-align:start;
+  min-height:50px;margin:17px 0 0;padding:5px 3px 8px;
   color:#ffd5b5;background:transparent;border:0;border-radius:0;font-weight:690;
 }
 #welcomeStart::before {
-  content:"";position:absolute;bottom:5px;left:25px;right:3px;height:2px;
+  content:"";position:absolute;bottom:5px;left:calc(4px + 1.53em);right:3px;height:2px;
   background:linear-gradient(90deg,#ffb999b3,#f88faa99);
 }
 #welcomeStart::after {
   content:"";position:absolute;right:0;bottom:3px;width:6px;height:6px;border-radius:50%;background:#ffa7ac;
 }
 #welcomeStart .waypoint {
-  position:relative;width:14px;height:14px;flex:none;margin:0 1px 3px;
+  position:relative;width:.88em;height:.88em;flex:none;margin:0 1px 3px;
   border:2px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
 }
 #welcomeStart .waypoint::after {
-  content:"";position:absolute;width:4px;height:4px;left:3px;top:3px;border-radius:50%;background:currentColor;
+  content:"";position:absolute;width:.25em;height:.25em;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:currentColor;
 }
 #welcomeStart:is(:hover,:focus-visible) {color:#fff2df}
 #welcomeStart:is(:hover,:focus-visible)::before {background:currentColor}
