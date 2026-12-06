@@ -36,11 +36,6 @@ function openVideo() {
 
 $('video').onclick = openVideo;
 $('videoClose').onclick = () => videoDialog.close();
-videoDialog.addEventListener('click', event => {
-  if (event.target !== videoDialog) return;
-  const r = videoDialog.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) videoDialog.close();
-});
 videoDialog.addEventListener('close', () => {
   if (videoDialog.open || !clipPlayer) return;
   const media = clipPlayer;

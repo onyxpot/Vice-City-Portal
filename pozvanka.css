@@ -650,11 +650,11 @@ footer.language-links noscript a {margin-inline-end:12px}
 .tower-window {overflow:hidden;clip-path:var(--cut)}
 .tower-print img {border-radius:0;transform-origin:62% 24%}
 @media (prefers-reduced-motion:no-preference) {
-  #welcome[open] .tower-window img {animation:tower-approach 4.8s ease-in-out both}
+  #welcome[open] .tower-window img {animation:tower-approach 10s ease-in-out both}
 }
 @keyframes tower-approach {
   from {transform:scale(1)}
-  to {transform:scale(1.065)}
+  to {transform:scale(1.18)}
 }
 #welcomeClose{display:grid;place-items:center;padding:0}
 .welcome-scene img{object-position:center;aspect-ratio:1.55}

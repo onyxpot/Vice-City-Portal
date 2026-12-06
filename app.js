@@ -332,7 +332,29 @@ $('mapCredit').onclick = () => {
   $('tileCredit').focus();
 };
 $('close').onclick = () => $('dialog').close();
-$('dialog').onclick = e => { if (e.target === $('dialog') && e.clientX < $('dialog').getBoundingClientRect().left) $('dialog').close(); };
+// Use the browser's light dismiss when available. Older browsers also need
+// to distinguish a tap on the backdrop from padding or a drag out of the card.
+for (const modal of document.querySelectorAll('dialog')) {
+  if ('closedBy' in modal) {
+    modal.closedBy = 'any';
+    continue;
+  }
+  function onBackdrop(event) {
+    if (event.target !== modal) return false;
+    const rect = modal.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX >= rect.right ||
+      event.clientY < rect.top || event.clientY >= rect.bottom;
+  }
+  let startedOutside = false;
+  modal.addEventListener('pointerdown', event => {
+    startedOutside = event.isPrimary && event.button === 0 && onBackdrop(event);
+  });
+  modal.addEventListener('pointercancel', () => { startedOutside = false; });
+  modal.addEventListener('click', event => {
+    if (startedOutside && onBackdrop(event)) modal.close();
+    startedOutside = false;
+  });
+}
 function switchMode(next) {
   if (next !== mode) window.guideStats?.event('map-mode', {mode: next, checkpoint: selected});
   mode = next; resetView(); render();

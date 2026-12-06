@@ -1,6 +1,6 @@
 /* The ink sits behind the inset media. Interactive corners remain usable. */
 .ink-frame {
-  --ink-size: clamp(7px, 1.15vw, 15px);
+  --ink-size: clamp(10px, 1.45vw, 19px);
   --ink-cut: polygon(
     0 calc(.48 * var(--ink-size)), calc(100% - .38 * var(--ink-size)) 0,
     100% calc(100% - .62 * var(--ink-size)), calc(.34 * var(--ink-size)) 100%
@@ -34,8 +34,8 @@
 .ride-map-frame > .ride-map { border-radius: 0; }
 
 .shot-frame, .hint-frame { display: block; }
-.shot-frame { --ink-size: clamp(3px, .55vw, 6px); }
-.hint-frame { --ink-size: clamp(5px, .8vw, 9px); max-width: 28rem; }
+.shot-frame { --ink-size: clamp(6px, .8vw, 10px); }
+.hint-frame { --ink-size: clamp(8px, 1vw, 13px); max-width: 28rem; }
 button.hint-shot { border: 0; border-radius: 0; background: transparent; overflow: visible; }
 .viewer-frame { margin: 10px auto; }
 .viewer-frame > #largeShot {
