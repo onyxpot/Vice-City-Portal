@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "Wejdź przez podwójne drzwi przy literze L. W środku naciśnij D na panelu.",
       "landmark": "Podstacja leży na południowy zachód od siłowni Zenith.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Wejdź do głównego budynku przez drzwi z napisem iF. Na panelu po lewej naciśnij D.",
       "landmark": "Na zachodnim krańcu Balsero, na północny zachód od sklepu Randy’ego.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Wejdź drzwiami obok napisu Ei. Na panelu tuż po prawej naciśnij przycisk z kropką.",
       "landmark": "Drzwi mają alarm. Szukaj przy Sunbelt Highway w pobliżu Chuck’s Tackle & Shot na północnym wschodzie Key Lento.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "Za bramą idź wzdłuż ogrodzenia po prawej. Wejdź do małego budynku z literą S i naciśnij A.",
       "landmark": "W północnej części wyspy, na zachód od Washington Island.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "Za bramą idź wzdłuż lewej strony głównego budynku. Z trzech zewnętrznych dźwigni pociągnij skrajną lewą, oznaczoną kropką.",
       "landmark": "Przy NE 5th Avenue w zachodnim Bayside.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Za główną bramą skręć w prawo. Znajdź A na zewnętrznej ścianie, obejdź róg i pociągnij dźwignię A.",
       "landmark": "Przy June Warehouse, z boku głównego budynku, blisko wieży w rogu terenu.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Podstacja LPL",
       "ride": "gellhorn"
     },
     {
       "action": "Wejdź do małego budynku z napisem Ss w rogu terenu. Po lewej naciśnij środkowy przycisk A.",
       "landmark": "Na wschód od Big Shot Ammu-Nation, w stronę elektrowni.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Wschodnia część",
       "ride": "hamlet"
     },
     {
       "action": "Wejdź do małego budynku z napisem iN. Naciśnij A na panelu naprzeciw drzwi.",
       "landmark": "Na północnym zachodzie wyspy, przy okrągłych zbiornikach na południe od Catalan Bay.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Obejdź budynek z literą G. Na zewnętrznej ścianie przy drabinie pociągnij dźwignię z kropką.",
       "landmark": "Przy Vine Street na północ od Boone Speedway.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "Podejdź do budynku naprzeciw głównej bramy. Pociągnij dźwignię W pod literami Me.",
       "landmark": "Na południu Port Gellhorn, na północ od Gellhorn Raceway, blisko Dirt Merchants.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "Idź wzdłuż lewej strony budynku. Na ścianie z literą B pociągnij dźwignię D.",
       "landmark": "Przy Grisette Avenue, na południowy zachód od Boone Speedway.",
-      "signal": "Aktywuj przełącznik raz i jedź dalej. SMS przyjdzie po ostatniej podstacji.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "Całą trasę pokonaj Jasonem, bez szybkiej podróży.",
     "startCue": "Usłyszysz sygnał, a na ekranie pojawi się logo Malibu Club. Zadanie ruszyło.",
-    "once": "Aktywuj przełącznik raz i jedź dalej.",
-    "note": "SMS przyjdzie po ostatniej podstacji.",
     "reactorRule": "Po SMS-ie · Jason · 19:00–06:00 czasu gry",
     "reactorCue": "Gdy pociągniesz za dźwignię, w środku pierścienia pojawi się fioletowy wir.",
     "reactorSpoiler": "Co jest po drugiej stronie?",

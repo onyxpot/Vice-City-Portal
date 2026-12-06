@@ -36,77 +36,66 @@ const GUIDE_LOCALE = {
     },
     {
       "action": "Go through the double doors beside the letter L. Press D on the panel inside.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "The substation is southwest of the Zenith gym.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Enter the main building through the doors marked iF. Press D on the panel to your left.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On the western edge of Balsero, northwest of Randy’s shop.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Go through the door by the Ei sign. Press the button marked with a dot on the panel just to your right.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed.",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "Keep right along the fence after entering the gate. Find the small building marked S and press A inside.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On the north side of the island, west of Washington Island.",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "Go through the gate and follow the left side of the main building. Of the three outdoor levers, pull the far-left one, marked with a dot.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On NE 5th Avenue in western Bayside.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Turn right after the main gate. Find A on the outside wall, go around the corner and pull the lever marked A.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "Look near June Warehouse. The levers are on the side of the main building, near the tower in the corner of the site.",
       "location": "LPL substation",
       "ride": "gellhorn"
     },
     {
       "action": "Find the small building marked Ss in the corner of the compound. On your left as you enter, press the middle button, marked A.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "East of Big Shot Ammu-Nation, toward the power station.",
       "location": "East side",
       "ride": "hamlet"
     },
     {
       "action": "Enter the small building marked iN. Press A on the panel directly opposite the door.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On the northwest side of the island, near the circular tanks south of Catalan Bay.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Walk around the building marked G. Pull the lever marked with a dot on the outside wall beside the ladder.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On Vine Street, north of Boone Speedway.",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "Find the building opposite the main gate. Pull the lever marked W below the letters Me.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On the southern edge of Port Gellhorn, north of Gellhorn Raceway and near Dirt Merchants.",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "Follow the left side of the building. On the wall marked B, pull lever D.",
-      "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
@@ -130,8 +119,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "Stay with Jason for the whole route. No fast travel.",
     "startCue": "You’ll hear a chime and see Malibu Club on the TV. The quest is active.",
-    "once": "Activate the control once and move on.",
-    "note": "The text arrives after the final substation.",
     "reactorRule": "After the text · Jason · 7 PM–6 AM in-game",
     "reactorCue": "After you pull the lever, a purple vortex fills the ring.",
     "reactorSpoiler": "What’s beyond the portal?",

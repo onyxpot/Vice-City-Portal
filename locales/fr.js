@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "Passe la double porte marquée L. À l’intérieur, appuie sur D.",
       "landmark": "Le poste se trouve au sud-ouest de la salle de sport Zenith.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Entre dans le bâtiment principal par les portes marquées iF. Appuie sur D sur le panneau de gauche.",
       "landmark": "À l’ouest de Balsero, au nord-ouest du magasin de Randy.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Entre par la porte près des lettres Ei. Sur le panneau juste à droite, appuie sur le bouton marqué d’un point.",
       "landmark": "Les portes sont sous alarme. Depuis Sunbelt Highway, cherche Chuck’s Tackle & Shot au nord-est de Key Lento.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "Après le portail, longe la clôture à droite. Entre dans le petit bâtiment marqué S et appuie sur A.",
       "landmark": "Au nord de l’île, à l’ouest de Washington Island.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "Après le portail, longe le bâtiment principal par la gauche. Parmi les trois leviers extérieurs, actionne celui tout à gauche, marqué d’un point.",
       "landmark": "Sur NE 5th Avenue, à l’ouest de Bayside.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Après le portail principal, tourne à droite. Repère le A sur le mur extérieur, tourne au coin et actionne le levier A.",
       "landmark": "Près de June Warehouse, sur le côté du bâtiment principal, près de la tour dans l’angle du terrain.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Poste électrique LPL",
       "ride": "gellhorn"
     },
     {
       "action": "Entre dans le petit bâtiment marqué Ss, dans l’angle du site. À gauche, appuie sur le bouton du milieu, marqué A.",
       "landmark": "À l’est de Big Shot Ammu-Nation, vers la centrale.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Secteur est",
       "ride": "hamlet"
     },
     {
       "action": "Entre dans le petit bâtiment marqué iN. Appuie sur A sur le panneau en face de la porte.",
       "landmark": "Au nord-ouest de l’île, près des réservoirs circulaires au sud de Catalan Bay.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Contourne le bâtiment marqué G. Actionne le levier marqué d’un point sur le mur extérieur, près de l’échelle.",
       "landmark": "Sur Vine Street, au nord de Boone Speedway.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "Va au bâtiment en face du portail principal. Sous les lettres Me, actionne le levier W.",
       "landmark": "Au sud de Port Gellhorn, au nord de Gellhorn Raceway, près de Dirt Merchants.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "Longe le bâtiment par la gauche. Sur le mur marqué B, actionne le levier D.",
       "landmark": "Sur Grisette Avenue, au sud-ouest de Boone Speedway.",
-      "signal": "Actionne la commande une fois et continue. Le SMS arrive après le dernier poste.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "Garde Jason pendant tout le trajet. Évite le voyage rapide.",
     "startCue": "Un son retentit et le logo du Malibu Club apparaît à la télé. La quête a démarré.",
-    "once": "Actionne la commande une fois et continue.",
-    "note": "Le SMS arrive après le dernier poste.",
     "reactorRule": "Après le SMS · Jason · 19 h–6 h en jeu",
     "reactorCue": "Quand tu actionnes le levier, un tourbillon violet apparaît au centre de l’anneau.",
     "reactorSpoiler": "Qu’y a-t-il de l’autre côté ?",

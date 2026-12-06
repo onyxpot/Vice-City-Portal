@@ -112,11 +112,10 @@ function labeledMark(label, value) {
   return pair;
 }
 function renderGuidance(p, copy) {
-  const {startRule, startCue, reactorRule, reactorAction, reactorCue, reactorSpoiler, once, note: controlCue} = GUIDE_LOCALE.guidance;
+  const {startRule, startCue, reactorRule, reactorAction, reactorCue, reactorSpoiler} = GUIDE_LOCALE.guidance;
   const first = p.id === 1;
   const last = p.id === total;
   const sms = p.id === total - 1;
-  const note = p.id > 2 && !sms && !last;
   document.querySelector('.step-guide').dataset.cue = first ? 'tv' : sms ? 'sms' : last ? 'portal' : '';
   const rule = $('rule');
   rule.hidden = !first && !last;
@@ -131,9 +130,9 @@ function renderGuidance(p, copy) {
   }
   $('action').textContent = last ? reactorAction : copy.action;
   const signal = $('signal');
-  signal.hidden = note;
+  signal.hidden = !(first || sms || last);
   signal.classList.toggle('important', first || sms || last);
-  signal.textContent = first ? startCue : last && done < total ? reactorCue : copy.signal;
+  signal.textContent = first ? startCue : last && done < total ? reactorCue : copy.signal || '';
   const emphasis = first ? 'Malibu Club' : sms ? 'U-235 REACTOR2 19-06' : '';
   if (emphasis && signal.textContent.includes(emphasis)) {
     const [before, after] = signal.textContent.split(emphasis);
@@ -150,10 +149,10 @@ function renderGuidance(p, copy) {
   if (details.dataset.step !== String(p.id)) details.open = false;
   details.dataset.step = p.id;
   const offerEnding = last && done < total;
-  details.hidden = !offerEnding && !note;
+  details.hidden = !offerEnding;
   if (!details.hidden) {
-    details.querySelector('summary').textContent = offerEnding ? reactorSpoiler : once;
-    details.querySelector('p').textContent = offerEnding ? copy.signal : controlCue;
+    details.querySelector('summary').textContent = reactorSpoiler;
+    details.querySelector('p').textContent = copy.signal;
   }
 }
 const rideLocations = {

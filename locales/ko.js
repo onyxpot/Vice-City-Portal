@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "L 표시가 있는 양문으로 들어가 안쪽 패널의 D를 누르세요.",
       "landmark": "변전소는 Zenith 체육관 남서쪽에 있습니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "iF 표시가 있는 문으로 본관에 들어가 왼쪽 패널의 D를 누르세요.",
       "landmark": "Balsero 서쪽 끝, Randy의 가게 북서쪽입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Ei 표시 옆 문으로 들어가. 바로 오른쪽 제어판에서 점이 찍힌 버튼을 눌러.",
       "landmark": "문에는 경보 장치가 있습니다. Key Lento 북동쪽 Sunbelt Highway의 Chuck’s Tackle & Shot 근처입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "정문을 지나 오른쪽 울타리를 따라가세요. S 표시가 있는 작은 건물 안에서 A를 누르세요.",
       "landmark": "Washington Island 서쪽에 있는 섬의 북쪽입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "정문을 지나 본관 왼쪽을 따라가세요. 야외 레버 세 개 중 맨 왼쪽에 있는 점 표시 레버를 당기세요.",
       "landmark": "Bayside 서쪽 NE 5th Avenue에 있습니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "정문을 지나 오른쪽으로 가세요. 외벽에서 A를 찾은 뒤 모퉁이를 돌아 A 레버를 당기세요.",
       "landmark": "June Warehouse 근처 본관 옆입니다. 부지 모퉁이의 탑을 찾으세요.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "LPL 변전소",
       "ride": "gellhorn"
     },
     {
       "action": "부지 모퉁이에 있는 Ss 표시의 작은 건물로 들어가세요. 왼쪽 패널에서 가운데 A 버튼을 누르세요.",
       "landmark": "Big Shot Ammu-Nation 동쪽, 발전소 방향입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "동쪽 지역",
       "ride": "hamlet"
     },
     {
       "action": "iN 표시가 있는 작은 건물에 들어가 문 맞은편 패널의 A를 누르세요.",
       "landmark": "섬 북서쪽, Catalan Bay 남쪽의 원형 탱크 근처입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "G 표시가 있는 건물을 돌아가세요. 외벽 사다리 옆에서 점 표시 레버를 당기세요.",
       "landmark": "Boone Speedway 북쪽 Vine Street에 있습니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "정문 맞은편 건물로 가세요. Me 글자 아래의 W 레버를 당기세요.",
       "landmark": "Port Gellhorn 남쪽 끝, Gellhorn Raceway 북쪽의 Dirt Merchants 근처입니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "건물 왼쪽으로 가세요. B가 적힌 벽에서 D 레버를 당기세요.",
       "landmark": "Boone Speedway 남서쪽 Grisette Avenue에 있습니다.",
-      "signal": "한 번만 작동시키고 다음 지점으로 가세요. 문자는 마지막 변전소를 마친 뒤 도착합니다.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "끝까지 제이슨으로 플레이하세요. 빠른 이동은 피하세요.",
     "startCue": "효과음이 들리고 TV에 Malibu Club 로고가 뜨면 퀘스트가 시작된 거야.",
-    "once": "한 번만 작동시키고 다음 지점으로 가세요.",
-    "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",
     "reactorRule": "문자 수신 후 · 제이슨 · 게임 시간 19시~다음 날 6시",
     "reactorCue": "레버를 당기면 고리 안에 보라색 소용돌이가 생겨.",
     "reactorSpoiler": "포털 너머에는 뭐가 있을까?",

@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "从标有 L 的双扇门进入，按下室内面板上的 D。",
       "landmark": "变电站在 Zenith 健身房西南方。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "从标有 iF 的门进入主楼，按左侧面板上的 D。",
       "landmark": "在 Balsero 西侧边缘，Randy 商店的西北方。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "从 Ei 标记旁的门进去，在右手边的控制面板上按带圆点的按钮。",
       "landmark": "门上装有警报器。地点在 Key Lento 东北部，靠近 Sunbelt Highway 旁的 Chuck’s Tackle & Shot。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "进大门后沿右侧围栏走。在标有 S 的小楼里按下 A。",
       "landmark": "位于岛的北侧，在 Washington Island 以西。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "进大门后沿主楼左侧走。室外有三根拉杆，拉动最左边标有圆点的那根。",
       "landmark": "位于 Bayside 西部的 NE 5th Avenue。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "进正门后右转。在外墙找到 A，绕过墙角，拉动标有 A 的拉杆。",
       "landmark": "在 June Warehouse 附近的主楼侧面，靠近场地角落的塔。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "LPL 变电站",
       "ride": "gellhorn"
     },
     {
       "action": "进入场地角落标有 Ss 的小楼。左侧面板上，按中间的 A 按钮。",
       "landmark": "从 Big Shot Ammu-Nation 向东，往发电站方向走。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "东侧",
       "ride": "hamlet"
     },
     {
       "action": "进入标有 iN 的小楼，按正对门的面板上的 A。",
       "landmark": "在岛的西北部，靠近 Catalan Bay 以南的圆形储罐。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "绕过标有 G 的建筑，在外墙梯子旁拉动标有圆点的拉杆。",
       "landmark": "位于 Boone Speedway 以北的 Vine Street。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "到正门对面的建筑，拉动 Me 字样下的 W 拉杆。",
       "landmark": "位于 Port Gellhorn 南端、Gellhorn Raceway 以北，靠近 Dirt Merchants。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "沿建筑左侧走，在写有 B 的墙上拉动 D 拉杆。",
       "landmark": "位于 Boone Speedway 西南方的 Grisette Avenue。",
-      "signal": "操作一次即可前往下一站。完成最后一座变电站后才会收到短信。",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "全程使用杰森，不要快速旅行。",
     "startCue": "听到提示音，电视上出现 Malibu Club 标志，就说明任务开始了。",
-    "once": "操作一次即可前往下一站。",
-    "note": "完成最后一座变电站后才会收到短信。",
     "reactorRule": "收到短信后 · 杰森 · 游戏时间 19:00 至次日 06:00",
     "reactorCue": "拉动拉杆后，圆环中央会出现紫色漩涡。",
     "reactorSpoiler": "传送门另一边是什么？",

@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "Entra por la puerta doble junto a la L. Presiona D en el panel interior.",
       "landmark": "La subestación está al suroeste del gimnasio Zenith.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Entra en el edificio principal por las puertas marcadas con iF. Presiona D en el panel de la izquierda.",
       "landmark": "En el extremo oeste de Balsero, al noroeste de la tienda de Randy.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Entra por la puerta junto a las letras Ei. En el tablero a tu derecha, oprime el botón marcado con un punto.",
       "landmark": "Las puertas tienen alarma. Busca Chuck’s Tackle & Shot junto a Sunbelt Highway, al noreste de Key Lento.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "Al pasar la reja, sigue la cerca de la derecha. Entra en el edificio pequeño con la S y presiona A.",
       "landmark": "En el norte de la isla, al oeste de Washington Island.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "Cruza la reja y sigue el lado izquierdo del edificio principal. De las tres palancas exteriores, acciona la del extremo izquierdo, marcada con un punto.",
       "landmark": "En NE 5th Avenue, en el oeste de Bayside.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Gira a la derecha tras la entrada principal. Busca la A en la pared exterior, dobla la esquina y acciona la palanca A.",
       "landmark": "Junto a June Warehouse, en el lateral del edificio principal, cerca de la torre de la esquina.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Subestación LPL",
       "ride": "gellhorn"
     },
     {
       "action": "Entra en el edificio pequeño marcado con Ss en la esquina del recinto. A la izquierda, presiona el botón central A.",
       "landmark": "Al este de Big Shot Ammu-Nation, hacia la central eléctrica.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Zona este",
       "ride": "hamlet"
     },
     {
       "action": "Entra en el edificio pequeño marcado con iN. Presiona A en el panel que hay frente a la puerta.",
       "landmark": "Al noroeste de la isla, junto a los depósitos circulares al sur de Catalan Bay.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Rodea el edificio marcado con G. Acciona la palanca del punto en la pared exterior, junto a la escalera.",
       "landmark": "En Vine Street, al norte de Boone Speedway.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "Ve al edificio frente a la entrada principal. Acciona la palanca W bajo las letras Me.",
       "landmark": "Al sur de Port Gellhorn, al norte de Gellhorn Raceway, cerca de Dirt Merchants.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "Rodea el edificio por la izquierda. En la pared marcada con la B, jala la palanca D.",
       "landmark": "En Grisette Avenue, al suroeste de Boone Speedway.",
-      "signal": "Acciona el control una vez y continúa. El SMS llega después de la última subestación.",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "Completa la ruta con Jason, sin viaje rápido.",
     "startCue": "Se oye un tono y aparece el logo de Malibu Club en la tele. La misión está activa.",
-    "once": "Acciona el control una vez y continúa.",
-    "note": "El SMS llega después de la última subestación.",
     "reactorRule": "Después del SMS · Jason · 19:00–06:00 en el juego",
     "reactorCue": "Al jalar la palanca, aparece un remolino morado dentro del aro.",
     "reactorSpoiler": "¿Qué hay del otro lado?",

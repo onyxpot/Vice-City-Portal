@@ -75,7 +75,6 @@ const QUEST = {
       "id": 2,
       "photo": "maps/2.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA6 GPS",
       "views": [
         {
@@ -96,8 +95,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Go through the double doors beside the letter L. Press D on the panel inside.",
-        "landmark": "The substation is southwest of the Zenith gym.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "The substation is southwest of the Zenith gym."
       },
       "clip": {
         "src": "clips/02.mp4",
@@ -122,7 +120,6 @@ const QUEST = {
       "id": 3,
       "photo": "maps/3.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -143,8 +140,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Enter the main building through the doors marked iF. Press D on the panel to your left.",
-        "landmark": "On the western edge of Balsero, northwest of Randy’s shop.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On the western edge of Balsero, northwest of Randy’s shop."
       },
       "clip": {
         "src": "clips/03.mp4",
@@ -169,7 +165,6 @@ const QUEST = {
       "id": 4,
       "photo": "maps/4.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA6 GPS",
       "views": [
         {
@@ -190,8 +185,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Find the doors marked Ei. Inside, press the button marked with a dot.",
-        "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed."
       },
       "clip": {
         "src": "clips/04.mp4",
@@ -216,7 +210,6 @@ const QUEST = {
       "id": 5,
       "photo": "maps/5.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -237,8 +230,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Keep right along the fence after entering the gate. Find the small building marked S and press A inside.",
-        "landmark": "On the north side of the island, west of Washington Island.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On the north side of the island, west of Washington Island."
       },
       "clip": {
         "src": "clips/05.mp4",
@@ -263,7 +255,6 @@ const QUEST = {
       "id": 6,
       "photo": "maps/6.webp",
       "control": "páka",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA6 GPS",
       "views": [
         {
@@ -284,8 +275,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Go through the gate and follow the left side of the main building. Of the three outdoor levers, pull the far-left one, marked with a dot.",
-        "landmark": "On NE 5th Avenue in western Bayside.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On NE 5th Avenue in western Bayside."
       },
       "clip": {
         "src": "clips/06.mp4",
@@ -310,7 +300,6 @@ const QUEST = {
       "id": 7,
       "photo": "maps/7.webp",
       "control": "páka",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA6 GPS",
       "views": [
         {
@@ -332,7 +321,6 @@ const QUEST = {
       "en": {
         "action": "Turn right after the main gate. Find A on the outside wall, go around the corner and pull the lever marked A.",
         "landmark": "Look near June Warehouse. The levers are on the side of the main building, near the tower in the corner of the site.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation.",
         "location": "LPL substation"
       },
       "clip": {
@@ -358,7 +346,6 @@ const QUEST = {
       "id": 8,
       "photo": "maps/8.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -380,7 +367,6 @@ const QUEST = {
       "en": {
         "action": "Find the small building marked Ss in the corner of the compound. On your left as you enter, press the middle button, marked A.",
         "landmark": "East of Big Shot Ammu-Nation, toward the power station.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation.",
         "location": "East side"
       },
       "clip": {
@@ -406,7 +392,6 @@ const QUEST = {
       "id": 9,
       "photo": "maps/9.webp",
       "control": "tlačítko",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -427,8 +412,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Enter the small building marked iN. Press A on the panel directly opposite the door.",
-        "landmark": "On the northwest side of the island, near the circular tanks south of Catalan Bay.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On the northwest side of the island, near the circular tanks south of Catalan Bay."
       },
       "clip": {
         "src": "clips/09.mp4",
@@ -453,7 +437,6 @@ const QUEST = {
       "id": 10,
       "photo": "maps/10.webp",
       "control": "páka",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -474,8 +457,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Walk around the building marked G. Pull the lever marked with a dot on the outside wall beside the ladder.",
-        "landmark": "On Vine Street, north of Boone Speedway.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On Vine Street, north of Boone Speedway."
       },
       "clip": {
         "src": "clips/10.mp4",
@@ -500,7 +482,6 @@ const QUEST = {
       "id": 11,
       "photo": "maps/11.webp",
       "control": "páka",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA6 GPS",
       "views": [
         {
@@ -521,8 +502,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Find the building opposite the main gate. Pull the lever marked W below the letters Me.",
-        "landmark": "On the southern edge of Port Gellhorn, north of Gellhorn Raceway and near Dirt Merchants.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On the southern edge of Port Gellhorn, north of Gellhorn Raceway and near Dirt Merchants."
       },
       "clip": {
         "src": "clips/11.mp4",
@@ -547,7 +527,6 @@ const QUEST = {
       "id": 12,
       "photo": "maps/12.webp",
       "control": "páka",
-      "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "coordSource": "GTA 6 Neon Map",
       "views": [
         {
@@ -568,8 +547,7 @@ const QUEST = {
       ],
       "en": {
         "action": "Follow the left side of the building. On the wall marked B, pull lever D.",
-        "landmark": "On Grisette Avenue, southwest of Boone Speedway.",
-        "signal": "Activate the control once and move on. The text arrives after the final substation."
+        "landmark": "On Grisette Avenue, southwest of Boone Speedway."
       },
       "clip": {
         "src": "clips/12.mp4",

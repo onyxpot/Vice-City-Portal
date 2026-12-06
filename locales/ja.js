@@ -47,77 +47,66 @@ const GUIDE_LOCALE = {
     {
       "action": "L と書かれた両開きの扉から入り、中のパネルで D を押す。",
       "landmark": "変電所は Zenith ジムの南西にある。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "iF と書かれた扉から本館に入り、左側のパネルで D を押す。",
       "landmark": "Balsero の西端、Randy の店の北西。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "Ei の文字の横にあるドアから入ろう。すぐ右の操作盤で、点の印がついたボタンを押そう。",
       "landmark": "扉には警報がある。Key Lento 北東部の Sunbelt Highway 沿い、Chuck’s Tackle & Shot の近く。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Mariana County",
       "ride": "keys"
     },
     {
       "action": "門を入ったら右手のフェンス沿いに進む。S と書かれた小さな建物で A を押す。",
       "landmark": "Washington Island の西にある島の北側。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Vice Beach",
       "ride": "isle"
     },
     {
       "action": "門を入り、本館の左側を進む。屋外に並ぶ3本のレバーのうち、いちばん左にある点印のレバーを引く。",
       "landmark": "Bayside 西部の NE 5th Avenue 沿い。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "正門を入ったら右折する。外壁の A を見つけ、角を曲がって A のレバーを引く。",
       "landmark": "June Warehouse の近く。本館の側面で、敷地の隅にある塔が目印。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "LPL変電所",
       "ride": "gellhorn"
     },
     {
       "action": "敷地の隅にある Ss と書かれた小さな建物に入る。左側の中央にある A ボタンを押す。",
       "landmark": "Big Shot Ammu-Nation の東、発電所方面。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "東側",
       "ride": "hamlet"
     },
     {
       "action": "iN と書かれた小さな建物に入る。扉の正面にあるパネルで A を押す。",
       "landmark": "島の北西部。Catalan Bay の南にある円形タンクの近く。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Vice City",
       "ride": "city"
     },
     {
       "action": "G と書かれた建物の裏に回る。外壁のはしごの横にある点印のレバーを引く。",
       "landmark": "Boone Speedway の北、Vine Street 沿い。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Boone Speedway",
       "ride": "hamlet"
     },
     {
       "action": "正門の向かいにある建物に行く。Me の文字の下にある W のレバーを引く。",
       "landmark": "Port Gellhorn の南端、Gellhorn Raceway の北。Dirt Merchants が目印。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Gellhorn Raceway",
       "ride": "gellhorn"
     },
     {
       "action": "建物の左側を進む。B の文字がある壁で D のレバーを引く。",
       "landmark": "Boone Speedway の南西、Grisette Avenue 沿い。",
-      "signal": "一度だけ操作して次へ進む。メッセージは最後の変電所を終えた後に届く。",
       "location": "Grisette Avenue",
       "ride": "hamlet"
     },
@@ -140,8 +129,6 @@ const GUIDE_LOCALE = {
   "guidance": {
     "startRule": "最後までジェイソンのまま、ファストトラベルは使わない。",
     "startCue": "音が鳴り、テレビに Malibu Club のロゴが映れば、クエスト開始。",
-    "once": "一度だけ操作して次へ進む。",
-    "note": "メッセージは最後の変電所を終えた後に届く。",
     "reactorRule": "メッセージ受信後 · ジェイソン · ゲーム内時間19時～翌朝6時",
     "reactorCue": "レバーを引くと、輪の中に紫色の渦が現れる。",
     "reactorSpoiler": "ポータルの先には何がある？",
