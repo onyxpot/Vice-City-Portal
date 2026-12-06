@@ -583,33 +583,44 @@ footer.language-links noscript a {margin-inline-end:12px}
 .map-caption #gameMap:is(:hover,:focus-visible) {color:#b4eddf}
 .map-caption #mapCredit {margin-inline-start:auto}
 
-/* Crop the decorative mark at the checkpoint edge, beneath the instructions. */
-.card.detail, .step-article {
-  position: relative;
-  isolation: isolate;
-}
+.card.detail, .step-article {position: relative; isolation: isolate}
 .step-article {overflow: clip}
-.card.detail::before, .step-article::before {
+/* The media edge anchors the watermark even when localized directions wrap. */
+.detail .visuals, .step-guide > .checkpoint-scene:first-of-type,
+.step-article figure:has(> .article-map-frame) {position: relative}
+.detail .visuals::before,
+.step-guide > .checkpoint-scene:first-of-type::before,
+.step-article figure:has(> .article-map-frame)::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  width: clamp(330px, 38vw, 530px);
+  width: clamp(470px, 49vw, 710px);
   aspect-ratio: 259 / 146;
-  top: clamp(-68px, -4vw, -30px);
-  right: clamp(-96px, -5vw, -36px);
+  right: clamp(-110px, -6.5vw, -45px);
+  bottom: calc(100% - 85px);
   background: url("maps/vice-city-mark-header.svg") center / contain no-repeat;
-  opacity: .155;
+  opacity: .14;
   filter: saturate(.72);
   mask-image: linear-gradient(110deg, transparent 4%, #0009 32%, #000 68%);
 }
+.step-guide > .checkpoint-scene:first-of-type::before,
+.step-article figure:has(> .article-map-frame)::before {right: 0; max-width: 100%}
+.step-article figure:has(> .article-map-frame)::before {content: none}
 @media (max-width:680px) {
-  .card.detail::before, .step-article::before {
-    width: clamp(232px, 70vw, 315px);
-    top: -25px;
-    right: -44px;
-    opacity: .13;
+  .step-guide > .checkpoint-scene:first-of-type::before {content: none}
+  .step-article figure:has(> .article-map-frame)::before {content: ""}
+  .detail .visuals::before,
+  .step-article figure:has(> .article-map-frame)::before {
+    width: clamp(303px, 95vw, 434px);
+
+    bottom: calc(100% - 34px);
+    opacity: .12;
+    mask-image: linear-gradient(110deg, transparent 4%, #0009 32%, #000 68%),
+      linear-gradient(to bottom, transparent, #000 38%);
+    mask-composite: intersect;
   }
+  .detail .visuals::before {right: -58px}
 }
 
 /* Map and stills share one surface. Captions sit directly beneath the prints. */
