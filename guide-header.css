@@ -38,43 +38,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px 8px;
+  box-sizing: border-box;
+  padding: 10px 0;
+  gap: 10px;
   min-width: 0;
   width: 100%;
 }
-:is(.summary, .step-article) .meter > div:first-child {display: contents}
-:is(.summary, .step-article) .meter > div:first-child span {display: block; grid-area: 1 / 1}
-:is(.summary, .step-article) .meter #pct {grid-area: 1 / 2}
-:is(.summary, .step-article) .meter #segments {grid-area: 2 / 1 / 3 / 3; width: 100%; margin: 0}
-:is(.summary, .step-article) .meter #count {display: block; grid-column: 1 / -1; font-size: .73rem}
-.summary #current {grid-column: 1 / -1; margin: 2px 0 0; color: #c5bdc8; font-size: .8rem}
-:is(.shell .summary, .step-article) .meter {
-  --ink-edge: polygon(0 17%, 61% 7%, 70% 9%, 100% 0, 97% 87%, 72% 91%, 65% 89%, 0 100%);
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  padding: 12px clamp(14px, 2.2vw, 30px) 13px 0;
-  row-gap: 5px;
-}
-:is(.summary, .step-article) .meter::before,
-:is(.summary, .step-article) .meter::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: -2px 0 -1px 18%;
-  clip-path: var(--ink-edge);
-  mask-image: linear-gradient(98deg, transparent 4%, #000 78%);
-}
-:is(.summary, .step-article) .meter::before {
-  background: #090b12;
-  transform: translate(-2px, 3px);
-}
-:is(.summary, .step-article) .meter::after {
-  background: linear-gradient(110deg, #332638c7, #332835c9 59%, #162630d1),
-    url("maps/ride-city.webp") 62% 56% / cover;
-}
 :is(.shell .summary, .step-article) .meter #pct {
+  grid-column: 2;
   justify-self: end;
   font: italic 760 clamp(23px, 2.2vw, 30px)/1 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -82,6 +53,9 @@
   color: #ffacc1;
 }
 :is(.summary, .step-article) .meter #segments {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(14, minmax(0, 1fr));
   align-items: center;
@@ -103,10 +77,6 @@
 }
 
 @media (max-width: 680px) {
-  :is(.shell .summary, .step-article) .meter {grid-column: 1; padding: 8px 11px 9px 0; gap: 2px 9px}
-  :is(.summary, .step-article) .meter::before, :is(.summary, .step-article) .meter::after {inset-inline-start: 39%}
-  :is(.summary, .step-article) .meter > div:first-child span, :is(.summary, .step-article) .meter #count {display: none}
-  :is(.summary, .step-article) .meter #segments {grid-area: 1 / 1}
+  :is(.shell .summary, .step-article) .meter {grid-column: 1; padding: 8px 0; gap: 9px}
   :is(.shell .summary, .step-article) .meter #pct {font-size: 22px}
-  .summary #current {font-size: .75rem}
 }

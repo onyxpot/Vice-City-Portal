@@ -5,9 +5,9 @@ function renderQuestProgress(done, total, countLabel) {
   meter.querySelector('#pct').textContent = new Intl.NumberFormat(document.documentElement.lang, {
     style: 'percent', maximumFractionDigits: 0
   }).format(done / total);
-  meter.querySelector('#count').textContent = countLabel;
   const segments = meter.querySelector('#segments');
   segments.setAttribute('aria-valuenow', done);
+  segments.setAttribute('aria-valuetext', countLabel);
   segments.replaceChildren(...Array.from({length: total}, (_, index) => {
     const tile = document.createElement('i');
     if (index < done) tile.className = 'filled';

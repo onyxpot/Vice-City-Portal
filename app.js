@@ -243,8 +243,6 @@ function render() {
   const status = stateOf(selected);
   document.dispatchEvent(new CustomEvent('guide:active-step', {detail:status === 'active' ? selected : 0}));
   const copy = GUIDE_LOCALE.points[selected - 1];
-  $('current').hidden = selected === currentId() && done < total;
-  $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
   renderQuestProgress(done, total, t('count', {n:done, total}));
   [...$('list').children].forEach((b, i) => {
     const id = i+1, state = stateOf(id);

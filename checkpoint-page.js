@@ -6,9 +6,9 @@ try {
   const saved = JSON.parse(localStorage.getItem('vice-city-portal.progress.v1'));
   if (Number.isInteger(saved?.done) && saved.done >= 0 && saved.done <= 14) done = saved.done;
 } catch { /* The guide also works without storage. */ }
-const count = document.getElementById('count');
-const total = Number(document.getElementById('segments').getAttribute('aria-valuemax'));
-renderQuestProgress(done, total, count.dataset.format.replace('{n}', done).replace('{total}', total));
+const segments = document.getElementById('segments');
+const total = Number(segments.getAttribute('aria-valuemax'));
+renderQuestProgress(done, total, segments.dataset.format.replace('{n}', done).replace('{total}', total));
 const stateOf = id => id <= done ? 'done' : id === done + 1 ? 'active' : 'pending';
 const video = document.querySelector('video');
 video.addEventListener('playing', () => window.guideStats?.event('video-play'), {once:true});
