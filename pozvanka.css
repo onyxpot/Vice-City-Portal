@@ -659,7 +659,9 @@ footer.language-links noscript a {margin-inline-end:12px}
   from {transform:scale(1)}
   to {transform:scale(2)}
 }
-#welcomeClose{display:grid;place-items:center;padding:0}
+#welcomeClose{display:grid;place-items:center;padding:0;border-radius:50%;background:var(--pink);color:#28171e}
+#welcomeClose:is(:hover,:focus-visible){background:#ffadbc;color:#28171e}
+#welcomeClose:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .welcome-scene img{object-position:center;aspect-ratio:1.55}
 @media(min-width:741px){.welcome-scene img{object-position:70% 50%}}
 @media(max-width:740px){.welcome-scene img{aspect-ratio:1.95;height:auto;max-height:none;object-position:center}.welcome-rules li:last-child{display:grid;gap:4px}.welcome-rules li:last-child b{max-width:none}}

@@ -351,7 +351,7 @@ for (const modal of document.querySelectorAll('dialog')) {
   });
   modal.addEventListener('pointercancel', () => { startedOutside = false; });
   modal.addEventListener('click', event => {
-    if (startedOutside && onBackdrop(event)) modal.close();
+    if (startedOutside && modal.getAttribute('closedby') !== 'none' && onBackdrop(event)) modal.close();
     startedOutside = false;
   });
 }
@@ -600,6 +600,7 @@ function showWelcome(rules = false) {
     $('inviteSheet').media = rules ? 'not all' : 'all';
     welcome.scrollTop = 0;
   }
+  welcome.setAttribute('closedby', rules ? 'any' : 'none');
   welcome.showModal();
   $('welcomeTitle').focus({preventScroll:true});
 }
@@ -610,6 +611,9 @@ for (const trigger of [$('welcomeGuide'), $('welcomeAgain')]) {
     showWelcome(true);
   };
 }
+welcome.addEventListener('cancel', event => {
+  if (welcome.getAttribute('closedby') === 'none') event.preventDefault();
+});
 welcome.addEventListener('click', event => {
   if (event.target.closest('#welcomeClose')) { welcome.close(); return; }
   if (!event.target.closest('#welcomeStart')) return;
