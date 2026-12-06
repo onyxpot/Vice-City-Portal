@@ -245,15 +245,7 @@ function render() {
   const copy = GUIDE_LOCALE.points[selected - 1];
   $('current').hidden = selected === currentId() && done < total;
   $('current').textContent = done === total ? t('finished') : t('current',{n:pad(currentId())}) + ' · ' + points[currentId()-1].name;
-  $('pct').textContent = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:0}).format(done / total);
-  $('count').textContent = t('count',{n:done,total});
-  $('segments').setAttribute('aria-valuenow', done);
-  $('segments').replaceChildren(...points.map(({id}) => {
-    const bar = document.createElement('i');
-    if (id <= done) bar.className = 'filled';
-    else if (id === done + 1) bar.className = 'in-progress';
-    return bar;
-  }));
+  renderQuestProgress(done, total, t('count', {n:done, total}));
   [...$('list').children].forEach((b, i) => {
     const id = i+1, state = stateOf(id);
     b.className = 'row ' + state + (id === selected ? ' selected' : '');
