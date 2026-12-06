@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "塔的外觀",
     "Control room breaker": "控制室斷路器",
     "Button by the TV": "電視旁的按鈕",
-    "Reactor doors": "反應堆大門",
-    "Portal lever": "傳送門拉桿"
+    "Closed doors and lever on the left": "關閉的大門與左側的拉桿",
+    "Open portal": "已開啟的傳送門"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "操作一次即可前往下一站。",
     "note": "完成最後一座變電站後才會收到簡訊。",
     "reactorRule": "收到簡訊後 · 傑森 · 遊戲時間 19:00 至次日 06:00",
-    "reactorCue": "門後亮起紫光，就表示傳送門已經開啟。",
+    "reactorCue": "拉下拉桿後，圓環中央會出現紫色漩渦。",
     "reactorSpoiler": "傳送門另一邊是什麼？",
     "reactorAction": "拉動 Reactor 2 大門左側的拉桿，穿過紫色傳送門。"
   },

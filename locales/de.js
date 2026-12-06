@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Turm von außen",
     "Control room breaker": "Sicherung im Kontrollraum",
     "Button by the TV": "Taste am Fernseher",
-    "Reactor doors": "Reaktortor",
-    "Portal lever": "Portalhebel"
+    "Closed doors and lever on the left": "Geschlossenes Tor mit Hebel links",
+    "Open portal": "Offenes Portal"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Betätige den Schalter einmal und fahr weiter.",
     "note": "Die SMS kommt nach dem letzten Umspannwerk.",
     "reactorRule": "Nach der SMS · Jason · 19–6 Uhr Spielzeit",
-    "reactorCue": "Leuchtet es hinter den Türen violett, ist das Portal offen.",
+    "reactorCue": "Wenn du den Hebel ziehst, erscheint im Ring ein violetter Wirbel.",
     "reactorSpoiler": "Was ist hinter dem Portal?",
     "reactorAction": "Zieh den Hebel links vom Tor zu Reactor 2 und geh durch das violette Portal."
   },

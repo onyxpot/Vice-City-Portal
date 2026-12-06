@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Exterior da torre",
     "Control room breaker": "Disjuntor da sala de controle",
     "Button by the TV": "Botão ao lado da TV",
-    "Reactor doors": "Porta do reator",
-    "Portal lever": "Alavanca do portal"
+    "Closed doors and lever on the left": "Porta fechada e alavanca à esquerda",
+    "Open portal": "Portal aberto"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Acione o controle uma vez e continue.",
     "note": "A mensagem chega após a última subestação.",
     "reactorRule": "Após a mensagem · Jason · 19h–6h no jogo",
-    "reactorCue": "O brilho roxo atrás das portas indica que o portal está aberto.",
+    "reactorCue": "Ao puxar a alavanca, você vai ver um redemoinho roxo dentro do anel.",
     "reactorSpoiler": "O que tem do outro lado?",
     "reactorAction": "Puxe a alavanca à esquerda das portas de Reactor 2 e atravesse o portal roxo."
   },

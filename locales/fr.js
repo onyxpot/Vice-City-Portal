@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Extérieur de la tour",
     "Control room breaker": "Disjoncteur",
     "Button by the TV": "Bouton près du téléviseur",
-    "Reactor doors": "Porte du réacteur",
-    "Portal lever": "Levier du portail"
+    "Closed doors and lever on the left": "Porte fermée et levier à gauche",
+    "Open portal": "Portail ouvert"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Actionne la commande une fois et continue.",
     "note": "Le SMS arrive après le dernier poste.",
     "reactorRule": "Après le SMS · Jason · 19 h–6 h en jeu",
-    "reactorCue": "Une lueur violette derrière les portes indique que le portail est ouvert.",
+    "reactorCue": "Quand tu actionnes le levier, un tourbillon violet apparaît au centre de l’anneau.",
     "reactorSpoiler": "Qu’y a-t-il de l’autre côté ?",
     "reactorAction": "Actionne le levier à gauche des portes de Reactor 2 et traverse le portail violet."
   },

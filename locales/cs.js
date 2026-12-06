@@ -141,7 +141,7 @@ const GUIDE_LOCALE = {
     "once": "Po jedné aktivaci pokračuj.",
     "note": "SMS přijde až po poslední rozvodně.",
     "reactorRule": "Po SMS · Jason · 19.00–06.00 herního času",
-    "reactorCue": "Fialová záře za dveřmi znamená, že je portál otevřený.",
+    "reactorCue": "Po zatažení za páku se uprostřed kruhu objeví fialový vír.",
     "reactorSpoiler": "Co je za portálem?",
     "reactorAction": "U dveří Reactor 2 použij páku vlevo a projdi fialovým portálem."
   }

@@ -53,3 +53,8 @@ button.hint-shot { border: 0; border-radius: 0; background: transparent; overflo
   background-color: #0b0a10;
   clip-path: polygon(0 3%, 98% 0, 100% 97%, 2% 100%);
 }
+
+.step-article .checkpoint-scene { margin: .85rem 0 1rem; }
+.checkpoint-scene .ink-image { display: block; width: 100%; height: auto; }
+.checkpoint-scene figcaption { margin-top: .25rem; }
+.checkpoint-scene figcaption small { font-size: inherit; }

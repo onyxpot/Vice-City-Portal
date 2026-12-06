@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Exterior de la torre",
     "Control room breaker": "Interruptor general",
     "Button by the TV": "Botón junto al televisor",
-    "Reactor doors": "Puerta del reactor",
-    "Portal lever": "Palanca del portal"
+    "Closed doors and lever on the left": "Puerta cerrada y palanca a la izquierda",
+    "Open portal": "Portal abierto"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Acciona el control una vez y continúa.",
     "note": "El SMS llega después de la última subestación.",
     "reactorRule": "Tras el SMS · Jason · 19:00–06:00 en el juego",
-    "reactorCue": "El resplandor morado tras las puertas indica que el portal está abierto.",
+    "reactorCue": "Al tirar de la palanca, aparece un remolino violeta dentro del anillo.",
     "reactorSpoiler": "¿Qué hay al otro lado?",
     "reactorAction": "Acciona la palanca a la izquierda de las puertas de Reactor 2 y atraviesa el portal morado."
   },

@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "탑 외관",
     "Control room breaker": "제어실 차단기",
     "Button by the TV": "TV 옆 버튼",
-    "Reactor doors": "원자로 문",
-    "Portal lever": "포털 레버"
+    "Closed doors and lever on the left": "닫힌 문과 왼쪽 레버",
+    "Open portal": "열린 포털"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "한 번만 작동시키고 다음 지점으로 가세요.",
     "note": "문자는 마지막 변전소를 마친 뒤 도착합니다.",
     "reactorRule": "문자 수신 후 · 제이슨 · 게임 시간 19시~다음 날 6시",
-    "reactorCue": "문 너머로 보라색 빛이 보이면 포털이 열린 겁니다.",
+    "reactorCue": "레버를 당기면 고리 안에 보라색 소용돌이가 생겨.",
     "reactorSpoiler": "포털 너머에는 뭐가 있을까?",
     "reactorAction": "Reactor 2 문 왼쪽의 레버를 당기고 보라색 포털로 들어가세요."
   },

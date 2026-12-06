@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Widok wieży",
     "Control room breaker": "Wyłącznik w sterowni",
     "Button by the TV": "Przycisk obok telewizora",
-    "Reactor doors": "Drzwi reaktora",
-    "Portal lever": "Dźwignia portalu"
+    "Closed doors and lever on the left": "Zamknięte wrota i dźwignia po lewej",
+    "Open portal": "Otwarty portal"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Aktywuj przełącznik raz i jedź dalej.",
     "note": "SMS przyjdzie po ostatniej podstacji.",
     "reactorRule": "Po SMS-ie · Jason · 19:00–06:00 czasu gry",
-    "reactorCue": "Fioletowa poświata za drzwiami oznacza, że portal jest otwarty.",
+    "reactorCue": "Gdy pociągniesz za dźwignię, w środku pierścienia pojawi się fioletowy wir.",
     "reactorSpoiler": "Co jest po drugiej stronie?",
     "reactorAction": "Pociągnij dźwignię na lewo od drzwi Reactor 2 i przejdź przez fioletowy portal."
   },

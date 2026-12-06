@@ -133,7 +133,7 @@ const GUIDE_LOCALE = {
     "once": "Activate the control once and move on.",
     "note": "The text arrives after the final substation.",
     "reactorRule": "After the text · Jason · 7 PM–6 AM in-game",
-    "reactorCue": "A purple glow beyond the doors means the portal is open.",
+    "reactorCue": "After you pull the lever, a purple vortex fills the ring.",
     "reactorSpoiler": "What’s beyond the portal?",
     "reactorAction": "Pull the lever to the left of the Reactor 2 doors and step through the purple portal."
   },

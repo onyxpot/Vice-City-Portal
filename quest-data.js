@@ -650,14 +650,14 @@ const QUEST = {
           "enLabel": "In-game map"
         },
         {
-          "label": "Dveře reaktoru",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-162-7f3de7eb.jpg",
-          "enLabel": "Reactor doors"
+          "label": "Zavřená vrata a páka vlevo",
+          "url": "maps/entrances/14.webp",
+          "enLabel": "Closed doors and lever on the left"
         },
         {
-          "label": "Páka u portálu",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-164-387d4d31.jpg",
-          "enLabel": "Portal lever"
+          "label": "Otevřený portál",
+          "url": "maps/entrances/14-open.webp",
+          "enLabel": "Open portal"
         }
       ],
       "en": {

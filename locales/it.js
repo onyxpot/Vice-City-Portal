@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "Esterno della torre",
     "Control room breaker": "Interruttore generale",
     "Button by the TV": "Pulsante vicino alla TV",
-    "Reactor doors": "Porta del reattore",
-    "Portal lever": "Leva del portale"
+    "Closed doors and lever on the left": "Porta chiusa e leva a sinistra",
+    "Open portal": "Portale aperto"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "Aziona il comando una volta e prosegui.",
     "note": "L’SMS arriva dopo l’ultima sottostazione.",
     "reactorRule": "Dopo l’SMS · Jason · 19:00–06:00 nel gioco",
-    "reactorCue": "Il bagliore viola oltre le porte indica che il portale è aperto.",
+    "reactorCue": "Quando tiri la leva, al centro dell’anello appare un vortice viola.",
     "reactorSpoiler": "Cosa c’è oltre il portale?",
     "reactorAction": "Tira la leva a sinistra delle porte di Reactor 2 e attraversa il portale viola."
   },

@@ -33,8 +33,8 @@ const GUIDE_LOCALE = {
     "Tower exterior": "塔の外観",
     "Control room breaker": "制御室のブレーカー",
     "Button by the TV": "テレビの横のボタン",
-    "Reactor doors": "原子炉の扉",
-    "Portal lever": "ポータルのレバー"
+    "Closed doors and lever on the left": "閉じた扉と左側のレバー",
+    "Open portal": "開いたポータル"
   },
   "points": [
     {
@@ -143,7 +143,7 @@ const GUIDE_LOCALE = {
     "once": "一度だけ操作して次へ進む。",
     "note": "メッセージは最後の変電所を終えた後に届く。",
     "reactorRule": "メッセージ受信後 · ジェイソン · ゲーム内時間19時～翌朝6時",
-    "reactorCue": "扉の奥が紫色に光れば、ポータルは開いている。",
+    "reactorCue": "レバーを引くと、輪の中に紫色の渦が現れる。",
     "reactorSpoiler": "ポータルの先には何がある？",
     "reactorAction": "Reactor 2 の扉の左にあるレバーを引き、紫のポータルをくぐる。"
   },
