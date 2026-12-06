@@ -53,11 +53,12 @@ function writePhotoCaption(element, caption, prefix = '') {
   if (!caption.mark) return;
   const mark = document.createElement('span');
   mark.className = 'photo-mark';
-  mark.textContent = caption.mark;
   if (caption.mark === '•') {
     mark.classList.add('dot');
     mark.setAttribute('role', 'img');
     mark.setAttribute('aria-label', GUIDE_LOCALE.messages.dotMark);
+  } else {
+    mark.textContent = caption.mark;
   }
   element.append(' ', mark);
 }
@@ -102,11 +103,12 @@ function updateProgress(value) {
 function labeledMark(label, value) {
   const pair = document.createElement('span');
   const mark = document.createElement('strong');
-  mark.textContent = value;
   if (value === '•') {
     mark.className = 'photo-mark dot';
     mark.setAttribute('role', 'img');
     mark.setAttribute('aria-label', GUIDE_LOCALE.messages.dotMark);
+  } else {
+    mark.textContent = value;
   }
   pair.append(label + ' ', mark);
   return pair;

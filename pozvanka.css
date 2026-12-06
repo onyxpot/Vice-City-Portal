@@ -571,7 +571,11 @@ dialog button.dismiss:is(:hover,:focus-visible) {color:#ffd4e1;background:#3a293
   border-radius:4px;background:#372530;color:#ffadc0;font:700 1rem/1 var(--mono);
   vertical-align:middle;white-space:nowrap;
 }
-.photo-mark.dot {font-size:1.25rem;min-width:1.24em;min-height:1.16em;padding:0}
+.photo-mark.dot {position:relative;min-width:1.5rem;min-height:1.5rem;padding:0}
+.photo-mark.dot::before {
+  content:"";position:absolute;inset:0;margin:auto;width:.5rem;height:.5rem;
+  border-radius:50%;background:currentColor;
+}
 
 @media (max-width:680px) {
   #videoScreen {width:100%;min-height:0}

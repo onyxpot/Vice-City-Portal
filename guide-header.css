@@ -16,17 +16,29 @@
   margin: 0;
 }
 .portal-lockup img {display: block; width: 100%; height: auto}
-.portal-lockup span {
+.portal-lockup .portal-block {
   position: absolute;
-  left: 17.5%;
-  top: 83%;
-  color: #f8e4ed;
-  font: 650 clamp(14px, 1.26vw, 17px)/1 var(--mono);
-  letter-spacing: .16em;
-  transform-origin: left top;
-  transform: rotate(-14deg);
+  left: 36%;
+  top: 66%;
+  width: 54%;
 }
-.step-article header .portal-lockup span {color: #f8e4ed}
+@media (max-width: 900px) {
+  .portal-lockup { isolation: isolate }
+  .portal-lockup::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -1%;
+    left: 15%;
+    width: 67%;
+    aspect-ratio: 980 / 744;
+    background: url("maps/portal-numeral.svg") center / contain no-repeat;
+    opacity: .22;
+    filter: saturate(.64);
+    transform: scaleX(-1);
+    pointer-events: none;
+  }
+}
 @media (min-width: 900px) {
   .shell .summary {grid-template-columns: minmax(330px, .75fr) minmax(0, 1.25fr)}
 }
