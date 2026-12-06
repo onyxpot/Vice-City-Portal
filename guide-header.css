@@ -95,6 +95,15 @@
 }
 
 @media (min-width: 901px) {
+  .shell .summary > div:first-child {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .shell .summary .guide-meta { justify-content: center }
+  .shell .summary .guide-title {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
   :is(.shell .summary, .step-article > header) { position: relative; isolation: isolate; }
   :is(.shell .summary, .step-article > header)::before {
     content: "";

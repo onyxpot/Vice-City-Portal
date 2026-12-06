@@ -18,7 +18,7 @@ html:has(#welcome[open]) {overflow:hidden}
   column-gap:clamp(30px,5vw,80px); padding:clamp(40px,7vh,84px) clamp(32px,5.5vw,88px);
   min-height:min(80svh,51rem);
 }
-.welcome-logo {grid-area:logo;width:min(100%,21rem);height:auto;display:block;margin-left:-2%}
+.welcome-logo {grid-area:logo;width:min(100%,26rem);height:auto;display:block;margin-left:-2%}
 .welcome-scene {grid-area:scene;margin:0;align-self:center;min-width:0}
 .welcome-scene img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:50% 35%;border-radius:4px}
 .welcome-scene figcaption {margin-top:8px;color:#c1b9c4;font:.76rem/1.4 var(--mono)}
@@ -28,19 +28,21 @@ html:has(#welcome[open]) {overflow:hidden}
 .welcome-letter .welcome-signal {margin-top:5px;color:#c9d4d0}
 .welcome-signal strong {color:#b0ebd8}
 #welcomeStart {
-  position:relative;display:inline-flex;align-items:center;gap:.65em;max-width:100%;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.2;text-align:start;
-  min-height:50px;margin:17px 0 0;padding:5px 3px 8px;
+  position:relative;display:inline-flex;align-items:center;gap:.52em;max-width:100%;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.2;text-align:start;
+  min-height:44px;margin:8px 0 0;padding:5px 0;
   color:#ffd5b5;background:transparent;border:0;border-radius:0;font-weight:690;
 }
-#welcomeStart::before {
-  content:"";position:absolute;bottom:5px;left:calc(4px + 1.53em);right:3px;height:2px;
-  background:linear-gradient(90deg,#ffb999b3,#f88faa99);
+#welcomeStart::before, #welcomeStart::after {content:none}
+#welcomeStart > span {
+  position:relative;padding-block:4px;
+  background:linear-gradient(90deg,#ffb999b3,#f88faa99) left bottom / 100% 2px no-repeat;
 }
-#welcomeStart::after {
-  content:"";position:absolute;right:0;bottom:3px;width:6px;height:6px;border-radius:50%;background:#ffa7ac;
+#welcomeStart > span::after {
+  content:"";position:absolute;inset:auto 0 -2px auto;width:6px;height:6px;
+  border-radius:50%;background:#ffa7ac;
 }
 #welcomeStart .waypoint {
-  position:relative;width:.88em;height:.88em;flex:none;margin:0 1px 3px;
+  position:relative;width:.88em;height:.88em;flex:none;font-size:.86em;margin:0 2px 3px;
   border:2px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
 }
 #welcomeStart .waypoint::after {
@@ -106,7 +108,6 @@ html:has(#welcome[open]) {overflow:hidden}
   .welcome-scene figcaption {margin:6px calc(clamp(18px,6vw,40px) - 7px) 0;font-size:.68rem}
   .welcome-letter {margin-top:17px}
   .welcome-letter p {margin-top:8px}
-  #welcomeStart {margin-top:13px}
   .welcome-rules {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);margin:21px -8px 0}
   .welcome-rules li {padding:16px 15px 19px;gap:4px;align-content:start}
   .welcome-rules li:first-child {--panel:polygon(0 6px,100% 0,calc(100% - 15px) calc(100% - 4px),0 100%)}
@@ -174,7 +175,7 @@ html:has(#welcome[open]) {overflow:hidden}
   .welcome-card {grid-template-areas:"scene" "letter" "rules"}
   .welcome-logo {
     grid-area:scene;align-self:start;justify-self:start;z-index:1;
-    width:clamp(128px,38vw,183px);margin:0;
+    width:clamp(150px,45vw,216px);margin:0;
     transform:rotate(-2deg);pointer-events:none;
   }
   .welcome-scene {margin-top:clamp(38px,10vw,54px)}
