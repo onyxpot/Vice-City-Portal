@@ -49,7 +49,7 @@ const GUIDE_LOCALE = {
       "ride": "city"
     },
     {
-      "action": "Go through the door by Ei.",
+      "action": "Go through the door by the Ei sign. Press the button marked with a dot on the panel just to your right.",
       "signal": "Activate the control once and move on. The text arrives after the final substation.",
       "landmark": "Off Sunbelt Highway in northeast Key Lento, near Chuck’s Tackle & Shot. The doors are alarmed.",
       "location": "Mariana County",

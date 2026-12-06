@@ -58,7 +58,7 @@ const GUIDE_LOCALE = {
     },
     {
       "ride": "keys",
-      "action": "Vejdi dveřmi u označené zdi.",
+      "action": "Vejdi dveřmi u nápisu Ei. Na panelu hned vpravo stiskni tlačítko s tečkou.",
       "signal": "Po jedné aktivaci pokračuj. SMS přijde až po poslední rozvodně.",
       "landmark": "U Sunbelt Highway na severovýchodě Key Lento. Poblíž je obchod Chuck’s Tackle & Shot. Dveře mají alarm.",
       "location": "Mariana County"

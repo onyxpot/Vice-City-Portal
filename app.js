@@ -103,14 +103,14 @@ function labeledMark(label, value) {
   const pair = document.createElement('span');
   const mark = document.createElement('strong');
   mark.textContent = value;
+  if (value === '•') {
+    mark.className = 'photo-mark dot';
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', GUIDE_LOCALE.messages.dotMark);
+  }
   pair.append(label + ' ', mark);
   return pair;
 }
-const chuckHint = $('chuckHint');
-if (chuckHint) {
-  chuckHint.querySelector('button').onclick = () => { showShot(2); $('viewer').showModal(); };
-}
-function hasSwitchHint() { return Boolean(chuckHint) && selected === 4; }
 function renderGuidance(p, copy) {
   const {startRule, startCue, reactorRule, reactorAction, reactorCue, reactorSpoiler, once, note: controlCue} = GUIDE_LOCALE.guidance;
   const first = p.id === 1;
@@ -128,11 +128,6 @@ function renderGuidance(p, copy) {
       labeledMark(t('wall'), p.wall), ' ',
       labeledMark(t(p.control === 'páka' ? 'lever' : 'button'), p.symbol)
     );
-  }
-  if (chuckHint) {
-    chuckHint.hidden = !hasSwitchHint();
-    if (chuckHint.hidden) chuckHint.open = false;
-    else symbol.replaceChildren(labeledMark(t('wall'), p.wall));
   }
   $('action').textContent = last ? reactorAction : copy.action;
   const signal = $('signal');
@@ -155,7 +150,7 @@ function renderGuidance(p, copy) {
   if (details.dataset.step !== String(p.id)) details.open = false;
   details.dataset.step = p.id;
   const offerEnding = last && done < total;
-  details.hidden = !offerEnding && (!note || hasSwitchHint());
+  details.hidden = !offerEnding && !note;
   if (!details.hidden) {
     details.querySelector('summary').textContent = offerEnding ? reactorSpoiler : once;
     details.querySelector('p').textContent = offerEnding ? copy.signal : controlCue;
@@ -518,9 +513,6 @@ function renderGallery(p) {
   if ($('viewer').open) $('viewer').close();
   if (galleryPoint !== p.id) document.querySelector('.landnotes').open = false;
   galleryPoint = p.id;
-  const gallery = $('pictures').closest('.gallery');
-  gallery.hidden = hasSwitchHint();
-  if (hasSwitchHint()) { $('pictures').replaceChildren(); $('towerCredit').hidden = true; return; }
   $('towerCredit').hidden = p.id !== 1;
   $('pictures').replaceChildren(...p.views.slice(1).map((view,i) => {
     const card = document.createElement('button');
@@ -546,7 +538,6 @@ function renderGallery(p) {
 }
 $('fallback').onclick = $('gameMap').onclick = () => { showShot(0); $('viewer').showModal(); };
 function showShot(i) {
-  if (hasSwitchHint() && !chuckHint.open && i > 0) return;
   window.guideStats?.event('photo-view', {checkpoint: selected, image: i + 1});
   const p = point();
   shotIndex = i;
@@ -555,9 +546,9 @@ function showShot(i) {
   writePhotoCaption($('viewTitle'), caption, p.name + ' — ');
   const markName = caption.mark === '•' ? GUIDE_LOCALE.messages.dotMark : caption.mark;
   $('largeShot').alt = [p.name, caption.label, markName].filter(Boolean).join(', ');
-  $('largeShot').src = hasSwitchHint() && i === 2 ? 'maps/chuck-switch.jpg' : view.url;
+  $('largeShot').src = view.url;
   $('backShot').disabled = i === 0;
-  $('nextShot').disabled = (hasSwitchHint() && !chuckHint.open) || i === p.views.length-1;
+  $('nextShot').disabled = i === p.views.length-1;
 }
 $('backShot').onclick = () => showShot(shotIndex-1);
 $('nextShot').onclick = () => showShot(shotIndex+1);

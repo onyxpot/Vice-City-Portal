@@ -184,7 +184,7 @@ const QUEST = {
         },
         {
           "label": "Tlačítko uvnitř · •",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-71-36118984.jpg",
+          "url": "maps/chuck-switch.jpg",
           "enLabel": "Indoor button · •"
         }
       ],

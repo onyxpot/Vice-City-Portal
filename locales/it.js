@@ -59,7 +59,7 @@ const GUIDE_LOCALE = {
       "ride": "city"
     },
     {
-      "action": "Entra dalla porta vicino alla scritta Ei.",
+      "action": "Entra dalla porta accanto alla scritta Ei. Sul pannello subito a destra, premi il pulsante con il punto.",
       "landmark": "Le porte hanno un allarme. Cerca Chuck’s Tackle & Shot lungo la Sunbelt Highway, a nord-est di Key Lento.",
       "signal": "Aziona il comando una volta e prosegui. L’SMS arriva dopo l’ultima sottostazione.",
       "location": "Mariana County",

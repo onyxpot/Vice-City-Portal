@@ -59,7 +59,7 @@ const GUIDE_LOCALE = {
       "ride": "city"
     },
     {
-      "action": "Geh durch die Tür bei Ei.",
+      "action": "Geh durch die Tür neben der Aufschrift Ei. Drück am Schaltpult direkt rechts den Knopf mit dem Punkt.",
       "landmark": "Die Türen sind alarmgesichert. Das Gelände liegt am Sunbelt Highway bei Chuck’s Tackle & Shot im Nordosten von Key Lento.",
       "signal": "Betätige den Schalter einmal und fahr weiter. Die SMS kommt nach dem letzten Umspannwerk.",
       "location": "Mariana County",

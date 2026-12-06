@@ -59,7 +59,7 @@ const GUIDE_LOCALE = {
       "ride": "city"
     },
     {
-      "action": "從 Ei 標記旁的門進去。",
+      "action": "從 Ei 標記旁的門進去，在右手邊的控制面板上按有圓點的按鈕。",
       "landmark": "門上裝有警報器。地點在 Key Lento 東北部，靠近 Sunbelt Highway 旁的 Chuck’s Tackle & Shot。",
       "signal": "操作一次即可前往下一站。完成最後一座變電站後才會收到簡訊。",
       "location": "Mariana County",
