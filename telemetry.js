@@ -7,6 +7,10 @@
   const production = location.hostname === 'onyxpot.github.io' && location.pathname.startsWith('/Vice-City-Portal/');
   if (!websiteId || !production || navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
+  // The owner's localhost comparisons embed two live pages side by side.
+  if (window.parent !== window && document.referrer &&
+      ['localhost', '127.0.0.1', '[::1]'].includes(new URL(document.referrer).hostname)) return;
+
   // Preserve explicit opt-outs saved by the previous version of the guide.
   try {
     if (localStorage.getItem('vice-city-portal.stats-consent') === 'no') return;
@@ -18,8 +22,14 @@
   let interacted = false;
   let since = null;
 
+  const standalone = document.documentElement.hasAttribute('data-step');
+  const pageType = standalone ? 'checkpoint' : 'guide';
+
   function send(name, data) {
-    const properties = {checkpoint: selected, completed: done, ...data};
+    const properties = {
+      page_type: pageType, guide_language: document.documentElement.lang,
+      checkpoint: selected, completed: done, ...data
+    };
     if (!started) {
       if (pending.length < 50) pending.push([name, properties]);
       return;
@@ -61,6 +71,7 @@
       change.timed_from = stepStartedAt ? 'previous-progress-change' : 'guide-open';
     }
     send(advancing ? 'checkpoint-complete' : 'checkpoint-undo', change);
+    if (advancing && next === total) send('route-complete', change);
     if (next === 0 && done > 0) send('progress-reset', change);
   }
 
@@ -93,11 +104,24 @@
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', () => { flush(); since = null; });
   window.addEventListener('pageshow', visibility);
-  document.addEventListener('click', e => {
-    if (e.isTrusted && !interacted && started && e.target.closest('.layout button')) {
-      interacted = true;
-      send('guide-interaction');
+  function markInteraction() {
+    if (interacted) return;
+    interacted = true;
+    send('guide-interaction');
+  }
+
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || !(event.target instanceof Element)) return;
+    const target = event.target;
+    if (target.closest('.layout button, .layout summary, .step-open, .clip-controls button, #welcomeStart, #welcomeGuide, #allStops')) {
+      markInteraction();
     }
+    const hint = target.closest('.landnotes > summary');
+    if (hint && !hint.parentElement.open) send('hint-open');
+    if (target.closest('.step-open')) send('open-interactive-guide');
+  }, true);
+  document.addEventListener('playing', event => {
+    if (event.isTrusted && event.target instanceof HTMLVideoElement) markInteraction();
   }, true);
   document.head.append(script);
 })();

@@ -26,9 +26,11 @@ Crimson Palms street access: the pink line traces the street-side curved drivewa
 
 ## Private usage statistics
 
-The guide supports an owner-managed Umami Cloud website. To enable it, copy the public website ID and script URL from the website's tracking code into `telemetry.js` and deploy. Leave the Umami share URL disabled to keep the reports private. An empty website ID disables collection.
+The live guide and all standalone checkpoint pages use the owner's [private Umami dashboard](https://cloud.umami.is/). Open Vice City Portal and choose a date range. Visitors estimates distinct visitors. Visits counts visits. Referrers shows the referring origin when the browser supplies one.
 
-Statistics start automatically on a normal visit. The guide respects Global Privacy Control, Do Not Track and previously saved opt-outs. Counts can be affected by blocking, shared devices and bots. Compare visitors with the `guide-interaction` event for a view of visits with at least one guide-button click.
+Use Events to distinguish a page load from play. `guide-interaction` fires on the first qualifying action per page load, including an opened help section, guide control or video playback. For a visit-level rate, count distinct visits containing that event and divide by all measured visits in the same period. Reloads and language changes can produce another event. `checkpoint-view` includes the initial checkpoint shown automatically. `hint-open` records opening optional help, `open-interactive-guide` follows a standalone checkpoint into the interactive map, and `route-complete` records marking the final step complete in the guide. An undo followed by completion can record another finish. Event properties include the guide language and page type.
+
+Measurement respects Global Privacy Control, Do Not Track and previously saved opt-outs. Automated visits and live frames embedded by the owner's localhost comparison pages with a loopback referrer are excluded. Blockers can prevent collection. Data for new events starts at deployment.
 
 In Events, filter by checkpoint to see views, completions, corrections, map mode changes, photo opens and video plays. The `guide-visible` event reports elapsed seconds with the guide tab visible, split by checkpoint. Hidden-tab time is excluded. Sudden browser exits can lose the final interval.
 
