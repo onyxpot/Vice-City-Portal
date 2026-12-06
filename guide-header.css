@@ -28,12 +28,13 @@
     content: "";
     position: absolute;
     z-index: -1;
-    top: -1%;
-    left: 15%;
-    width: 67%;
+    top: -13%;
+    left: 7%;
+    width: 84%;
     aspect-ratio: 980 / 744;
     background: url("maps/portal-numeral.svg") center / contain no-repeat;
-    opacity: .22;
+    opacity: .16;
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 98%);
     filter: saturate(.64);
     transform: scaleX(-1);
     pointer-events: none;
