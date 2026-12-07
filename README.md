@@ -32,6 +32,10 @@ At Reactor 2, the player confirms arrival before the postcard takes the place of
 
 The completion postcard’s Malibu stamp is a cropped print of the original bar photograph on page 12 of the [Vice City manual, printed page 12](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/manuals/en_us/GTATrilogy_GTAVC_PS2_Manual_M01.pdf#page=8). The optional signature is rendered on the player’s device using [Yellowtail (Apache 2.0)](postcards/Yellowtail-LICENSE.txt), with [Caveat (SIL OFL)](postcards/Caveat-OFL.txt) for Cyrillic.
 
+## Release fingerprints
+
+JSpace (onyxpot) publishes SHA-256 fingerprints of the site files in [SHA256SUMS](SHA256SUMS). To compare an exact copy, use the manifest from the corresponding commit in this repository and run `shasum -a 256 -c SHA256SUMS` from the site root. The rights and credits for third-party materials are listed above.
+
 ## Private usage statistics
 
 The live guide and all standalone checkpoint pages use the owner's [private Umami dashboard](https://cloud.umami.is/). Open Vice City Portal and choose a date range. Visitors estimates distinct visitors. Visits counts visits. Referrers shows the referring origin when the browser supplies one.
