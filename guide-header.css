@@ -60,7 +60,7 @@
 }
 @supports (color: color-mix(in srgb, white, black)) {
   :is(.shell .summary, .step-article) .meter {
-    --progress-ink: color-mix(in srgb, var(--mint), #19ca7c var(--quest-completion, 0%));
+    --progress-ink: color-mix(in srgb, #68dab0, #00ed48 var(--quest-completion, 0%));
   }
 }
 :is(.shell .summary, .step-article) .meter #pct {
