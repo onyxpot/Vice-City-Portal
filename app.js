@@ -339,7 +339,20 @@ arrival.addEventListener('close', () => {
     openPostcard();
   }
 });
-$('open-card').onclick = openPostcard;
+const postcardButton = $('open-card');
+postcardButton.onclick = openPostcard;
+if ('IntersectionObserver' in window) {
+  const firstView = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.6) return;
+    firstView.disconnect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    postcardButton.animate([
+      {boxShadow:'0 0 0 0 rgb(151 226 202 / 62%)'},
+      {boxShadow:'0 0 0 7px rgb(151 226 202 / 0%)'}
+    ], {duration:1050, iterations:2, easing:'ease-out'});
+  }, {threshold:0.6});
+  firstView.observe(postcardButton);
+}
 $('return-to-guide').onclick = () => {
   history.pushState(null, '', location.pathname + location.search + '#checkpoint-' + total);
   choose(total);

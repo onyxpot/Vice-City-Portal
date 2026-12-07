@@ -184,8 +184,13 @@ body:has(#stopOverview[open]) {overflow:hidden}
 
 
 .postcard-hint {margin: .65rem 0 0; color: var(--muted); font-size: .9rem}
-#open-card {min-height:44px; padding:6px 12px; color:var(--mint); border:1px solid currentColor; background:transparent}
-#open-card:hover {background:#83d6be12}
+#open-card {
+  min-height:48px; padding:7px 18px 7px 10px;
+  color:#112d28; background:#97e2ca; border:1px solid #c1f3e3;
+  font-size:1.04rem; font-weight:750; text-align:start;
+}
+#open-card:hover {background:#b4efda}
+#open-card:focus-visible {outline:3px solid #fff3dc; outline-offset:3px}
 #souvenir canvas {border-radius: 3px; box-shadow: 0 3px 12px #07081033}
 #souvenir #copy-guide {
   border-color: transparent;
@@ -239,8 +244,8 @@ body:has(#stopOverview[open]) {overflow:hidden}
 @font-face {font-family:CardPen; src:url("postcards/Yellowtail-Regular.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap}
 @font-face {font-family:CardPen; src:url("postcards/Caveat.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap; unicode-range:U+0400-052F}
 
-#open-card:not([hidden]) {display:inline-flex; align-items:center; gap:10px}
-#open-card img {width:2.5rem; height:auto; transform:rotate(-2deg)}
+#open-card:not([hidden]) {display:inline-flex; align-items:center; gap:12px}
+#open-card img {flex:none; width:2.75rem; height:auto; transform:rotate(-3deg); box-shadow:0 2px 4px #10281e40}
 
 .postcard-signature input:not(:placeholder-shown) {font:400 1.35rem/1.2 CardPen, cursive}
 
