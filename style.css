@@ -262,7 +262,7 @@ body:has(#stopOverview[open]) {overflow:hidden}
 .crimson-credit {display:block;margin-top:6px;color:var(--muted);font-size:.68rem}
 
 
-.postcard-hint {margin: .65rem 0 0; color: var(--muted); font-size: .9rem}
+.step-guide .postcard-hint {margin-block-start:clamp(20px, 2vw, 28px); color: var(--muted); font-size: .9rem}
 :root {
   --reward-pink:#f27bb1; --reward-pink-edge:#f5a1c7;
   --reward-pink-hover:#f591be; --reward-ink:#241520;
