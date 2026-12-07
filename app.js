@@ -14,13 +14,28 @@ const pad = n => String(n).padStart(2, '0');
 let done = QUEST.initialDone;
 let storageFailed = false;
 let stepStartedAt;
+let completedOn;
+function calendarDay(timestamp) {
+  const date = new Date(timestamp);
+  return [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+}
+function validCalendarDay(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + 'T12:00:00Z');
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().startsWith(value + 'T');
+}
 function readProgress() {
   stepStartedAt = null;
+  completedOn = null;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (Number.isInteger(saved?.done) && saved.done >= 0 && saved.done <= total) {
       if (Number.isSafeInteger(saved.stepStartedAt) && saved.stepStartedAt > 0 && saved.stepStartedAt <= Date.now()) {
         stepStartedAt = saved.stepStartedAt;
+      }
+      if (saved.done === total) {
+        completedOn = validCalendarDay(saved.completedOn)
+          ? saved.completedOn : stepStartedAt && calendarDay(stepStartedAt);
       }
       return saved.done;
     }
@@ -82,7 +97,8 @@ function choose(id, showDetail = true) {
     window.guideStats?.view(id, selected);
   }
   selected = id;
-  if (checkpointFromLink() && checkpointFromLink() !== id) {
+  if ((checkpointFromLink() && checkpointFromLink() !== id) ||
+      (location.hash === '#postcard' && (id !== total || done !== total))) {
     history.replaceState(null, '', location.pathname + location.search + '#checkpoint-' + id);
   }
   if (showDetail) mode = 'detail';
@@ -94,8 +110,9 @@ function updateProgress(value) {
   window.guideStats?.progress(value);
   stepStartedAt = Date.now();
   done = value;
+  completedOn = value === total ? calendarDay(stepStartedAt) : null;
   try {
-    localStorage.setItem(key, JSON.stringify({done, stepStartedAt}));
+    localStorage.setItem(key, JSON.stringify({done, stepStartedAt, completedOn}));
     storageFailed = false;
   } catch { storageFailed = true; }
   choose(currentId());
@@ -266,10 +283,7 @@ function render() {
   complete.className = status === 'done' ? 'undo' : '';
   complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');
   $('postcard-hint').hidden = !(status === 'active' && selected >= total - 1);
-  const offer = $('open-card');
-  offer.hidden = !(done === total && selected === total);
-  if (offer.hidden) offer.setAttribute('aria-expanded', 'false');
-  setPostcardVisible(offer.getAttribute('aria-expanded') === 'true', stepStartedAt);
+  renderCompletion();
   $('storage').hidden = !storageFailed;
   $('storage').textContent = storageFailed ? t('storage') : '';
   $('detailTab').setAttribute('aria-pressed',mode==='detail'); $('routeTab').setAttribute('aria-pressed',mode==='route');
@@ -287,9 +301,11 @@ $('complete').onclick = () => {
   if (selected <= done) {
     if (selected < done && !confirm(t('confirm',{n:selected}))) return;
     updateProgress(selected - 1);
+  } else if (awaitingArrival()) {
+    arrival.returnValue = '';
+    arrival.showModal();
   } else if (selected === done + 1) {
     updateProgress(selected);
-    if (done === total) $('open-card').focus();
   } else choose(currentId());
   if (selected !== previous) {
     const heading = $('name');
@@ -297,13 +313,37 @@ $('complete').onclick = () => {
     if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView({block:'start'});
   }
 };
-$('open-card').onclick = () => {
+const arrival = $('arrival-dialog');
+function awaitingArrival() {
+  return selected === total && done === total - 1;
+}
+function renderCompletion() {
+  const eligible = done === total && selected === total;
+  const showPostcard = eligible && location.hash === '#postcard';
+  if (arrival.open && !awaitingArrival()) arrival.close('cancel');
+  $('guide-content').hidden = showPostcard;
+  $('open-card').hidden = !eligible;
+  $('open-card').setAttribute('aria-expanded', String(showPostcard));
+  setPostcardVisible(showPostcard, completedOn);
+}
+function openPostcard() {
   if (done !== total || selected !== total) return;
-  const offer = $('open-card');
-  const open = offer.getAttribute('aria-expanded') !== 'true';
-  offer.setAttribute('aria-expanded', String(open));
-  setPostcardVisible(open, stepStartedAt);
-  if (open) $('souvenir-title').focus();
+  history.pushState(null, '', location.pathname + location.search + '#postcard');
+  renderCompletion();
+  $('souvenir-title').focus({preventScroll:true});
+  $('souvenir').scrollIntoView({block:'start'});
+}
+arrival.addEventListener('close', () => {
+  if (arrival.returnValue === 'confirm' && awaitingArrival()) {
+    updateProgress(total);
+    openPostcard();
+  }
+});
+$('open-card').onclick = openPostcard;
+$('return-to-guide').onclick = () => {
+  history.pushState(null, '', location.pathname + location.search + '#checkpoint-' + total);
+  choose(total);
+  $('name').focus();
 };
 window.addEventListener('storage', e => {
   if (e.key !== key && e.key !== null) return;
@@ -678,6 +718,14 @@ if (!openWelcomeLink() && !location.hash && selected === 1 && done === 0) {
     }
   } catch { showWelcome(); }
 }
+if (!location.hash && done === total && selected === total && restoredPoint === null) {
+  history.replaceState(null, '', location.pathname + location.search + '#postcard');
+}
+function syncPostcardRoute() {
+  selected = currentId();
+  if (done !== total) history.replaceState(null, '', location.pathname + location.search + '#checkpoint-' + selected);
+}
+if (location.hash === '#postcard') syncPostcardRoute();
 if (linkedPoint) {
   selected = linkedPoint;
   if (linkedPoint !== restoredPoint) mode = 'detail';
@@ -691,11 +739,15 @@ function openLinkedRideHint() {
   trigger.scrollIntoView({block:'center'});
 }
 window.addEventListener('hashchange', () => {
-  if (openWelcomeLink()) return;
+  if (arrival.open) arrival.close('cancel');
+  if (openWelcomeLink()) { renderCompletion(); return; }
   const id = checkpointFromLink();
   if (id) {
     choose(id);
     openLinkedRideHint();
+  } else {
+    if (location.hash === '#postcard') syncPostcardRoute();
+    render();
   }
 });
 render();
