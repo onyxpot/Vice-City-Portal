@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Desmarcar el punto {n}",
     "rewind": "Retroceder al punto {n}",
     "return": "Volver al punto {n}",
-    "finish": "Completar misión",
+    "finish": "Ya crucé el portal",
     "continue": "✓ Completar y continuar",
     "storage": "No se puede guardar. El progreso solo se conserva en esta página.",
     "confirm": "¿Desmarcar el punto {n} y todos los puntos posteriores completados?",

@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Station {n} zurücknehmen",
     "rewind": "Ab Station {n} zurücksetzen",
     "return": "Zur aktuellen Station {n}",
-    "finish": "Quest abschließen",
+    "finish": "Ich bin durch das Portal",
     "continue": "✓ Abschließen und weiter",
     "storage": "Speichern nicht möglich. Der Fortschritt gilt nur auf dieser Seite.",
     "confirm": "Station {n} und alle danach erledigten Stationen zurücksetzen?",

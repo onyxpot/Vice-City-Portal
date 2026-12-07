@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "撤销地点 {n}",
     "rewind": "从地点 {n} 重新开始",
     "return": "返回当前地点 {n}",
-    "finish": "完成任务",
+    "finish": "我已穿过传送门",
     "continue": "✓ 完成并继续",
     "storage": "无法保存。关闭页面后将丢失本次进度。",
     "confirm": "要撤销地点 {n} 及之后所有已完成地点的标记吗？",

@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Annuler l’étape {n}",
     "rewind": "Reprendre à l’étape {n}",
     "return": "Revenir à l’étape {n}",
-    "finish": "Terminer la quête",
+    "finish": "J’ai traversé le portail",
     "continue": "✓ Valider et continuer",
     "storage": "Stockage indisponible. La progression sera perdue à la fermeture de cette page.",
     "confirm": "Annuler l’étape {n} et toutes les étapes suivantes déjà validées ?",

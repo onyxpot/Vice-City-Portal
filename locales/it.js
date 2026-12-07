@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Annulla la tappa {n}",
     "rewind": "Riparti dalla tappa {n}",
     "return": "Torna alla tappa {n}",
-    "finish": "Completa la missione",
+    "finish": "Ho attraversato il portale",
     "continue": "✓ Completa e continua",
     "storage": "Salvataggio non disponibile. I progressi valgono solo per questa pagina.",
     "confirm": "Annullare la tappa {n} e tutte le tappe successive già completate?",

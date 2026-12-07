@@ -169,6 +169,9 @@ body:has(#stopOverview[open]) {overflow:hidden}
 .crimson-credit {display:block;margin-top:6px;color:var(--muted);font-size:.68rem}
 
 
+.postcard-hint {margin: .65rem 0 0; color: var(--muted); font-size: .9rem}
+#open-card {min-height:44px; padding:6px 12px; color:var(--mint); border:1px solid currentColor; background:transparent}
+#open-card:hover {background:#83d6be12}
 #souvenir {max-width: 46rem}
 #souvenir canvas {border-radius: 3px; box-shadow: 0 3px 12px #07081033}
 #souvenir h3 {display: flex; align-items: center; gap: .55rem}

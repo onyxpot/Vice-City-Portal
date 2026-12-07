@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Vrátit potvrzení bodu {n}",
     "rewind": "Vrátit postup před bod {n}",
     "return": "Zpět na aktuální bod {n}",
-    "finish": "Dokončit quest",
+    "finish": "Jsem za portálem",
     "continue": "✓  Dokončit a pokračovat",
     "storage": "Prohlížeč nepovolil uložení. Postup platí jen na této stránce.",
     "confirm": "Vrátit bod {n} i všechny následující dokončené body mezi čekající?",

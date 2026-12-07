@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Cofnij zaliczenie punktu {n}",
     "rewind": "Cofnij postęp do punktu {n}",
     "return": "Wróć do punktu {n}",
-    "finish": "Zakończ zadanie",
+    "finish": "Jestem po drugiej stronie portalu",
     "continue": "✓ Zatwierdź i kontynuuj",
     "storage": "Nie udało się zapisać. Postęp jest dostępny tylko na tej stronie.",
     "confirm": "Cofnąć punkt {n} i wszystkie późniejsze zaliczone punkty?",

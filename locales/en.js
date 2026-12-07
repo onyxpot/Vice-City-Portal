@@ -13,7 +13,7 @@ const GUIDE_LOCALE = {
     "undo": "Undo checkpoint {n}",
     "rewind": "Rewind to checkpoint {n}",
     "return": "Return to checkpoint {n}",
-    "finish": "Finish quest",
+    "finish": "I’m through the portal",
     "continue": "✓  Complete and continue",
     "storage": "Your browser couldn’t save your progress. It will last only on this page.",
     "confirm": "Mark checkpoint {n} and all later completed checkpoints as unfinished?",
