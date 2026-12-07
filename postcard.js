@@ -9,14 +9,24 @@ const setPostcardVisible = (() => {
   const status = document.getElementById('share-status');
   const greeting = panel.dataset.greeting;
   const guideURL = new URL(location.pathname, location.origin).href;
+  const formatChoices = panel.querySelectorAll('input[name="card-format"]');
+  let portrait = window.matchMedia('(max-width: 600px)').matches;
+  for (const choice of formatChoices) {
+    choice.checked = choice.value === (portrait ? 'portrait' : 'landscape');
+    choice.onchange = () => {
+      portrait = choice.value === 'portrait';
+      update(true, displayedDate);
+    };
+  }
   let revision = 0;
   let displayedDate;
   let file;
   let imageURL;
 
-  function postmark(ctx, completedAt) {
+  function postmark(ctx, completedAt, x, y, scale = 1) {
     ctx.save();
-    ctx.translate(1002, 650);
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
     ctx.rotate(-0.09);
     ctx.strokeStyle = ctx.fillStyle = '#80475b';
     ctx.lineWidth = 2;
@@ -48,7 +58,82 @@ const setPostcardVisible = (() => {
     ctx.restore();
   }
 
-  function draw([scene, signature, portal], completedAt) {
+  function renderLogo(ctx, signature, portal, x, y, width) {
+    if (signature && portal) {
+      ctx.drawImage(signature, x, y, width, width * 290 / 545.17);
+      ctx.drawImage(portal, x + width * .36, y + width * .34,
+        width * .54, width * .54 * 292 / 969);
+    } else {
+      ctx.font = 'italic bold ' + Math.round(width / 7) + 'px Georgia, serif';
+      ctx.fillStyle = '#fff3ec';
+      ctx.fillText('Vice City Portal', x, y + width * .45);
+    }
+  }
+
+  function drawPortrait([scene, signature, portal], completedAt) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f6eddb';
+    ctx.fillRect(0, 0, 1080, 1920);
+    ctx.save();
+    // The angled edge follows the mosaic frames used throughout the quest.
+    ctx.beginPath();
+    ctx.moveTo(24, 24);
+    ctx.lineTo(1056, 24);
+    ctx.lineTo(1056, 1260);
+    ctx.lineTo(24, 1370);
+    ctx.closePath();
+    ctx.clip();
+    const dusk = ctx.createLinearGradient(0, 24, 0, 1370);
+    dusk.addColorStop(0, '#142d40');
+    dusk.addColorStop(.65, '#bd7d81');
+    dusk.addColorStop(1, '#292136');
+    ctx.fillStyle = dusk;
+    ctx.fillRect(24, 24, 1032, 1346);
+    if (scene) {
+      const crop = scene.naturalHeight * 1032 / 1346;
+      ctx.drawImage(scene, (scene.naturalWidth - crop) * .075, 0,
+        crop, scene.naturalHeight, 24, 24, 1032, 1346);
+    }
+    const ink = ctx.createLinearGradient(0, 660, 0, 1360);
+    ink.addColorStop(0, '#27172800');
+    ink.addColorStop(1, '#2115279c');
+    ctx.fillStyle = ink;
+    ctx.fillRect(24, 660, 1032, 710);
+    renderLogo(ctx, signature, portal, 73, 775, 778);
+    ctx.restore();
+
+    ctx.fillStyle = '#3e2535';
+    ctx.font = 'italic bold 75px Georgia, serif';
+    const scale = Math.min(1, 900 / ctx.measureText(greeting).width);
+    ctx.font = 'italic bold ' + Math.floor(75 * scale) + 'px Georgia, serif';
+    ctx.fillText(greeting, 68, 1510);
+    ctx.strokeStyle = '#b89e90';
+    ctx.setLineDash([6, 10]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(24, 1580);
+    ctx.lineTo(1056, 1580);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Fourteen stops on the tear-off section, like the player's progress meter.
+    const left = 73, right = 659, y = 1728;
+    ctx.fillStyle = '#ad6176';
+    ctx.fillRect(left, y - 2, right - left, 4);
+    for (let i = 0; i < 14; i++) {
+      ctx.beginPath();
+      ctx.arc(left + i * (right - left) / 13, y, i === 0 || i === 13 ? 9 : 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.font = '31px ui-monospace, monospace';
+    ctx.fillStyle = '#564651';
+    ctx.fillText('Badger Tower', left, 1689);
+    ctx.textAlign = 'right';
+    ctx.fillText('Reactor 2', right, 1793);
+    ctx.textAlign = 'left';
+    postmark(ctx, completedAt, 870, 1733, 1.16);
+  }
+
+  function drawLandscape([scene, signature, portal], completedAt) {
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#f6eddb';
     ctx.fillRect(0, 0, 1200, 760);
@@ -71,16 +156,7 @@ const setPostcardVisible = (() => {
     ctx.fillStyle = shade;
     ctx.fillRect(x, y, width, height);
 
-    if (signature && portal) {
-      const logoX = 61, logoY = 280, logoWidth = 434;
-      ctx.drawImage(signature, logoX, logoY, logoWidth, logoWidth * 290 / 545.17);
-      ctx.drawImage(portal, logoX + logoWidth * .36, logoY + logoWidth * .34,
-        logoWidth * .54, logoWidth * .54 * 292 / 969);
-    } else {
-      ctx.font = 'italic bold 62px Georgia, serif';
-      ctx.fillStyle = '#fff3ec';
-      ctx.fillText('Vice City Portal', 62, 475);
-    }
+    renderLogo(ctx, signature, portal, 61, 280, 434);
     ctx.fillStyle = '#3e2535';
     ctx.font = 'italic bold 62px Georgia, serif';
     const available = 820;
@@ -101,7 +177,7 @@ const setPostcardVisible = (() => {
     }
     ctx.fillStyle = '#564651';
     ctx.fillText('Reactor 2', start + 90, 704);
-    postmark(ctx, completedAt);
+    postmark(ctx, completedAt, 1002, 650);
   }
 
   async function loadImage(path) {
@@ -115,14 +191,23 @@ const setPostcardVisible = (() => {
     }
   }
 
+  let artwork;
+  function paint(images, completedAt) {
+    canvas.width = portrait ? 1080 : 1200;
+    canvas.height = portrait ? 1920 : 760;
+    if (portrait) drawPortrait(images, completedAt);
+    else drawLandscape(images, completedAt);
+  }
+
   async function prepare(completedAt, version) {
-    const images = await Promise.all([
+    artwork ??= Promise.all([
       loadImage('coastal-dusk.webp'),
       loadImage('maps/vice-city-signature.svg'),
       loadImage('maps/portal-wordmark.png')
     ]);
+    const images = await artwork;
     if (version !== revision) return;
-    draw(images, completedAt);
+    paint(images, completedAt);
     canvas.toBlob(blob => {
       if (!blob || version !== revision) return;
       imageURL = URL.createObjectURL(blob);
@@ -155,8 +240,7 @@ const setPostcardVisible = (() => {
     }
   };
 
-  return (visible, completedAt) => {
-    if (visible === !panel.hidden && (!visible || displayedDate === completedAt)) return;
+  function update(visible, completedAt) {
     revision++;
     displayedDate = completedAt;
     panel.hidden = !visible;
@@ -167,8 +251,13 @@ const setPostcardVisible = (() => {
     if (imageURL) URL.revokeObjectURL(imageURL);
     imageURL = undefined;
     if (visible) {
-      draw([], completedAt);
+      save.download = portrait ? 'Vice-City-Portal-1080x1920.png' : 'Vice-City-Portal.png';
+      paint([], completedAt);
       prepare(completedAt, revision);
     }
+  }
+
+  return (visible, completedAt) => {
+    if (visible !== !panel.hidden || (visible && displayedDate !== completedAt)) update(visible, completedAt);
   };
 })();

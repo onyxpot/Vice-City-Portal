@@ -187,3 +187,15 @@ body:has(#stopOverview[open]) {overflow:hidden}
   text-underline-offset: .2em;
 }
 #souvenir #copy-guide:hover {color: var(--text)}
+
+.card-formats {display:flex; width:fit-content; padding:0; margin:0 0 .85rem; border:0; gap:3px}
+.card-formats legend,.card-formats input {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+.card-formats span {
+  display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
+  padding:0 .7rem; border-radius:5px; cursor:pointer; color:var(--muted);
+}
+.card-formats span::before {content:''; width:14px; height:9px; border:1.5px solid currentColor; border-radius:2px}
+.card-formats input[value="portrait"] + span::before {width:9px; height:14px}
+.card-formats input:checked + span {background:#302a35; color:#ffb5c8; box-shadow:inset 0 -2px #ef93ad}
+.card-formats input:focus-visible + span {outline:2px solid var(--mint); outline-offset:1px}
+#souvenir canvas[height="1920"] {max-width:min(100%, 22rem, 42svh)}
