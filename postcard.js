@@ -20,7 +20,7 @@ const setPostcardVisible = (() => {
 
   function artwork(format) {
     if (!images.has(format)) {
-      const loaded = fetch('postcards/malibu-' + format + '.png').then(async response => {
+      const loaded = fetch('postcards/malibu-' + format + '.png?v=2').then(async response => {
         if (!response.ok) throw new Error('Missing postcard');
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
