@@ -90,11 +90,11 @@ $('language').onchange = () => {
   window.guideStats?.event('language-change', {target});
   location.assign(GuideLanguages.url(target));
 };
-function choose(id, showDetail = true) {
+function choose(id, showDetail = true, source = 'navigation') {
   if ($('welcome').open) $('welcome').close();
   if (id !== selected && $('videoDialog').open) $('videoDialog').close();
   if (id !== selected) {
-    window.guideStats?.view(id, selected);
+    window.guideStats?.view(id, selected, source);
   }
   selected = id;
   if ((checkpointFromLink() && checkpointFromLink() !== id) ||
@@ -115,7 +115,7 @@ function updateProgress(value) {
     localStorage.setItem(key, JSON.stringify({done, stepStartedAt, completedOn}));
     storageFailed = false;
   } catch { storageFailed = true; }
-  choose(currentId());
+  choose(currentId(), true, 'progress');
 }
 function labeledMark(label, value) {
   const pair = document.createElement('span');
@@ -294,7 +294,7 @@ points.forEach(p => {
   const row = document.createElement('button');
   row.innerHTML = '<span class="num"></span><span class="rowname"></span><span class="rowtail" aria-hidden="true"></span>';
   row.children[0].textContent = pad(p.id); row.children[1].textContent = p.name;
-  row.onclick = () => choose(p.id); $('list').append(row);
+  row.onclick = () => choose(p.id, true, 'list'); $('list').append(row);
 });
 $('complete').onclick = () => {
   const previous = selected;
@@ -304,6 +304,7 @@ $('complete').onclick = () => {
   } else if (awaitingArrival()) {
     arrival.returnValue = '';
     arrival.showModal();
+    window.guideStats?.event('arrival-prompt');
   } else if (selected === done + 1) {
     updateProgress(selected);
   } else choose(currentId());
@@ -317,30 +318,33 @@ const arrival = $('arrival-dialog');
 function awaitingArrival() {
   return selected === total && done === total - 1;
 }
-function renderCompletion() {
+function renderCompletion(entry = 'return') {
   const eligible = done === total && selected === total;
   const showPostcard = eligible && location.hash === '#postcard';
   if (arrival.open && !awaitingArrival()) arrival.close('cancel');
   $('guide-content').hidden = showPostcard;
   $('open-card').hidden = !eligible;
   $('open-card').setAttribute('aria-expanded', String(showPostcard));
-  setPostcardVisible(showPostcard, completedOn);
+  setPostcardVisible(showPostcard, completedOn, entry);
 }
-function openPostcard() {
+function openPostcard(entry = 'return') {
   if (done !== total || selected !== total) return;
   history.pushState(null, '', location.pathname + location.search + '#postcard');
-  renderCompletion();
+  renderCompletion(entry);
   $('souvenir-title').focus({preventScroll:true});
   $('souvenir').scrollIntoView({block:'start'});
 }
 arrival.addEventListener('close', () => {
-  if (arrival.returnValue === 'confirm' && awaitingArrival()) {
+  if (!awaitingArrival()) return;
+  if (arrival.returnValue === 'confirm') {
     updateProgress(total);
-    openPostcard();
+    openPostcard('completion');
+  } else {
+    window.guideStats?.event('arrival-cancel');
   }
 });
 const postcardButton = $('open-card');
-postcardButton.onclick = openPostcard;
+postcardButton.onclick = () => openPostcard();
 if ('IntersectionObserver' in window) {
   const firstView = new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio < 0.6) return;
@@ -438,7 +442,7 @@ function updateMap() {
       marker.setAttribute('aria-label',t('openPoint',{n:q.id}) + ' · ' + q.name);
       marker.title = q.name;
       marker.onclick = () => {
-        choose(q.id);
+        choose(q.id, true, 'map-pin');
         $('name').focus();
       };
     } else {
@@ -688,6 +692,7 @@ function showWelcome(rules = false) {
   }
   welcome.setAttribute('closedby', rules ? 'any' : 'none');
   welcome.showModal();
+  window.guideStats?.event('guide-intro-open', {card:rules ? 'rules' : 'welcome'});
   $('welcomeTitle').focus({preventScroll:true});
 }
 for (const trigger of [$('welcomeGuide'), $('welcomeAgain')]) {
@@ -704,7 +709,7 @@ welcome.addEventListener('click', event => {
   if (event.target.closest('#welcomeClose')) { welcome.close(); return; }
   if (!event.target.closest('#welcomeStart')) return;
   if (introCard && welcome.firstElementChild === rulesCard) { welcome.close(); return; }
-  choose(1);
+  choose(1, true, 'welcome');
   $('name').focus({preventScroll:true});
   $('map').scrollIntoView({block:'center'});
 });
@@ -758,7 +763,7 @@ window.addEventListener('hashchange', () => {
   if (openWelcomeLink()) { renderCompletion(); return; }
   const id = checkpointFromLink();
   if (id) {
-    choose(id);
+    choose(id, true, 'link');
     openLinkedRideHint();
   } else {
     if (location.hash === '#postcard') syncPostcardRoute();
@@ -804,7 +809,7 @@ if (stopOverview && overviewTrigger && fullGuide) {
     if (index < 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     stopOverview.close();
-    choose(index + 1);
+    choose(index + 1, true, 'overview');
     $('name').focus({preventScroll:true});
     $('name').scrollIntoView({block:'start'});
   });

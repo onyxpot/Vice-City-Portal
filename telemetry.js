@@ -54,10 +54,10 @@
     }
   }
 
-  function view(id, from) {
+  function view(id, from, source = 'entry') {
     flush();
     send('checkpoint-view', {
-      checkpoint: id, from_checkpoint: from, revisit: seen.has(id), status: stateOf(id)
+      checkpoint: id, from_checkpoint: from, source, revisit: seen.has(id), status: stateOf(id)
     });
     seen.add(id);
   }
@@ -100,6 +100,8 @@
   script.onload = begin;
   window.guideStats = {event: send, view, progress};
   view(selected, 0);
+  const intro = document.querySelector('#welcome[open]');
+  if (intro) send('guide-intro-open', {card:intro.getAttribute('closedby') === 'none' ? 'welcome' : 'rules'});
   visibility();
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', () => { flush(); since = null; });

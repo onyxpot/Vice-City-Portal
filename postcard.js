@@ -30,6 +30,15 @@ const setPostcardVisible = (() => {
   let revision = 0;
   let imageURL;
   let file;
+  let pendingOpen;
+  // This deferred script loads before app.js and telemetry.js on every guide.
+  const guideReady = new Promise(resolve => {
+    document.addEventListener('DOMContentLoaded', resolve, {once:true});
+  });
+
+  function record(name, properties) {
+    guideReady.then(() => window.guideStats?.event(name, properties));
+  }
 
   function loadImage(path) {
     if (!images.has(path)) {
@@ -160,6 +169,10 @@ const setPostcardVisible = (() => {
       share.hidden = false;
       deviceShare.hidden = !(navigator.share && navigator.canShare?.({files:[file]}));
       status.replaceChildren();
+      if (pendingOpen) {
+        record('postcard-open', {format:selected, entry:pendingOpen, native_share:!deviceShare.hidden});
+        pendingOpen = null;
+      }
     } catch {
       if (version === revision) status.textContent = panel.dataset.loadError;
     }
@@ -169,10 +182,19 @@ const setPostcardVisible = (() => {
     choice.checked = choice.value === selected;
     choice.onchange = () => {
       selected = choice.value;
+      record('postcard-format', {format:selected});
       draw();
     };
   }
   pen.addEventListener('input', draw);
+
+  for (const link of [save, networkDownload]) {
+    link.addEventListener('click', event => {
+      if (event.isTrusted && file && link.hasAttribute('href')) {
+        record('postcard-save-attempt', {format:selected, source:link === save ? 'card' : 'share-menu'});
+      }
+    });
+  }
 
   copy.onclick = async () => {
     try {
@@ -197,7 +219,11 @@ const setPostcardVisible = (() => {
       }
     }
   }
-  share.onclick = () => showSocialOptions(socialOptions.hidden);
+  share.onclick = () => {
+    const opening = socialOptions.hidden;
+    showSocialOptions(opening);
+    if (opening) record('postcard-share-menu', {format:selected});
+  };
   socialOptions.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       showSocialOptions(false);
@@ -208,12 +234,14 @@ const setPostcardVisible = (() => {
     button.onclick = () => {
       const key = button.dataset.network;
       const name = button.textContent;
+      record('postcard-network-select', {format:selected, network:key});
       for (const choice of socialOptions.querySelectorAll('[data-network]')) {
         choice.setAttribute('aria-pressed', String(choice === button));
       }
       networkDetails.hidden = false;
       networkHelp.textContent = key === 'tiktok' ? socialOptions.dataset.tiktok
         : socialOptions.dataset.photo.replace('{network}', name);
+      networkDetails.dataset.network = key;
       networkOpen.href = networks[key];
       networkOpen.textContent = socialOptions.dataset.open.replace('{network}', name);
       networkLink.hidden = key !== 'facebook' && key !== 'x';
@@ -225,11 +253,23 @@ const setPostcardVisible = (() => {
       }
     };
   }
+  for (const link of [networkOpen, networkLink]) {
+    link.addEventListener('click', () => {
+      record('postcard-network-out', {
+        format:selected, network:networkDetails.dataset.network,
+        action:link === networkOpen ? 'open-site' : 'share-guide-link'
+      });
+    });
+  }
   deviceShare.onclick = async () => {
     if (!file) return;
+    const format = selected;
+    record('postcard-share-attempt', {format});
     try {
       await navigator.share({files:[file],title:greeting});
+      record('postcard-share-handoff', {format});
     } catch (error) {
+      record(error.name === 'AbortError' ? 'postcard-share-cancel' : 'postcard-share-error', {format});
       if (error.name !== 'AbortError') {
         deviceShare.hidden = true;
         socialOptions.querySelector('[data-network]').focus();
@@ -237,8 +277,10 @@ const setPostcardVisible = (() => {
     }
   };
 
-  return (visible, completedAt) => {
+  return (visible, completedAt, entry) => {
     if (visible === !panel.hidden && (!visible || displayedDate === completedAt)) return;
+    if (visible && panel.hidden) pendingOpen = entry;
+    if (!visible) pendingOpen = null;
     displayedDate = completedAt;
     panel.hidden = !visible;
     if (!visible) showSocialOptions(false);
