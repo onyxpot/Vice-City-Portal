@@ -414,6 +414,7 @@ body:has(#souvenir:not([hidden])) {
 #open-card img {transform:skewX(8deg) rotate(-3deg)}
 #souvenir #copy-guide {flex-basis:100%; width:fit-content; text-align:start}
 #social-options {display:flex; flex:1 0 100%; gap:4px; flex-wrap:wrap}
+#network-label {flex-basis:100%; margin:0 0 -3px; padding-inline:10px; color:var(--text); font-size:.88rem; font-weight:650}
 #social-options[hidden] {display:none}
 #souvenir #social-options a {
   display:inline-grid; place-items:center; width:44px; height:44px; padding:0;
