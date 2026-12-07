@@ -140,3 +140,30 @@
     pointer-events: none;
   }
 }
+
+@font-face {
+  font-family:PostcardBlock;
+  src:url("postcards/ArchivoBlack-Regular.ttf") format("truetype");
+  font-weight:900;
+  font-display:swap;
+}
+/* Shared display lettering for checkpoint and dialog titles. */
+:is(.signature-title, #name, #welcomeTitle, #souvenir-title, #arrival-title,
+    #stopOverviewTitle, #viewTitle, #sourcesTitle, #videoTitle,
+    .step-article .checkpoint-lead h1, .language-entry h1) {
+  font-family:PostcardBlock,system-ui,sans-serif;
+  font-weight:900;line-height:1.18;letter-spacing:-.025em;
+  text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;
+  color:#fff5e8;-webkit-text-stroke:.07em #201720;paint-order:stroke fill;
+  text-shadow:0 .075em #201720, .045em .12em #a35472;
+}
+.detailhead > :first-child {min-width:0}
+:is(#name,#welcomeTitle,#souvenir-title,#arrival-title,#stopOverviewTitle,#viewTitle,#sourcesTitle,#videoTitle,.signature-title,.step-article h1,.language-entry h1):is(:lang(ja),:lang(ko),:lang(zh)) {
+  letter-spacing:normal;-webkit-text-stroke:0;
+}
+@media (forced-colors:active) {
+  :is(.signature-title,#name,#welcomeTitle,#souvenir-title,#arrival-title,
+      #stopOverviewTitle,#viewTitle,#sourcesTitle,#videoTitle,.step-article h1,.language-entry h1) {
+    color:CanvasText;-webkit-text-stroke:0;text-shadow:none;
+  }
+}
