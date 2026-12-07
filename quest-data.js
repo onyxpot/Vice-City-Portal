@@ -28,23 +28,27 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-26-aa5131b7.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/01-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-26-aa5131b7.jpg"
         },
         {
           "label": "Věž zvenku",
-          "url": "https://i0.wp.com/thebasedotaku.com/wp-content/uploads/2026/11/GTA-6-Time-Travel-to-Vice-City-LPL-Substation-and-Portal-easter-egg-walkthrough-2.jpg?resize=1024%2C576&ssl=1",
-          "enLabel": "Tower exterior"
+          "url": "maps/obnovena-galerie/01-02.jpg",
+          "enLabel": "Tower exterior",
+          "source": "https://i0.wp.com/thebasedotaku.com/wp-content/uploads/2026/11/GTA-6-Time-Travel-to-Vice-City-LPL-Substation-and-Portal-easter-egg-walkthrough-2.jpg?resize=1024%2C576&ssl=1"
         },
         {
           "label": "Jistič ve velínu",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-32-0973aa44.jpg",
-          "enLabel": "Control room breaker"
+          "url": "maps/obnovena-galerie/01-03.jpg",
+          "enLabel": "Control room breaker",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-32-0973aa44.jpg"
         },
         {
           "label": "Tlačítko u TV",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-34-230f565a.jpg",
-          "enLabel": "Button by the TV"
+          "url": "maps/obnovena-galerie/01-04.jpg",
+          "enLabel": "Button by the TV",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-34-230f565a.jpg"
         }
       ],
       "en": {
@@ -79,18 +83,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-45-d6a96012.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/02-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-45-d6a96012.jpg"
         },
         {
           "label": "Budova · L",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-51-4fa7f4f6.jpg",
-          "enLabel": "Building · L"
+          "url": "maps/obnovena-galerie/02-02.jpg",
+          "enLabel": "Building · L",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-51-4fa7f4f6.jpg"
         },
         {
           "label": "Tlačítko uvnitř · D",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-53-f280ef92.jpg",
-          "enLabel": "Indoor button · D"
+          "url": "maps/obnovena-galerie/02-03.jpg",
+          "enLabel": "Indoor button · D",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-53-f280ef92.jpg"
         }
       ],
       "en": {
@@ -124,18 +131,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-56-356c5b0d.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/03-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-56-356c5b0d.jpg"
         },
         {
           "label": "Budova · iF",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-60-ed66d8fe.jpg",
-          "enLabel": "Building · iF"
+          "url": "maps/obnovena-galerie/03-02.jpg",
+          "enLabel": "Building · iF",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-60-ed66d8fe.jpg"
         },
         {
           "label": "Tlačítko uvnitř · D",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-62-a4f1046d.jpg",
-          "enLabel": "Indoor button · D"
+          "url": "maps/obnovena-galerie/03-03.jpg",
+          "enLabel": "Indoor button · D",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-62-a4f1046d.jpg"
         }
       ],
       "en": {
@@ -169,13 +179,15 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-65-bffb88ad.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/04-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-65-bffb88ad.jpg"
         },
         {
           "label": "Budova · Ei",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-69-5340b755.jpg",
-          "enLabel": "Building · Ei"
+          "url": "maps/obnovena-galerie/04-02.jpg",
+          "enLabel": "Building · Ei",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-69-5340b755.jpg"
         },
         {
           "label": "Tlačítko uvnitř · •",
@@ -214,18 +226,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-74-43d77640.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/05-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-74-43d77640.jpg"
         },
         {
           "label": "Budova · S",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-78-75741876.jpg",
-          "enLabel": "Building · S"
+          "url": "maps/obnovena-galerie/05-02.jpg",
+          "enLabel": "Building · S",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-78-75741876.jpg"
         },
         {
           "label": "Tlačítko uvnitř · A",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-80-f64bfd12.jpg",
-          "enLabel": "Indoor button · A"
+          "url": "maps/obnovena-galerie/05-03.jpg",
+          "enLabel": "Indoor button · A",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-80-f64bfd12.jpg"
         }
       ],
       "en": {
@@ -259,18 +274,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-83-998ffdb4.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/06-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-83-998ffdb4.jpg"
         },
         {
           "label": "Budova · P",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-87-c8416771.jpg",
-          "enLabel": "Building · P"
+          "url": "maps/obnovena-galerie/06-02.jpg",
+          "enLabel": "Building · P",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-87-c8416771.jpg"
         },
         {
           "label": "Venkovní páka · •",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-89-64f8fd53.jpg",
-          "enLabel": "Outdoor lever · •"
+          "url": "maps/obnovena-galerie/06-03.jpg",
+          "enLabel": "Outdoor lever · •",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-89-64f8fd53.jpg"
         }
       ],
       "en": {
@@ -304,18 +322,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-92-56c61885.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/07-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-92-56c61885.jpg"
         },
         {
           "label": "Budova · A",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-96-0705e8df.jpg",
-          "enLabel": "Building · A"
+          "url": "maps/obnovena-galerie/07-02.jpg",
+          "enLabel": "Building · A",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-96-0705e8df.jpg"
         },
         {
           "label": "Venkovní páka · A",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-98-cd7f1376.jpg",
-          "enLabel": "Outdoor lever · A"
+          "url": "maps/obnovena-galerie/07-03.jpg",
+          "enLabel": "Outdoor lever · A",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-98-cd7f1376.jpg"
         }
       ],
       "en": {
@@ -350,18 +371,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-101-dd54442d.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/08-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-101-dd54442d.jpg"
         },
         {
           "label": "Budova · Ss",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-105-8a7d5af2.jpg",
-          "enLabel": "Building · Ss"
+          "url": "maps/obnovena-galerie/08-02.jpg",
+          "enLabel": "Building · Ss",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-105-8a7d5af2.jpg"
         },
         {
           "label": "Tlačítko uvnitř · A",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-107-d17db709.jpg",
-          "enLabel": "Indoor button · A"
+          "url": "maps/obnovena-galerie/08-03.jpg",
+          "enLabel": "Indoor button · A",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-107-d17db709.jpg"
         }
       ],
       "en": {
@@ -396,18 +420,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-110-38c20b9a.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/09-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-110-38c20b9a.jpg"
         },
         {
           "label": "Budova · iN",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-114-4361f77c.jpg",
-          "enLabel": "Building · iN"
+          "url": "maps/obnovena-galerie/09-02.jpg",
+          "enLabel": "Building · iN",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-114-4361f77c.jpg"
         },
         {
           "label": "Tlačítko uvnitř · A",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-116-be28bd50.jpg",
-          "enLabel": "Indoor button · A"
+          "url": "maps/obnovena-galerie/09-03.jpg",
+          "enLabel": "Indoor button · A",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-116-be28bd50.jpg"
         }
       ],
       "en": {
@@ -441,18 +468,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-119-912ad51f.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/10-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-119-912ad51f.jpg"
         },
         {
           "label": "Budova · G",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-123-d8500196.jpg",
-          "enLabel": "Building · G"
+          "url": "maps/obnovena-galerie/10-02.jpg",
+          "enLabel": "Building · G",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-123-d8500196.jpg"
         },
         {
           "label": "Venkovní páka · •",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-125-1189702f.jpg",
-          "enLabel": "Outdoor lever · •"
+          "url": "maps/obnovena-galerie/10-03.jpg",
+          "enLabel": "Outdoor lever · •",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-125-1189702f.jpg"
         }
       ],
       "en": {
@@ -486,18 +516,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-128-9f72983c.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/11-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-128-9f72983c.jpg"
         },
         {
           "label": "Budova · Me",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-132-787731de.jpg",
-          "enLabel": "Building · Me"
+          "url": "maps/obnovena-galerie/11-02.jpg",
+          "enLabel": "Building · Me",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-132-787731de.jpg"
         },
         {
           "label": "Venkovní páka · W",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-134-4783655f.jpg",
-          "enLabel": "Outdoor lever · W"
+          "url": "maps/obnovena-galerie/11-03.jpg",
+          "enLabel": "Outdoor lever · W",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-134-4783655f.jpg"
         }
       ],
       "en": {
@@ -531,18 +564,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-137-2543450f.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/12-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-137-2543450f.jpg"
         },
         {
           "label": "Budova · B",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-141-b1b3bbfa.jpg",
-          "enLabel": "Building · B"
+          "url": "maps/obnovena-galerie/12-02.jpg",
+          "enLabel": "Building · B",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-141-b1b3bbfa.jpg"
         },
         {
           "label": "Venkovní páka · D",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-143-0e310c39.jpg",
-          "enLabel": "Outdoor lever · D"
+          "url": "maps/obnovena-galerie/12-03.jpg",
+          "enLabel": "Outdoor lever · D",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-143-0e310c39.jpg"
         }
       ],
       "en": {
@@ -577,18 +613,21 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-146-eb0aefe1.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/13-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-146-eb0aefe1.jpg"
         },
         {
           "label": "Budova · Y",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-150-fd01fb9a.jpg",
-          "enLabel": "Building · Y"
+          "url": "maps/obnovena-galerie/13-02.jpg",
+          "enLabel": "Building · Y",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-150-fd01fb9a.jpg"
         },
         {
           "label": "Venkovní páka · W",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-152-0428e7bb.jpg",
-          "enLabel": "Outdoor lever · W"
+          "url": "maps/obnovena-galerie/13-03.jpg",
+          "enLabel": "Outdoor lever · W",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-152-0428e7bb.jpg"
         }
       ],
       "en": {
@@ -624,8 +663,9 @@ const QUEST = {
       "views": [
         {
           "label": "Mapa ve hře",
-          "url": "https://sixcentral.co.uk/media/nov25-guides/portal-158-57df505a.jpg",
-          "enLabel": "In-game map"
+          "url": "maps/obnovena-galerie/14-01.jpg",
+          "enLabel": "In-game map",
+          "source": "https://sixcentral.co.uk/media/nov25-guides/portal-158-57df505a.jpg"
         },
         {
           "label": "Zavřená vrata a páka vlevo",

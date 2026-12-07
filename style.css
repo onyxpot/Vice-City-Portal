@@ -285,15 +285,15 @@ body:has(#stopOverview[open]) {overflow:hidden}
 }
 #souvenir #copy-guide:hover {color: var(--text)}
 
-.card-formats {display:flex; width:fit-content; padding:0; margin:0 0 .85rem; border:0; gap:3px}
+.card-formats {display:flex; flex-wrap:wrap; justify-content:center; min-width:0; max-width:100%; padding:2px; margin:0; gap:2px; background:rgb(17 19 26 / 72%); border:1px solid #554452; border-radius:4px}
 .card-formats legend,.card-formats input {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
 .card-formats span {
   display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
-  padding:0 .7rem; border-radius:5px; cursor:pointer; color:var(--muted);
+  padding:0 .78rem; border-radius:2px; font-size:.88rem; cursor:pointer; color:var(--muted);
 }
 .card-formats span::before {content:''; width:14px; height:9px; border:1.5px solid currentColor; border-radius:2px}
 .card-formats input[value="portrait"] + span::before {width:9px; height:14px}
-.card-formats input:checked + span {background:#302a35; color:#ffb5c8; box-shadow:inset 0 -2px #ef93ad}
+.card-formats input:checked + span {background:#43303f; color:#ffdeed; box-shadow:inset 0 -2px #f27bb1}
 .card-formats input:focus-visible + span {outline:2px solid var(--mint); outline-offset:1px}
 #souvenir canvas[height="1350"] {max-width:min(100%, 27rem, 56svh)}
 .postcard-hint:not([hidden]) {display:flex; align-items:center; gap:14px}
@@ -329,8 +329,8 @@ body:has(#souvenir:not([hidden])) {
 #souvenir:not([hidden]) {
   --glass-tint:28%; --glass-blur:6px;
   display:grid; grid-template-columns:minmax(0, 1fr) minmax(13rem, 19rem);
-  grid-template-areas:"heading heading" "print signature" "print actions" "print editor" "print status";
-  grid-template-rows:auto auto auto auto 1fr; align-items:start;
+  grid-template-areas:"heading heading" "print signature" "print actions" "print status";
+  grid-template-rows:auto auto auto 1fr; align-items:start;
   width:100%; max-width:76rem; margin:0 auto 1.5rem; padding:clamp(16px,3vw,38px);
   gap:1rem clamp(20px,4vw,48px);
   border:1px solid rgb(207 225 238 / 17%); border-radius:16px;
@@ -379,11 +379,22 @@ body:has(#souvenir:not([hidden])) {
 }
 #return-to-guide:hover {color:var(--text); background:#ffffff0b}
 #return-to-guide span {font-size:1.3em; line-height:1; text-decoration:none}
-#souvenir .postcard-editor {grid-area:editor; width:100%; min-width:0}
-.postcard-editor summary {width:fit-content; padding:.7rem 0; min-height:44px; cursor:pointer; color:var(--muted)}
-.postcard-editor[open] summary {color:var(--text)}
-#souvenir .card-formats {margin:.3rem 0 .7rem}
-#souvenir canvas {grid-area:print; justify-self:center; align-self:center}
+#souvenir {position:relative; isolation:isolate}
+@media (prefers-reduced-motion:no-preference) {
+  #souvenir:not([hidden])::before {
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    right:4%; bottom:12%; width:30%; height:28%;
+    background:url("postcards/malibu-floor.svg") center / contain no-repeat;
+  }
+}
+@media (max-width:760px) {
+  #souvenir:not([hidden])::before {top:5px; bottom:auto; width:52%; height:78px}
+}
+.postcard-print {
+  grid-area:print; min-width:0; width:100%; display:flex;
+  flex-direction:column; align-items:center; gap:8px;
+}
+.postcard-print canvas {width:100%; height:auto}
 #souvenir .souvenir-actions {grid-area:actions; column-gap:4px; margin:0}
 #souvenir #save-card, .arrival-actions [value="confirm"] {background:var(--reward-pink); border-color:var(--reward-pink-edge); color:var(--reward-ink); font-weight:700}
 #souvenir #save-card:hover, .arrival-actions [value="confirm"]:hover {background:var(--reward-pink-hover)}
@@ -429,7 +440,7 @@ body:has(#souvenir:not([hidden])) {
 .arrival-actions button {min-height:44px; padding:.45rem .8rem}
 .arrival-actions [value="cancel"] {border-color:transparent; background:transparent; color:var(--muted)}
 @media(max-width:720px) {
-  #souvenir:not([hidden]) {grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "print" "signature" "actions" "editor" "status"; gap:.7rem; grid-template-rows:auto}
+  #souvenir:not([hidden]) {grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "print" "signature" "actions" "status"; gap:.7rem; grid-template-rows:auto}
   #souvenir canvas[height="1350"] {max-width:min(100%, 28rem, 46svh)}
 }
 @media(prefers-reduced-motion:no-preference) {
