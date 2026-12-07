@@ -412,20 +412,16 @@ body:has(#souvenir:not([hidden])) {
 #souvenir #save-card {margin-inline-end:0}
 #souvenir #share-card {margin-inline-start:0}
 #open-card img {transform:skewX(8deg) rotate(-3deg)}
-#social-options {flex:1 0 100%;min-width:0;margin-block:4px;padding-block:6px;border-block:1px solid var(--line)}
-#social-options[hidden], #social-options [hidden] {display:none}
-.social-networks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
-#social-options button, #social-options a {
-  display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;
-  padding:4px 7px;border:0;border-radius:0;background:transparent;color:var(--text);font:inherit;
+#souvenir #copy-guide {flex-basis:100%; width:fit-content; text-align:start}
+#social-options {display:flex; flex:1 0 100%; gap:4px; flex-wrap:wrap}
+#social-options[hidden] {display:none}
+#souvenir #social-options a {
+  display:inline-grid; place-items:center; width:44px; height:44px; padding:0;
+  color:var(--text); background:transparent; border:0;
 }
-#social-options [data-network] {font-weight:650}
-#social-options [aria-pressed="true"] {box-shadow:inset 0 -2px var(--mint);color:var(--mint)}
-#network-details {padding-inline:6px}
-#network-help {margin:8px 0 2px;color:var(--text);font-size:.92rem}
-.network-actions {display:flex;flex-wrap:wrap;gap:0 10px}
-#social-options a, #social-options #native-share {font-size:.91rem;text-decoration:underline;text-underline-offset:.2em;color:var(--mint)}
-#social-options :is(a,button):focus-visible {outline:2px solid var(--reward-pink);outline-offset:-2px}
+#social-options svg {width:22px; height:22px; fill:currentColor}
+#souvenir #social-options a:hover, #souvenir #social-options a:focus-visible {color:var(--reward-pink)}
+#social-options a:focus-visible {outline:2px solid currentColor; outline-offset:-3px}
 #souvenir #share-status {grid-area:status; overflow-wrap:anywhere}
 #arrival-dialog {width:min(27rem,calc(100% - 32px)); padding:clamp(20px,4vw,32px); color:var(--text); background:var(--panel); border:1px solid #594756; border-radius:14px}
 #arrival-dialog::backdrop {background:#0b0c13bc}
