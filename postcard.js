@@ -9,8 +9,21 @@ const setPostcardVisible = (() => {
   const copy = document.getElementById('copy-guide');
   const status = document.getElementById('share-status');
   const greeting = panel.dataset.greeting;
-  const guideURL = new URL(location.pathname, location.origin).href;
+  const guideURL = document.querySelector('link[rel="canonical"]').href;
   const formats = panel.querySelectorAll('input[name="card-format"]');
+  const socialOptions = document.getElementById('social-options');
+  const networkDetails = document.getElementById('network-details');
+  const networkHelp = document.getElementById('network-help');
+  const networkOpen = document.getElementById('network-open');
+  const networkLink = document.getElementById('network-link');
+  const networkDownload = document.getElementById('network-download');
+  const deviceShare = document.getElementById('native-share');
+  const networks = {
+    instagram: 'https://www.instagram.com/',
+    tiktok: 'https://www.tiktok.com/',
+    facebook: 'https://www.facebook.com/',
+    x: 'https://x.com/compose/post'
+  };
   const images = new Map();
   let selected = matchMedia('(max-width: 600px)').matches ? 'portrait' : 'landscape';
   let displayedDate;
@@ -111,6 +124,7 @@ const setPostcardVisible = (() => {
   function clearDownload() {
     save.hidden = share.hidden = true;
     save.removeAttribute('href');
+    networkDownload.removeAttribute('href');
     if (imageURL) URL.revokeObjectURL(imageURL);
     imageURL = file = undefined;
   }
@@ -139,9 +153,12 @@ const setPostcardVisible = (() => {
         canvas.width + 'x' + canvas.height].filter(Boolean).join('-') + '.png';
       imageURL = URL.createObjectURL(result);
       save.href = imageURL;
+      networkDownload.href = imageURL;
+      networkDownload.download = save.download;
       save.hidden = false;
       file = new File([result], save.download, {type:'image/png'});
-      share.hidden = !(navigator.share && navigator.canShare?.({files:[file]}));
+      share.hidden = false;
+      deviceShare.hidden = !(navigator.share && navigator.canShare?.({files:[file]}));
       status.replaceChildren();
     } catch {
       if (version === revision) status.textContent = panel.dataset.loadError;
@@ -170,12 +187,53 @@ const setPostcardVisible = (() => {
       input.focus(); input.select();
     }
   };
-  share.onclick = async () => {
+  function showSocialOptions(open) {
+    socialOptions.hidden = !open;
+    share.setAttribute('aria-expanded', String(open));
+    if (!open) {
+      networkDetails.hidden = true;
+      for (const button of socialOptions.querySelectorAll('[data-network]')) {
+        button.setAttribute('aria-pressed', 'false');
+      }
+    }
+  }
+  share.onclick = () => showSocialOptions(socialOptions.hidden);
+  socialOptions.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      showSocialOptions(false);
+      share.focus();
+    }
+  });
+  for (const button of socialOptions.querySelectorAll('[data-network]')) {
+    button.onclick = () => {
+      const key = button.dataset.network;
+      const name = button.textContent;
+      for (const choice of socialOptions.querySelectorAll('[data-network]')) {
+        choice.setAttribute('aria-pressed', String(choice === button));
+      }
+      networkDetails.hidden = false;
+      networkHelp.textContent = key === 'tiktok' ? socialOptions.dataset.tiktok
+        : socialOptions.dataset.photo.replace('{network}', name);
+      networkOpen.href = networks[key];
+      networkOpen.textContent = socialOptions.dataset.open.replace('{network}', name);
+      networkLink.hidden = key !== 'facebook' && key !== 'x';
+      if (networkLink.hidden) networkLink.removeAttribute('href');
+      else {
+        const intent = new URL(key === 'facebook' ? 'https://www.facebook.com/sharer/sharer.php' : 'https://x.com/intent/post');
+        intent.searchParams.set(key === 'facebook' ? 'u' : 'url', guideURL);
+        networkLink.href = intent.href;
+      }
+    };
+  }
+  deviceShare.onclick = async () => {
     if (!file) return;
     try {
-      await navigator.share({files:[file],title:greeting,text:panel.dataset.message + ' ' + guideURL});
+      await navigator.share({files:[file],title:greeting});
     } catch (error) {
-      if (error.name !== 'AbortError') { share.hidden = true; save.focus(); }
+      if (error.name !== 'AbortError') {
+        deviceShare.hidden = true;
+        socialOptions.querySelector('[data-network]').focus();
+      }
     }
   };
 
@@ -183,6 +241,7 @@ const setPostcardVisible = (() => {
     if (visible === !panel.hidden && (!visible || displayedDate === completedAt)) return;
     displayedDate = completedAt;
     panel.hidden = !visible;
+    if (!visible) showSocialOptions(false);
     status.replaceChildren();
     draw();
   };
