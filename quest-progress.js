@@ -2,9 +2,11 @@
 
 function renderQuestProgress(done, total, countLabel) {
   const meter = document.querySelector('.meter');
+  const fraction = done / total;
+  meter.style.setProperty('--quest-completion', (fraction * 100) + '%');
   meter.querySelector('#pct').textContent = new Intl.NumberFormat(document.documentElement.lang, {
     style: 'percent', maximumFractionDigits: 0
-  }).format(done / total);
+  }).format(fraction);
   const segments = meter.querySelector('#segments');
   segments.setAttribute('aria-valuenow', done);
   segments.setAttribute('aria-valuetext', countLabel);
