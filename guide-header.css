@@ -152,7 +152,8 @@
     #stopOverviewTitle, #viewTitle, #sourcesTitle, #videoTitle,
     .step-article .checkpoint-lead h1, .language-entry h1) {
   font-family:PostcardBlock,system-ui,sans-serif;
-  font-weight:900;line-height:1.18;letter-spacing:-.025em;
+  font-weight:900;line-height:1.22;letter-spacing:-.025em;
+  scale:1 1.05;transform-origin:center;
   text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;
   color:#fff5e8;-webkit-text-stroke:.07em #201720;paint-order:stroke fill;
   text-shadow:0 .075em #201720, .045em .12em #a35472;
