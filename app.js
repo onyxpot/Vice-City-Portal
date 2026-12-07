@@ -265,7 +265,7 @@ function render() {
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
   complete.textContent = status === 'done' ? (selected === done ? t('undo',{n:selected}) : t('rewind',{n:selected})) : status === 'pending' ? t('return',{n:currentId()}) : selected === total ? t('finish') : t('continue');
-  $('postcard-hint').hidden = !(selected === total - 1 && status === 'active');
+  $('postcard-hint').hidden = !(status === 'active' && selected >= total - 1);
   const offer = $('open-card');
   offer.hidden = !(done === total && selected === total);
   if (offer.hidden) offer.setAttribute('aria-expanded', 'false');

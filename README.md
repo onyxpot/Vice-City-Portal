@@ -28,6 +28,8 @@ The share image pairs the [Vice City wordmark](https://commons.wikimedia.org/wik
 
 Crimson Palms street access: the pink line traces the street-side curved driveway on the GTADB day tile, not surveyed door or elevator coordinates. The lobby layout is visible in [Hritwik Raj’s in-game walkthrough](https://thebasedotaku.com/guides/gta-6-sniper-meme-easter-egg-guide/). The [DPJ approach and elevator sequence, 3:21–3:41](https://heisthomie.com/gems/tp-internal-affairs-ff-sr-unique-sniper-rifle-a-00fe68) supplies the glass entrance photo at 3:25 and shows the ROOF selection.
 
+The completion postcard’s Malibu stamp is a cropped print of the original bar photograph on page 12 of the [Vice City manual, printed page 12](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/manuals/en_us/GTATrilogy_GTAVC_PS2_Manual_M01.pdf#page=8). The optional signature is rendered on the player’s device using [Caveat (SIL OFL)](postcards/Caveat-OFL.txt).
+
 ## Private usage statistics
 
 The live guide and all standalone checkpoint pages use the owner's [private Umami dashboard](https://cloud.umami.is/). Open Vice City Portal and choose a date range. Visitors estimates distinct visitors. Visits counts visits. Referrers shows the referring origin when the browser supplies one.
