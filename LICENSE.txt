@@ -3,5 +3,11 @@
 This notice applies to JSpace’s original source code and original guide
 content in Vice City Portal.
 
+When using this project's original code or guide content as the basis for
+another site with permission, retain this attribution in the source and credits:
+
+    Based on Vice City Portal by JSpace (onyxpot)
+    https://github.com/onyxpot/Vice-City-Portal
+
 Third-party materials remain subject to their own terms. See README.md
 and the guide’s Sources section for credits and applicable licenses.
