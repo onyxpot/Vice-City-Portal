@@ -194,9 +194,26 @@ body:has(#stopOverview[open]) {overflow:hidden}
 #souvenir canvas[height="1350"] {max-width:min(100%, 27rem, 56svh)}
 .postcard-hint:not([hidden]) {display:flex; align-items:center; gap:14px}
 .postcard-hint img {flex:none; width:4.5rem; height:auto; transform:rotate(-2deg)}
+@font-face {
+  font-family:PostcardBlock;
+  src:url("postcards/ArchivoBlack-Regular.ttf") format("truetype");
+  font-weight:900;
+  font-display:swap;
+}
 .postcard-signature {
   grid-area:signature; display:grid; min-width:0; gap:.5rem;
   color:var(--text); font-size:clamp(1.2rem,2vw,1.45rem); font-weight:700; line-height:1.2;
+}
+.signature-title {
+  width:fit-content; max-width:100%;
+  font:900 clamp(1.3rem, 1.8vw, 1.6rem)/1.22 PostcardBlock, system-ui, sans-serif;
+  letter-spacing:-.025em; text-transform:uppercase; text-wrap:balance;
+  color:#fff5e8; -webkit-text-stroke:1.75px #201720; paint-order:stroke fill;
+  text-shadow:0 2px #201720, 1px 3px #a35472;
+}
+.signature-title:is(:lang(ja), :lang(ko), :lang(zh)) {letter-spacing:normal; -webkit-text-stroke:0}
+@media (forced-colors:active) {
+  .signature-title {color:CanvasText; -webkit-text-stroke:0; text-shadow:none}
 }
 .postcard-signature input {
   width:100%; min-width:0; height:3.25rem; padding:.45rem .8rem;
@@ -219,7 +236,21 @@ body:has(#stopOverview[open]) {overflow:hidden}
   grid-template-areas:"heading heading" "print signature" "print actions" "print editor" "print status";
   grid-template-rows:auto auto auto auto 1fr; align-items:start;
   width:100%; max-width:76rem; margin:0 auto 1.5rem; padding:clamp(16px,3vw,38px);
-  gap:1rem clamp(20px,4vw,48px); border:1px solid var(--line); border-radius:14px; background:var(--panel);
+  gap:1rem clamp(20px,4vw,48px);
+  border:1px solid rgb(207 225 238 / 17%); border-radius:16px;
+  border-top-color:rgb(233 243 250 / 28%);
+  background:
+    linear-gradient(135deg, rgb(221 239 255 / 5%), transparent 34%, transparent 76%, rgb(250 210 222 / 3%)),
+    rgb(14 18 27 / 32%);
+  -webkit-backdrop-filter:blur(9px) saturate(115%);
+  backdrop-filter:blur(9px) saturate(115%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 5%), 0 10px 32px rgb(3 5 10 / 16%);
+}
+@media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+  #souvenir:not([hidden]) {
+    background:var(--panel); border-color:var(--line); box-shadow:none;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
 }
 .postcard-heading {grid-area:heading; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 18px; background:none; border:0}
 .postcard-heading h2 {margin:0; color:var(--text); font-size:clamp(1.3rem,2.4vw,2rem); letter-spacing:-.03em}
