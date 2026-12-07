@@ -23,9 +23,7 @@
 .gallery h3{margin:0 0 5px;font-size:.86rem}
 #pictures{display:grid;grid-template-columns:1fr;gap:6px}
 .shot{position:relative}
-.shot img{height:clamp(76px,12vh,130px);width:100%;object-fit:contain}
 .shot b{padding:3px 6px;font-size:.78rem}
-#pictures:has(.shot:nth-child(3)) .shot img{height:clamp(53px,7vh,83px)}
 .brief{padding:12px 16px}
 #action{margin:6px 0;line-height:1.4}
 .checkline,.landnotes{font-size:.87rem;color:var(--muted)}
@@ -58,15 +56,12 @@
  .gallery{border-left:0;border-top:1px solid var(--line);padding:6px 9px}
  .gallery h3{display:none}
  #pictures{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- #pictures:has(.shot:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
- .shot img,#pictures:has(.shot:nth-child(3)) .shot img{height:clamp(55px,9dvh,95px)}
  .brief{padding:9px 11px}#action{font-size:.96rem}
  #complete{padding:9px 11px}.actions{gap:9px}
  #locator{width:57px}.credit{padding:3px 8px}
 }
 @media(min-width:901px) and (max-height:750px){
  .mast{height:36px}.summary{padding-block:6px}.detailhead{padding-top:8px}
- .shot img{height:10vh}#pictures:has(.shot:nth-child(3)) .shot img{height:6vh}
  #map{height:clamp(195px,31vh,232px)}.brief{padding-top:9px}
 }
 .preferences{display:flex;align-items:center;gap:8px}
@@ -77,7 +72,6 @@
  .summary{padding-block:6px}
  .mast{height:38px}
  #map{height:clamp(210px,30vh,245px)}
- .shot img{height:10vh}
 }
 .guide-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
 .byline{font-size:.84rem;color:#92949f;white-space:nowrap}

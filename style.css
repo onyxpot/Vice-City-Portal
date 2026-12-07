@@ -1,4 +1,4 @@
-@import url("guide-base.css?v=1");
+@import url("guide-base.css?v=2");
 
 .landnotes > summary::marker { color: #d3a6b6; }
 .landnotes > summary::-webkit-details-marker { color: #d3a6b6; }
@@ -174,7 +174,7 @@
     gap:6px; background:var(--ink);
   }
   .visuals .shot {
-    grid-template-areas:"photo"; grid-template-rows:minmax(0,1fr);
+    grid-template-areas:"photo" "caption";
     clip-path:polygon(0 var(--tl,0px),100% var(--tr,0px),
                       100% calc(100% - var(--br,0px)),0 calc(100% - var(--bl,0px)));
   }
@@ -183,23 +183,21 @@
   .visuals .shot:nth-child(even) {--tr:var(--slant)}
   .visuals .shot:nth-child(even):not(:last-child) {--br:var(--slant)}
   .visuals .shot:nth-child(odd):not(:first-child) {--tl:var(--slant)}
-  .visuals .shot-frame, .visuals .badPhoto, .visuals .shot b {grid-area:photo}
+  .visuals .shot-frame, .visuals .badPhoto {grid-area:photo}
   .visuals .shot-frame {min-height:clamp(108px,13vw,194px)}
   .visuals #pictures:has(> :nth-child(3)) .shot-frame {min-height:clamp(94px,10vw,148px)}
   .visuals #pictures .shot img {
-    padding-inline-start:var(--cut);object-fit:contain;object-position:center;
+    object-fit:cover;
   }
   .visuals .shot b {
-    position:relative;align-self:end;color:#fff9f3;
-    padding:1.15rem 10px calc(.35rem + var(--bl,0px)) calc(5px + var(--cut));
-    background:linear-gradient(transparent, rgb(9 9 15 / 90%) 1.15rem);
+    grid-area:caption;color:#fff9f3;
+    padding:.3rem 10px calc(.3rem + max(var(--bl,0px),var(--br,0px))) calc(5px + var(--cut));
   }
   .visuals #map .zoom {margin-inline-end:var(--cut)}
 }
 @media (max-width:680px) {
   .detail > .visuals {grid-template-columns:1fr;grid-template-areas:"map" "photos" "credit";padding:4px 4px 0}
-  .visuals #pictures {grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));height:auto}
-  .visuals #pictures {--slant:clamp(9px,3vw,16px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .visuals #pictures {--slant:clamp(9px,3vw,16px);grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;height:auto;align-items:stretch}
   .visuals .shot:nth-child(odd):not(:last-child) {
     clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
   }
