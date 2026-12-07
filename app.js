@@ -249,7 +249,7 @@ if (rideHint) {
 function render() {
   const p = point();
   const status = stateOf(selected);
-  document.dispatchEvent(new CustomEvent('guide:active-step', {detail:status === 'active' ? selected : 0}));
+  document.dispatchEvent(new CustomEvent('guide:step-view', {detail:selected}));
   const copy = GUIDE_LOCALE.points[selected - 1];
   renderQuestProgress(done, total, t('count', {n:done, total}));
   [...$('list').children].forEach((b, i) => {

@@ -53,7 +53,6 @@
   if (byline) byline.before(invitation);
   else articleHeader.append(invitation);
 
-  const challengingSteps = new Set([6, 13, 14]);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let lastStep;
   let observer;
@@ -63,18 +62,40 @@
     lastStep = step;
     observer?.disconnect();
     invitation.classList.remove('acknowledge');
-    if (!challengingSteps.has(step) || reducedMotion.matches) return;
+    if (reducedMotion.matches) return;
     observer = new IntersectionObserver(entries => {
       if (step !== lastStep || !entries.some(entry => entry.intersectionRatio >= .75)) return;
       observer.disconnect();
-      if (!reducedMotion.matches) invitation.classList.add('acknowledge');
+      invitation.classList.add('acknowledge');
     }, {threshold:.75});
     observer.observe(invitation);
   }
 
   if (byline) {
-    document.addEventListener('guide:active-step', event => enterStep(event.detail));
-    enterStep(stateOf(selected) === 'active' ? selected : 0);
+    const summary = byline.closest('.summary');
+    const meta = byline.closest('.guide-meta');
+    const reward = document.getElementById('souvenir');
+    const rewardLabel = document.createElement('span');
+    rewardLabel.className = 'reward-support-label';
+    rewardLabel.textContent = document.documentElement.lang === 'cs' ? 'Podpořit' : fullLabel;
+    const guideLabel = document.createElement('span');
+    guideLabel.className = 'guide-support-label';
+    guideLabel.textContent = shortLabel;
+    invitation.replaceChildren(heart, guideLabel, rewardLabel);
+    invitation.removeAttribute('aria-label');
+    // Keep the existing navigation row in view when the logo scrolls out.
+    function measureHeader() {
+      const header = summary.getBoundingClientRect();
+      const offset = meta.getBoundingClientRect().top - header.top;
+      summary.style.setProperty('--pin-offset', -offset + 'px');
+      reward.style.scrollMarginTop = (header.height - offset + 8) + 'px';
+    }
+    const size = new ResizeObserver(measureHeader);
+    size.observe(summary);
+    size.observe(meta);
+    measureHeader();
+    document.addEventListener('guide:step-view', event => enterStep(event.detail));
+    enterStep(selected);
   } else {
     enterStep(Number(document.documentElement.dataset.step));
   }

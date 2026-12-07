@@ -1,4 +1,4 @@
-@import url("guide-base.css?v=2");
+@import url("guide-base.css?v=3");
 
 .landnotes > summary::marker { color: #d3a6b6; }
 .landnotes > summary::-webkit-details-marker { color: #d3a6b6; }
@@ -316,6 +316,29 @@ body:has(#souvenir:not([hidden])) {
     linear-gradient(to right, rgb(14 18 26 / 20%) 0%, rgb(14 18 26 / 39%) 48%, rgb(14 18 26 / 30%) 100%),
     url("coastal-dusk.webp");
   background-position:center; background-size:cover; background-repeat:no-repeat;
+}
+/* Keep support in its original place between the rules and the author credit. */
+.shell:has(#souvenir:not([hidden])) > .summary {
+  position:sticky; top:var(--pin-offset, 0px); z-index:4;
+  background:linear-gradient(to bottom, transparent, #121620f5 85%);
+}
+body:has(#souvenir:not([hidden])) .guide-meta .support-invitation {
+  color:#ffd0e1; font-weight:700; min-height:44px;
+}
+body:has(#souvenir:not([hidden])) .guide-meta .support-heart {color:var(--reward-pink)}
+body:has(#souvenir:not([hidden])) .reward-support-label {display:inline}
+body:has(#souvenir:not([hidden])) .guide-support-label {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  body:has(#souvenir:not([hidden])) .guide-meta .support-heart {
+    transform-origin:50% 20%; animation:reward-heart-ring 4.8s ease-in-out infinite;
+  }
+  @keyframes reward-heart-ring {
+    0%, 18%, 100% {transform:rotate(0)}
+    4% {transform:rotate(-14deg)}
+    8% {transform:rotate(10deg)}
+    12% {transform:rotate(-6deg)}
+    15% {transform:rotate(3deg)}
+  }
 }
 #souvenir:not([hidden]) {
   --glass-tint:28%; --glass-blur:6px;

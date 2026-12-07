@@ -195,13 +195,17 @@ footer .support-link{width:fit-content;color:var(--mint);text-underline-offset:.
 @media (max-width:680px) {
   .support-invitation {font-size:.77rem}
 }
+.reward-support-label {display:none}
 @media (prefers-reduced-motion:no-preference) {
-  .support-invitation.acknowledge .support-heart {animation:support-heartbeat 1.35s cubic-bezier(.4,0,.2,1) 1}
-  @keyframes support-heartbeat {
-    0%,100% {transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
-    27% {transform:scale(1.3);color:#ffc0d0;filter:drop-shadow(0 0 3px #ff87aa99)}
-    49% {transform:scale(1.02);filter:drop-shadow(0 0 1px #ff87aa33)}
-    68% {transform:scale(1.16);filter:drop-shadow(0 0 2px #ff87aa77)}
+  .support-invitation.acknowledge .support-heart {
+    transform-origin:50% 20%; animation:support-ring .85s ease-in-out;
+  }
+  @keyframes support-ring {
+    0%, 100% {transform:rotate(0)}
+    20% {transform:rotate(-15deg)}
+    43% {transform:rotate(11deg)}
+    66% {transform:rotate(-6deg)}
+    84% {transform:rotate(3deg)}
   }
 }
 
