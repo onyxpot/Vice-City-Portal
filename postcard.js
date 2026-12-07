@@ -20,7 +20,7 @@ const setPostcardVisible = (() => {
 
   function artwork(format) {
     if (!images.has(format)) {
-      const loaded = fetch('postcards/malibu-' + format + '.png?v=2').then(async response => {
+      const loaded = fetch('postcards/malibu-' + format + '.png?v=3').then(async response => {
         if (!response.ok) throw new Error('Missing postcard');
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
@@ -56,7 +56,7 @@ const setPostcardVisible = (() => {
     try {
       const [{image, blob}] = await Promise.all([
         artwork(selected),
-        name && document.fonts.load('500 40px CardPen').catch(() => undefined)
+        name && document.fonts.load('400 40px CardPen', name).catch(() => undefined)
       ]);
       if (version !== revision) return;
       const w = image.naturalWidth, h = image.naturalHeight;
@@ -67,9 +67,11 @@ const setPostcardVisible = (() => {
       let result = blob;
       if (name) {
         const size = Math.min(w * .052, h * .038);
-        ctx.font = '500 ' + size + 'px CardPen, cursive';
+        ctx.font = '400 ' + size + 'px CardPen, cursive';
         const scale = Math.min(1, w * .47 / ctx.measureText(name).width);
-        ctx.font = '500 ' + (size * scale) + 'px CardPen, cursive';
+        ctx.font = '400 ' + (size * scale) + 'px CardPen, cursive';
+        ctx.direction = getComputedStyle(pen).direction;
+        ctx.textAlign = 'left';
         ctx.fillStyle = '#59454b';
         ctx.fillText(name, w * .052, h * .975);
         result = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));

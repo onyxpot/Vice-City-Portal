@@ -206,8 +206,11 @@ body:has(#stopOverview[open]) {overflow:hidden}
 .postcard-hint img {flex:none; width:4.5rem; height:auto; transform:rotate(-2deg)}
 .postcard-signature {display:grid; gap:4px; max-width:22rem; margin-top:.85rem; color:var(--muted); font-size:.88rem}
 .postcard-signature input {width:100%; min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#15161c; color:var(--text); font:inherit}
-@font-face {font-family:CardPen; src:url("postcards/Caveat.ttf") format("truetype"); font-style:normal; font-weight:400 700; font-display:swap}
+@font-face {font-family:CardPen; src:url("postcards/Yellowtail-Regular.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap}
+@font-face {font-family:CardPen; src:url("postcards/Caveat.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap; unicode-range:U+0400-052F}
 
 #open-card:not([hidden]) {display:inline-flex; align-items:center; gap:10px}
 #open-card img {width:2.5rem; height:auto; transform:rotate(-2deg)}
 #open-card[aria-expanded="true"] img {display:none}
+
+.postcard-signature input:not(:placeholder-shown) {font:400 1.35rem/1.2 CardPen, cursive}
