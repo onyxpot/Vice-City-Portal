@@ -384,11 +384,15 @@ body:has(#souvenir:not([hidden])) {
 .postcard-editor[open] summary {color:var(--text)}
 #souvenir .card-formats {margin:.3rem 0 .7rem}
 #souvenir canvas {grid-area:print; justify-self:center; align-self:center}
-#souvenir .souvenir-actions {grid-area:actions; margin:0}
+#souvenir .souvenir-actions {grid-area:actions; column-gap:4px; margin:0}
 #souvenir #save-card, .arrival-actions [value="confirm"] {background:var(--reward-pink); border-color:var(--reward-pink-edge); color:var(--reward-ink); font-weight:700}
 #souvenir #save-card:hover, .arrival-actions [value="confirm"]:hover {background:var(--reward-pink-hover)}
-#souvenir #share-card {background:var(--mint); color:#142922; border-color:var(--mint); font-weight:650}
-#souvenir #share-card:hover {background:#9ee1cd}
+#souvenir #share-card {
+  background:var(--mint) padding-box; color:#142922; border:solid transparent;
+  border-width:4px 0; min-height:44px; padding:4px 10px;
+  font-size:.84rem; font-weight:650;
+}
+#souvenir #share-card:hover {background-color:#9ee1cd}
 /* The same forward cut as the progress cells. Labels keep their natural angle. */
 :is(#open-card, #souvenir #save-card, #souvenir #share-card, .arrival-actions [value="confirm"]) {
   border-radius:1px; transform:skewX(-8deg); margin-inline:3px;
@@ -396,6 +400,8 @@ body:has(#souvenir:not([hidden])) {
 :is(#open-card, #save-card, #share-card, .arrival-actions [value="confirm"]) > span {
   display:inline-block; transform:skewX(8deg);
 }
+#souvenir #save-card {margin-inline-end:0}
+#souvenir #share-card {margin-inline-start:0}
 #open-card img {transform:skewX(8deg) rotate(-3deg)}
 #souvenir #share-status {grid-area:status; overflow-wrap:anywhere}
 #arrival-dialog {width:min(27rem,calc(100% - 32px)); padding:clamp(20px,4vw,32px); color:var(--text); background:var(--panel); border:1px solid #594756; border-radius:14px}
