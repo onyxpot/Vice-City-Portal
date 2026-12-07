@@ -709,9 +709,11 @@ welcome.addEventListener('click', event => {
   $('map').scrollIntoView({block:'center'});
 });
 function openWelcomeLink() {
-  if (location.hash !== '#welcome') return false;
+  const rules = location.hash === '#rules';
+  if (!rules && location.hash !== '#welcome') return false;
   history.replaceState(null, '', location.pathname + location.search + '#checkpoint-' + selected);
-  showWelcome();
+  showWelcome(rules);
+  if (rules) return true;
   try { localStorage.setItem(welcomeKey, 'seen'); } catch { /* Storage is optional. */ }
   return true;
 }
