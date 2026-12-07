@@ -21,7 +21,7 @@ const setPostcardVisible = (() => {
   function loadImage(path) {
     if (!images.has(path)) {
       const image = new Image();
-      image.src = 'postcards/' + path + '?v=5';
+      image.src = 'postcards/' + path + '?v=6';
       images.set(path, image.decode().then(() => image).catch(error => {
         images.delete(path);
         throw error;
