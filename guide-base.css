@@ -483,8 +483,6 @@ footer.language-links noscript a {margin-inline-end:12px}
 #rideHint {margin:.5rem 0 0;padding-left:.8rem;border-left:2px solid #52505a}
 #rideHint summary {min-height:32px;align-content:center;color:#ddd5dc}
 #rideHint p {max-width:48ch;margin:.35rem 0}
-.ride-options {display:flex;flex-wrap:wrap;gap:.25rem .75rem}
-.ride-options button {min-height:44px;background:transparent;border:0;text-decoration:underline;text-underline-offset:.25em;padding:0 .2rem;color:inherit;font:inherit}
 #rideAddress strong,#rideAddress span {display:block}
 #rideAddress strong {color:#b4e5d7}
 

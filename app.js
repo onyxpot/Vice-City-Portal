@@ -211,34 +211,23 @@ function renderRideMap(wide) {
 
 const rideHint = $('rideHint');
 if (rideHint) {
-  const closeRide = () => {
-    rideHint.open = false;
-    $('rideAddress').hidden = true;
-    $('rideChoice').hidden = false;
-  };
-  rideHint.addEventListener('toggle', () => { if (!rideHint.open) closeRide(); });
-  document.querySelector('.landnotes').addEventListener('toggle', event => {
-    if (!event.currentTarget.open) closeRide();
+  rideHint.addEventListener('toggle', () => {
+    if (!rideHint.open) return;
+    renderRideMap(false);
+    if (GUIDE_LOCALE.points[selected - 1].ride === 'isle' && !$('rideWalk').hasChildNodes()) {
+      $('rideWalk').append($('crimsonWalk').content.cloneNode(true));
+    }
   });
-  $('rideExplore').onclick = () => {
-    closeRide();
-    rideHint.querySelector('summary').focus();
-  };
+  document.querySelector('.landnotes').addEventListener('toggle', event => {
+    if (!event.currentTarget.open) rideHint.open = false;
+  });
   $('rideDetail').onclick = () => renderRideMap(false);
   $('rideArea').onclick = () => renderRideMap(true);
   $('rideMapCredit').onclick = () => {
     $('dialog').showModal();
     $('tileCredit').focus();
   };
-  $('rideReveal').onclick = () => {
-    renderRideMap(false);
-    if (GUIDE_LOCALE.points[selected - 1].ride === 'isle' && !$('rideWalk').hasChildNodes()) {
-      $('rideWalk').append($('crimsonWalk').content.cloneNode(true));
-    }
-    $('rideChoice').hidden = true;
-    $('rideAddress').hidden = false;
-    $('rideAddress').focus({preventScroll:true});
-  };
+
 }
 function render() {
   const p = point();
@@ -267,8 +256,6 @@ function render() {
     $('ridePlace').textContent = place;
     $('rideDirections').textContent = directions;
     rideHint.open = false;
-    $('rideChoice').hidden = false;
-    $('rideAddress').hidden = true;
     rideHint.dataset.step = p.id;
   }
   renderGuidance(p, copy);
@@ -498,6 +485,32 @@ $('locator').onclick = () => switchMode('route');
 let galleryPoint = 0;
 let galleryLanguage;
 let shotIndex = 0;
+// A guide map and an entrance photo can replace only those two types of view.
+function backupShot(p, index) {
+  if (index === 0) return {src:p.photo, caption:{label:$('viewer').dataset.mapLabel}};
+  if (index === 1 && p.id < total) {
+    const caption = p.id === 1 ? {label:$('viewer').dataset.towerEntrance} : photoCaption(p.views[index]);
+    return {src:'maps/entrances/' + pad(p.id) + '.webp', caption};
+  }
+  return null;
+}
+function loadShot(img, p, index, onBackup, onVideo) {
+  const view = p.views[index];
+  const backup = backupShot(p, index);
+  img.onerror = () => {
+    if (backup && img.getAttribute('src') !== backup.src) {
+      img.onerror = onVideo;
+      onBackup(backup.caption);
+      img.src = backup.src;
+    } else {
+      onVideo();
+    }
+  };
+  img.src = view.url;
+}
+function galleryVideo(p, index, trigger) {
+  openVideo(index === 0 ? 0 : index === 1 ? p.clip.arrival : p.clip.action, trigger);
+}
 function renderGallery(p) {
   if (galleryPoint === p.id && galleryLanguage === language) return;
   galleryLanguage = language;
@@ -512,15 +525,17 @@ function renderGallery(p) {
     frame.className = 'ink-frame shot-frame';
     const img = document.createElement('img');
     img.className = 'ink-image';
-    img.loading = 'lazy'; img.alt = ''; img.src = view.url;
-    img.onerror = () => {
-      const error = document.createElement('span');
-      error.className = 'badPhoto';
-      error.textContent = t('photoError');
-      frame.replaceWith(error);
-    };
+    img.loading = 'lazy';
+    img.alt = '';
     const label = document.createElement('b');
     writePhotoCaption(label, photoCaption(view));
+    loadShot(img, p, i+1, caption => writePhotoCaption(label, caption), () => {
+      const offer = document.createElement('span');
+      offer.className = 'badPhoto';
+      offer.textContent = $('video').querySelector('span').textContent;
+      frame.replaceWith(offer);
+      card.onclick = () => galleryVideo(p, i+1, card);
+    });
     frame.append(img);
     card.append(frame,label);
     card.onclick = () => { showShot(i+1); $('viewer').showModal(); };
@@ -535,9 +550,33 @@ function showShot(i) {
   const view = p.views[i];
   const caption = photoCaption(view);
   writePhotoCaption($('viewTitle'), caption, p.name + ' — ');
+  const frame = $('viewer').querySelector('.viewer-frame');
+  const offer = $('viewClip');
+  const mapCredit = $('viewMapCredit');
+  frame.hidden = false;
+  delete frame.dataset.mapPin;
+  offer.hidden = mapCredit.hidden = true;
+  const img = $('largeShot').cloneNode(false);
+  img.removeAttribute('src');
+  $('largeShot').replaceWith(img);
   const markName = caption.mark === '•' ? GUIDE_LOCALE.messages.dotMark : caption.mark;
-  $('largeShot').alt = [p.name, caption.label, markName].filter(Boolean).join(', ');
-  $('largeShot').src = view.url;
+  img.alt = [p.name, caption.label, markName].filter(Boolean).join(', ');
+  loadShot(img, p, i, replacement => {
+    if (!img.isConnected) return;
+    writePhotoCaption($('viewTitle'), replacement, p.name + ' — ');
+    img.alt = $('viewTitle').textContent;
+    if (i === 0) {
+      frame.dataset.mapPin = pad(p.id);
+      mapCredit.hidden = false;
+    }
+  }, () => {
+    if (!img.isConnected) return;
+    writePhotoCaption($('viewTitle'), caption, p.name + ' — ');
+    frame.hidden = true;
+    mapCredit.hidden = true;
+    offer.hidden = false;
+    offer.onclick = () => galleryVideo(p, i, offer);
+  });
   $('backShot').disabled = i === 0;
   $('nextShot').disabled = i === p.views.length-1;
 }

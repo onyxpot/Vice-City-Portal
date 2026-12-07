@@ -58,3 +58,19 @@ button.hint-shot { border: 0; border-radius: 0; background: transparent; overflo
 .checkpoint-scene .ink-image { display: block; width: 100%; height: auto; }
 .checkpoint-scene figcaption { margin-top: .25rem; }
 .checkpoint-scene figcaption small { font-size: inherit; }
+
+.viewer-frame[data-map-pin]::after {
+  content: attr(data-map-pin);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: .35em .45em;
+  border: 2px solid #ffe6ed;
+  border-radius: 50%;
+  background: #90304e;
+  color: #fff;
+  font: bold 1em ui-monospace, monospace;
+  pointer-events: none;
+}
+#viewClip {margin: .8rem 0; min-height: 44px}

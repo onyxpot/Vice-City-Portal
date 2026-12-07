@@ -6,10 +6,13 @@ const clipControls = videoDialog.querySelector('.clip-controls');
 let clipPlayer;
 let detachControls;
 
-function openVideo() {
+let videoTrigger;
+
+function openVideo(startAt = 0, trigger = $('video')) {
+  videoTrigger = trigger;
   const {id, name, clip} = point();
   $('videoTitle').textContent = pad(id) + ' · ' + name;
-  $('videoExternal').href = 'https://www.youtube.com/watch?v=RQKhlKn6AEQ&t=' + Math.floor(clip.sourceStart) + 's';
+  $('videoExternal').href = 'https://www.youtube.com/watch?v=RQKhlKn6AEQ&t=' + Math.floor(clip.sourceStart + startAt) + 's';
   $('videoError').hidden = true;
   const actionButton = clipControls.querySelector('[data-phase="action"]');
   actionButton.textContent = id === total ? actionButton.dataset.portalLabel : actionButton.dataset.controlLabel;
@@ -27,6 +30,7 @@ function openVideo() {
   });
   clipPlayer = media;
   detachControls = attachClipControls(media, clipControls, [0, clip.arrival, clip.action], id, videoDialog);
+  if (startAt > 0) media.addEventListener('loadedmetadata', () => { media.currentTime = startAt; }, {once:true});
   media.src = clip.src;
   videoScreen.replaceChildren(media);
   videoDialog.showModal();
@@ -34,7 +38,7 @@ function openVideo() {
   media.play().catch(() => { /* The native play control stays available if autoplay is blocked. */ });
 }
 
-$('video').onclick = openVideo;
+$('video').onclick = () => openVideo();
 $('videoClose').onclick = () => videoDialog.close();
 videoDialog.addEventListener('close', () => {
   if (videoDialog.open || !clipPlayer) return;
@@ -45,5 +49,6 @@ videoDialog.addEventListener('close', () => {
   media.removeAttribute('src');
   media.load();
   videoScreen.replaceChildren();
-  $('video').focus({preventScroll: true});
+  (videoTrigger?.isConnected ? videoTrigger : $('video')).focus({preventScroll:true});
+  videoTrigger = null;
 });

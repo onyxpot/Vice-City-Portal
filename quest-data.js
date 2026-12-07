@@ -281,7 +281,7 @@ const QUEST = {
         "src": "clips/06.mp4",
         "duration": 32,
         "sourceStart": 278,
-        "arrival": 10.5,
+        "arrival": 13,
         "action": 22
       }
     },
