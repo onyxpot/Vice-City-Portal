@@ -1,4 +1,8 @@
-# GTA VI – Vice City Portal Quest Guide
+# Vice City Portal — GTA 6 interactive map and quest guide
+
+[Open the Vice City Portal map](https://onyxpot.github.io/Vice-City-Portal/) to follow the route from Badger Tower through all 12 LPL substations to Reactor 2. Each checkpoint shows where to go and which switch to use. This is the GitHub repository for the guide.
+
+[Badger Tower – Start the quest](https://onyxpot.github.io/Vice-City-Portal/en/checkpoints/badger-tower/) · [Zenith – First substation](https://onyxpot.github.io/Vice-City-Portal/en/checkpoints/zenith/) · [Reactor 2 – Open the portal](https://onyxpot.github.io/Vice-City-Portal/en/checkpoints/reactor-2/)
 
 **Application concept and guide design by JSpace** ([GitHub: onyxpot](https://github.com/onyxpot)).
 
