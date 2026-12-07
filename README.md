@@ -34,7 +34,7 @@ The completion postcard’s Malibu stamp is a cropped print of the original bar 
 
 ## Release fingerprints
 
-JSpace (onyxpot) publishes SHA-256 fingerprints of the site files in [SHA256SUMS](SHA256SUMS). To compare an exact copy, use the manifest from the corresponding commit in this repository and run `shasum -a 256 -c SHA256SUMS` from the site root. The rights and credits for third-party materials are listed above.
+JSpace (onyxpot) publishes SHA-256 fingerprints of the site files in [SHA256SUMS](SHA256SUMS). To compare an exact copy, use the manifest from the corresponding commit in this repository and run `shasum -a 256 -c SHA256SUMS` from the site root. When a reader copies walkthrough text, its plain-text and HTML versions include the source page and JSpace credit. The rights and credits for third-party materials are listed above.
 
 ## Private usage statistics
 
