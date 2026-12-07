@@ -169,14 +169,45 @@
     margin-inline-start:calc(-1 * var(--cut));
     clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%);
   }
-  .visuals .shot-frame {min-height:clamp(82px,11vw,160px)}
-  .visuals #pictures:has(> :nth-child(3)) .shot-frame {min-height:clamp(70px,8vw,112px)}
-  .visuals .shot b {padding-inline-start:calc(5px + var(--cut))}
+  .visuals #pictures {
+    --slant:clamp(16px,2.1vw,32px);
+    gap:6px; background:var(--ink);
+  }
+  .visuals .shot {
+    grid-template-areas:"photo"; grid-template-rows:minmax(0,1fr);
+    clip-path:polygon(0 var(--tl,0px),100% var(--tr,0px),
+                      100% calc(100% - var(--br,0px)),0 calc(100% - var(--bl,0px)));
+  }
+  .visuals .shot + .shot {margin-top:calc(0px - var(--slant))}
+  .visuals .shot:nth-child(odd):not(:last-child) {--bl:var(--slant)}
+  .visuals .shot:nth-child(even) {--tr:var(--slant)}
+  .visuals .shot:nth-child(even):not(:last-child) {--br:var(--slant)}
+  .visuals .shot:nth-child(odd):not(:first-child) {--tl:var(--slant)}
+  .visuals .shot-frame, .visuals .badPhoto, .visuals .shot b {grid-area:photo}
+  .visuals .shot-frame {min-height:clamp(108px,13vw,194px)}
+  .visuals #pictures:has(> :nth-child(3)) .shot-frame {min-height:clamp(94px,10vw,148px)}
+  .visuals #pictures .shot img {
+    padding-inline-start:var(--cut);object-fit:contain;object-position:center;
+  }
+  .visuals .shot b {
+    position:relative;align-self:end;color:#fff9f3;
+    padding:1.15rem 10px calc(.35rem + var(--bl,0px)) calc(5px + var(--cut));
+    background:linear-gradient(transparent, rgb(9 9 15 / 90%) 1.15rem);
+  }
   .visuals #map .zoom {margin-inline-end:var(--cut)}
 }
 @media (max-width:680px) {
   .detail > .visuals {grid-template-columns:1fr;grid-template-areas:"map" "photos" "credit";padding:4px 4px 0}
   .visuals #pictures {grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));height:auto}
+  .visuals #pictures {--slant:clamp(9px,3vw,16px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .visuals .shot:nth-child(odd):not(:last-child) {
+    clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
+  }
+  .visuals .shot:nth-child(even) {
+    margin-left:calc(0px - var(--slant));padding-left:var(--slant);
+    clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%);
+  }
+  .visuals .shot:last-child:nth-child(odd) {grid-column:1 / -1}
   .visuals .shot-frame {aspect-ratio:16/9}
   .visuals #pictures .shot img {object-fit:contain}
   .visuals .shot b {font-size:.76rem;padding-inline:6px;min-height:1.7rem}
@@ -235,8 +266,8 @@ body:has(#stopOverview[open]) {overflow:hidden}
 
 .postcard-hint {margin: .65rem 0 0; color: var(--muted); font-size: .9rem}
 :root {
-  --reward-pink:#b51861; --reward-pink-edge:#ff6ba7;
-  --reward-pink-hover:#c31b6a; --reward-ink:#fff5e8;
+  --reward-pink:#f27bb1; --reward-pink-edge:#f5a1c7;
+  --reward-pink-hover:#f591be; --reward-ink:#241520;
 }
 #open-card {
   min-height:48px; padding:7px 18px 7px 10px;
@@ -279,13 +310,12 @@ body:has(#stopOverview[open]) {overflow:hidden}
 }
 .postcard-signature input::placeholder {color:#665863; opacity:1}
 .postcard-signature input:focus-visible {outline:3px solid var(--pink); outline-offset:3px}
-@font-face {font-family:CardPen; src:url("postcards/Yellowtail-Regular.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap}
-@font-face {font-family:CardPen; src:url("postcards/Caveat.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap; unicode-range:U+0400-052F}
+@font-face {font-family:CardPen; src:url("postcards/Caveat.ttf") format("truetype"); font-style:normal; font-weight:400 700; font-display:swap}
 
 #open-card:not([hidden]) {display:inline-flex; align-items:center; gap:12px}
 #open-card img {flex:none; width:2.75rem; height:auto; transform:rotate(-3deg); box-shadow:0 2px 4px #280c1b40}
 
-.postcard-signature input:not(:placeholder-shown) {font:400 1.35rem/1.2 CardPen, cursive}
+.postcard-signature input:not(:placeholder-shown) {font:650 1.35rem/1.2 CardPen, system-ui, sans-serif}
 
 /* The souvenir occupies the guide's place once the player confirms arrival. */
 body:has(#souvenir:not([hidden])) {
@@ -357,8 +387,16 @@ body:has(#souvenir:not([hidden])) {
 #souvenir .souvenir-actions {grid-area:actions; margin:0}
 #souvenir #save-card, .arrival-actions [value="confirm"] {background:var(--reward-pink); border-color:var(--reward-pink-edge); color:var(--reward-ink); font-weight:700}
 #souvenir #save-card:hover, .arrival-actions [value="confirm"]:hover {background:var(--reward-pink-hover)}
-#souvenir #share-card {background:transparent; color:var(--mint); border-color:var(--mint); font-weight:600}
-#souvenir #share-card:hover {background:#83d6be14}
+#souvenir #share-card {background:var(--mint); color:#142922; border-color:var(--mint); font-weight:650}
+#souvenir #share-card:hover {background:#9ee1cd}
+/* The same forward cut as the progress cells. Labels keep their natural angle. */
+:is(#open-card, #souvenir #save-card, #souvenir #share-card, .arrival-actions [value="confirm"]) {
+  border-radius:1px; transform:skewX(-8deg); margin-inline:3px;
+}
+:is(#open-card, #save-card, #share-card, .arrival-actions [value="confirm"]) > span {
+  display:inline-block; transform:skewX(8deg);
+}
+#open-card img {transform:skewX(8deg) rotate(-3deg)}
 #souvenir #share-status {grid-area:status; overflow-wrap:anywhere}
 #arrival-dialog {width:min(27rem,calc(100% - 32px)); padding:clamp(20px,4vw,32px); color:var(--text); background:var(--panel); border:1px solid #594756; border-radius:14px}
 #arrival-dialog::backdrop {background:#0b0c13bc}

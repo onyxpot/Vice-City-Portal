@@ -347,8 +347,8 @@ if ('IntersectionObserver' in window) {
     firstView.disconnect();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     postcardButton.animate([
-      {boxShadow:'0 0 0 0 rgb(255 80 151 / 62%)'},
-      {boxShadow:'0 0 0 7px rgb(255 80 151 / 0%)'}
+      {boxShadow:'0 0 0 0 color-mix(in srgb, var(--reward-pink) 62%, transparent)'},
+      {boxShadow:'0 0 0 7px transparent'}
     ], {duration:1050, iterations:2, easing:'ease-out'});
   }, {threshold:0.6});
   firstView.observe(postcardButton);

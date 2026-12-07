@@ -61,16 +61,51 @@ const setPostcardVisible = (() => {
     ctx.restore();
   }
 
+  // Clear paper beneath the printed stamp, to the right of the date seal.
+  const signatureAreas = {
+    landscape: {left:1338, top:907, width:204, height:75},
+    portrait: {left:824, top:1223, width:211, height:108}
+  };
+
+  function signatureLines(ctx, letters, width) {
+    const lines = [];
+    let line = '';
+    for (const letter of letters) {
+      if (line && ctx.measureText(line + letter).width > width) {
+        const space = line.lastIndexOf(' ');
+        const split = space > 0 ? space : line.length;
+        lines.push(line.slice(0, split));
+        line = line.slice(split).trimStart();
+      }
+      line += letter;
+    }
+    if (line.trim()) lines.push(line.trim());
+    return lines;
+  }
+
   function sign(ctx, name) {
-    const w = canvas.width, h = canvas.height;
-    const size = Math.min(w * .052, h * .038);
-    ctx.font = '400 ' + size + 'px CardPen, cursive';
-    const scale = Math.min(1, w * .47 / ctx.measureText(name).width);
-    ctx.font = '400 ' + size * scale + 'px CardPen, cursive';
+    const area = signatureAreas[selected];
+    const letters = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(name), part => part.segment)
+      : Array.from(name);
     ctx.direction = getComputedStyle(pen).direction;
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#59454b';
-    ctx.fillText(name, w * .052, h * .975);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#412a39';
+    for (let size = 48; size >= 8; size--) {
+      ctx.font = '650 ' + size + 'px CardPen, system-ui, sans-serif';
+      const lines = signatureLines(ctx, letters, area.width - 6);
+      if (lines.length > 1 && size > 35) continue;
+      const metrics = lines.map(line => ctx.measureText(line));
+      const ascent = Math.max(...metrics.map(m => m.actualBoundingBoxAscent));
+      const descent = Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
+      const leading = Math.max(size * 1.04, ascent + descent + 2);
+      const height = ascent + descent + leading * (lines.length - 1);
+      if (height > area.height) continue;
+      const x = area.left + area.width / 2;
+      const baseline = area.top + (area.height - height) / 2 + ascent;
+      lines.forEach((line, i) => ctx.fillText(line, x, baseline + i * leading, area.width));
+      return;
+    }
   }
 
   function clearDownload() {
@@ -88,7 +123,7 @@ const setPostcardVisible = (() => {
     try {
       const [image, type] = await Promise.all([
         loadImage('malibu-' + selected + '.png'), loadImage('postmark-type.png'),
-        name && document.fonts.load('400 40px CardPen', name).catch(() => undefined)
+        name && document.fonts.load('650 40px CardPen', name).catch(() => undefined)
       ]);
       if (version !== revision) return;
       canvas.width = image.naturalWidth;
