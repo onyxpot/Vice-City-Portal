@@ -402,7 +402,6 @@ footer.language-links :is(a,button):is(:hover,:focus-visible) {text-decoration:u
 .souvenir-actions button,.souvenir-actions a {padding:9px 12px;min-height:44px;align-content:center;border-radius:7px;font-size:.9rem}
 .souvenir-actions a {border:1px solid var(--line);text-decoration:none}
 #share-card,#share-card[hidden] + #save-card {background:var(--mint);color:#17251f;font-weight:650}
-#copy-guide {background:transparent}
 #share-status:not(:empty) {display:block;margin-top:8px;color:var(--mint)}
 #share-status input {width:100%;font:inherit}
 @media (min-width:681px) and (max-width:900px) and (max-height:480px) {

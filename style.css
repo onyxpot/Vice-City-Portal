@@ -275,13 +275,6 @@ body:has(#stopOverview[open]) {overflow:hidden}
 #open-card:hover {background:var(--reward-pink-hover)}
 #open-card:focus-visible {outline:3px solid #fff3dc; outline-offset:3px}
 #souvenir canvas {border-radius: 3px; box-shadow: 0 3px 12px #07081033}
-#souvenir #copy-guide {
-  border-color: transparent;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-#souvenir #copy-guide:hover {color: var(--text)}
 
 .card-formats {display:flex; flex-wrap:wrap; justify-content:center; min-width:0; max-width:100%; padding:2px; margin:0; gap:2px; background:rgb(17 19 26 / 72%); border:1px solid #554452; border-radius:4px}
 .card-formats legend,.card-formats input {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
@@ -412,8 +405,7 @@ body:has(#souvenir:not([hidden])) {
 #souvenir #save-card {margin-inline-end:0}
 #souvenir #share-card {margin-inline-start:0}
 #open-card img {transform:skewX(8deg) rotate(-3deg)}
-#souvenir #copy-guide {flex-basis:100%; width:fit-content; text-align:start}
-#social-options {display:flex; flex:1 0 100%; gap:4px; flex-wrap:wrap}
+#social-options {display:flex; flex:1 0 100%; margin-top:6px; gap:4px; flex-wrap:wrap}
 #network-label {flex-basis:100%; margin:0 0 -3px; padding-inline:10px; color:var(--text); font-size:.88rem; font-weight:650}
 #social-options[hidden] {display:none}
 #souvenir #social-options a {

@@ -6,10 +6,8 @@ const setPostcardVisible = (() => {
   const pen = document.getElementById('card-signature');
   const save = document.getElementById('save-card');
   const share = document.getElementById('share-card');
-  const copy = document.getElementById('copy-guide');
   const status = document.getElementById('share-status');
   const greeting = panel.dataset.greeting;
-  const guideURL = document.querySelector('link[rel="canonical"]').href;
   const formats = panel.querySelectorAll('input[name="card-format"]');
   const socialOptions = document.getElementById('social-options');
   const images = new Map();
@@ -178,19 +176,6 @@ const setPostcardVisible = (() => {
     if (event.isTrusted && file) record('postcard-save-attempt', {format:selected, source:'card'});
   });
 
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(guideURL);
-      status.textContent = panel.dataset.copied;
-    } catch {
-      const input = document.createElement('input');
-      input.readOnly = true;
-      input.value = guideURL;
-      input.setAttribute('aria-label',copy.textContent);
-      status.replaceChildren(input);
-      input.focus(); input.select();
-    }
-  };
   function canShareFile() {
     return Boolean(file && navigator.share && navigator.canShare?.({files:[file]}));
   }
