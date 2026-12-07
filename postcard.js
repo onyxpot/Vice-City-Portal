@@ -7,68 +7,122 @@ const setPostcardVisible = (() => {
   const share = document.getElementById('share-card');
   const copy = document.getElementById('copy-guide');
   const status = document.getElementById('share-status');
-  const greeting = document.getElementById('souvenir-title').textContent;
+  const greeting = panel.dataset.greeting;
   const guideURL = new URL(location.pathname, location.origin).href;
   let revision = 0;
   let displayedDate;
   let file;
   let imageURL;
 
-  function draw(scene, completedAt) {
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ede3ce';
-    ctx.fillRect(0, 0, 1200, 760);
-    ctx.fillStyle = '#30293b';
-    ctx.fillRect(24, 24, 1152, 550);
-    if (scene) {
-      const height = scene.naturalWidth * 550 / 1152;
-      ctx.drawImage(scene, 0, (scene.naturalHeight-height)/2, scene.naturalWidth, height, 24, 24, 1152, 550);
-    }
-    const shade = ctx.createLinearGradient(0, 130, 0, 574);
-    shade.addColorStop(0, 'transparent');
-    shade.addColorStop(1, '#181322f2');
-    ctx.fillStyle = shade;
-    ctx.fillRect(24, 24, 1152, 550);
-    ctx.fillStyle = '#ffbfcb';
-    ctx.font = 'italic bold 118px Georgia, serif';
-    ctx.fillText('Vice City', 65, 495);
-    ctx.fillStyle = '#f9efdd';
-    ctx.font = 'bold 25px monospace';
-    ctx.fillText('P O R T A L', 73, 544);
-
-    // A postmark records the finished route and the local date of the last checkpoint.
+  function postmark(ctx, completedAt) {
     ctx.save();
-    ctx.translate(1000, 144);
-    ctx.rotate(.10);
-    ctx.fillStyle = '#191822e8';
-    ctx.strokeStyle = '#f0d7c6';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(0, 0, 96, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, 87, 0, 2*Math.PI); ctx.stroke();
+    ctx.translate(1002, 650);
+    ctx.rotate(-0.09);
+    ctx.strokeStyle = ctx.fillStyle = '#80475b';
+    ctx.lineWidth = 2;
+    for (const radius of [79, 72]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // Cancellation lines meet the outer rim and taper out at the paper edge.
+    for (const offset of [-14, 0, 14]) {
+      ctx.beginPath();
+      ctx.moveTo(81, offset);
+      ctx.bezierCurveTo(104, offset - 14, 126, offset + 13, 146, offset);
+      ctx.quadraticCurveTo(155, offset - 5, 164, offset - 3);
+      ctx.stroke();
+    }
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#f4e3cd';
-    ctx.font = 'bold 18px monospace'; ctx.fillText('REACTOR 2', 0, -31);
-    ctx.font = 'bold 46px monospace'; ctx.fillText('14/14', 0, 18);
-    ctx.font = '17px monospace';
-    const date = completedAt && new Date(completedAt);
-    const stamp = date ? [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-') : 'VICE CITY';
-    ctx.fillText(stamp, 0, 48);
+    ctx.font = 'bold 17px ui-monospace, monospace';
+    ctx.fillText('REACTOR 2', 0, -28);
+    ctx.font = 'bold 42px ui-monospace, monospace';
+    ctx.fillText('14/14', 0, 12);
+    ctx.fillRect(-39, 21, 78, 1.5);
+    ctx.font = '16px ui-monospace, monospace';
+    const date = completedAt ? new Date(completedAt) : null;
+    const label = date && Number.isFinite(date.getTime())
+      ? new Intl.DateTimeFormat(document.documentElement.lang, {year:'numeric', month:'2-digit', day:'2-digit'}).format(date)
+      : 'VICE CITY';
+    ctx.fillText(label, 0, 42, 119);
     ctx.restore();
+  }
 
-    ctx.fillStyle = '#342a32';
-    ctx.font = 'italic bold 48px Georgia, serif';
-    ctx.fillText(greeting, 62, 654, 1075);
-    ctx.fillStyle = '#5c4e52';
-    ctx.font = '25px monospace';
-    ctx.fillText('Badger Tower  →  Reactor 2', 64, 710);
+  function draw([scene, signature, portal], completedAt) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f6eddb';
+    ctx.fillRect(0, 0, 1200, 760);
+    const x = 20, y = 20, width = 1160, height = 532;
+    const dusk = ctx.createLinearGradient(0, y, 0, y + height);
+    dusk.addColorStop(0, '#162f42');
+    dusk.addColorStop(.7, '#aa7375');
+    dusk.addColorStop(1, '#3a3346');
+    ctx.fillStyle = dusk;
+    ctx.fillRect(x, y, width, height);
+    if (scene) {
+      const cropHeight = scene.naturalWidth * height / width;
+      ctx.drawImage(scene, 0, (scene.naturalHeight - cropHeight) * .55,
+        scene.naturalWidth, cropHeight, x, y, width, height);
+    }
+    // Keep the horizon and the distant city lights visible beside the lettering.
+    const shade = ctx.createLinearGradient(x, 0, 650, 0);
+    shade.addColorStop(0, '#1d132544');
+    shade.addColorStop(1, '#1d132500');
+    ctx.fillStyle = shade;
+    ctx.fillRect(x, y, width, height);
+
+    if (signature && portal) {
+      const logoX = 61, logoY = 280, logoWidth = 434;
+      ctx.drawImage(signature, logoX, logoY, logoWidth, logoWidth * 290 / 545.17);
+      ctx.drawImage(portal, logoX + logoWidth * .36, logoY + logoWidth * .34,
+        logoWidth * .54, logoWidth * .54 * 292 / 969);
+    } else {
+      ctx.font = 'italic bold 62px Georgia, serif';
+      ctx.fillStyle = '#fff3ec';
+      ctx.fillText('Vice City Portal', 62, 475);
+    }
+    ctx.fillStyle = '#3e2535';
+    ctx.font = 'italic bold 62px Georgia, serif';
+    const available = 820;
+    const measured = ctx.measureText(greeting).width;
+    if (measured > available) ctx.font = 'italic bold ' + Math.floor(62 * available / measured) + 'px Georgia, serif';
+    ctx.fillText(greeting, 54, 645);
+
+    ctx.font = '28px ui-monospace, monospace';
+    ctx.fillStyle = '#564651';
+    ctx.fillText('Badger Tower', 57, 704);
+    const start = 57 + ctx.measureText('Badger Tower').width + 23;
+    ctx.fillStyle = '#aa586a';
+    ctx.fillRect(start, 693, 67, 2);
+    for (const end of [start, start + 67]) {
+      ctx.beginPath();
+      ctx.arc(end, 694, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#564651';
+    ctx.fillText('Reactor 2', start + 90, 704);
+    postmark(ctx, completedAt);
+  }
+
+  async function loadImage(path) {
+    const image = new Image();
+    image.src = new URL(path, document.baseURI).href;
+    try {
+      await image.decode();
+      return image;
+    } catch {
+      return null;
+    }
   }
 
   async function prepare(completedAt, version) {
-    const scene = new Image();
-    scene.src = new URL('coastal-dusk.webp', document.baseURI).href;
-    try { await scene.decode(); } catch { /* The printed card also works without the photo. */ }
+    const images = await Promise.all([
+      loadImage('coastal-dusk.webp'),
+      loadImage('maps/vice-city-signature.svg'),
+      loadImage('maps/portal-wordmark.png')
+    ]);
     if (version !== revision) return;
-    draw(scene.naturalWidth ? scene : null, completedAt);
+    draw(images, completedAt);
     canvas.toBlob(blob => {
       if (!blob || version !== revision) return;
       imageURL = URL.createObjectURL(blob);
@@ -113,7 +167,7 @@ const setPostcardVisible = (() => {
     if (imageURL) URL.revokeObjectURL(imageURL);
     imageURL = undefined;
     if (visible) {
-      draw(null, completedAt);
+      draw([], completedAt);
       prepare(completedAt, revision);
     }
   };

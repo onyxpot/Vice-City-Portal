@@ -167,3 +167,23 @@ body:has(#stopOverview[open]) {overflow:hidden}
 .crimson-door img {display:block;width:143%;max-width:none;height:auto;transform:translate(-28%, -12%);filter:brightness(1.12)}
 .crimson-walk figcaption, .crimson-walk .crimson-lift {padding-top:5px;font-size:.87rem;line-height:1.4}
 .crimson-credit {display:block;margin-top:6px;color:var(--muted);font-size:.68rem}
+
+
+#souvenir {max-width: 46rem}
+#souvenir canvas {border-radius: 3px; box-shadow: 0 3px 12px #07081033}
+#souvenir h3 {display: flex; align-items: center; gap: .55rem}
+#souvenir h3::before {
+  content: '';
+  width: .68rem;
+  height: .42rem;
+  border-left: 2px solid var(--mint);
+  border-bottom: 2px solid var(--mint);
+  transform: translateY(-2px) rotate(-45deg);
+}
+#souvenir #copy-guide {
+  border-color: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#souvenir #copy-guide:hover {color: var(--text)}
