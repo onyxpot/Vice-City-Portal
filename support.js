@@ -37,6 +37,24 @@
   }
   trackLink(link, 'kofi-footer-click');
 
+  const postcardTip = document.getElementById('postcard-tip-link');
+  if (postcardTip) {
+    trackLink(postcardTip, 'kofi-postcard-click');
+    let inView = false;
+    function recordView() {
+      if (!inView || document.hidden || !window.guideStats) return;
+      window.guideStats.event('kofi-postcard-view');
+      tipObserver.disconnect();
+      document.removeEventListener('visibilitychange', recordView);
+    }
+    const tipObserver = new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].intersectionRatio >= 0.5;
+      recordView();
+    }, {threshold:0.5});
+    tipObserver.observe(postcardTip);
+    document.addEventListener('visibilitychange', recordView);
+  }
+
   const byline = document.querySelector('.byline');
   const articleHeader = document.querySelector('.step-article header');
   if (!byline && !articleHeader) return;

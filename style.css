@@ -447,6 +447,14 @@ body:has(#souvenir:not([hidden])) .guide-support-label {display:none}
 #social-options svg {width:22px; height:22px; fill:currentColor}
 #souvenir #social-options a:hover, #souvenir #social-options a:focus-visible {color:var(--reward-pink)}
 #social-options a:focus-visible {outline:2px solid currentColor; outline-offset:-3px}
+.postcard-tip {flex:1 0 100%; margin-top:.75rem; padding:.75rem .25rem 0; border-top:1px solid var(--line)}
+.postcard-tip p {margin:0; color:var(--text); font-weight:550}
+#souvenir #postcard-tip-link {
+  display:inline-flex; align-items:center; min-height:44px; padding:0;
+  color:var(--reward-pink); background:transparent; border:0;
+  font-weight:650; text-decoration:underline; text-underline-offset:.2em;
+}
+#postcard-tip-link:focus-visible {outline:2px solid currentColor; outline-offset:2px}
 #souvenir #share-status {grid-area:status; overflow-wrap:anywhere}
 #arrival-dialog {width:min(27rem,calc(100% - 32px)); padding:clamp(20px,4vw,32px); color:var(--text); background:var(--panel); border:1px solid #594756; border-radius:14px}
 #arrival-dialog::backdrop {background:#0b0c13bc}
