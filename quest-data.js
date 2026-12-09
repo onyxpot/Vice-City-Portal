@@ -10,6 +10,7 @@ const QUEST = {
   "points": [
     {
       "name": "Badger Tower",
+      "mapName": "Badger R&D Tower",
       "area": "Key Lento",
       "location": "Badger R&D Radio Tower",
       "wall": "TV",

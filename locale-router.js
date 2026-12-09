@@ -35,5 +35,30 @@ const GuideLanguages = (() => {
 
 if (document.documentElement.hasAttribute('data-entry')) {
   const explicit = GuideLanguages.match(new URLSearchParams(location.search).get('lang'));
-  location.replace(GuideLanguages.url(explicit || GuideLanguages.preferred()));
+  const preferred = GuideLanguages.preferred();
+  if (explicit || location.hash) {
+    location.replace(GuideLanguages.url(explicit || preferred));
+  } else {
+    const start = document.querySelector('.mission-start');
+    const labels = {
+      cs: 'Začít misi Vice City Portal u Badger Tower',
+      de: 'Die Vice City Portal-Mission am Badger Tower starten',
+      es: 'Empezar la misión Vice City Portal en Badger Tower',
+      'es-MX': 'Iniciar la misión Vice City Portal en Badger Tower',
+      fr: 'Commencer la mission Vice City Portal à Badger Tower',
+      it: 'Inizia la missione Vice City Portal alla Badger Tower',
+      pl: 'Rozpocznij misję Vice City Portal przy Badger Tower',
+      'pt-BR': 'Começar a missão Vice City Portal na Badger Tower',
+      ru: 'Начать миссию Vice City Portal у башни Badger Tower',
+      ja: 'Badger Tower から Vice City Portal ミッションを始める',
+      ko: 'Badger Tower에서 Vice City Portal 미션 시작하기',
+      'zh-Hans': '从 Badger Tower 开始 Vice City Portal 任务',
+      'zh-Hant': '從 Badger Tower 開始 Vice City Portal 任務'
+    };
+    if (start && labels[preferred]) {
+      start.textContent = labels[preferred];
+      start.href = preferred.toLowerCase() + '/checkpoints/badger-tower/';
+      start.lang = start.hreflang = preferred;
+    }
+  }
 }

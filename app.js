@@ -438,15 +438,16 @@ function updateMap() {
     marker.className = 'pin ' + stateOf(q.id) + (q.id===selected ? ' chosen' : '') + (isRoute ? '' : ' detailpin');
     marker.style.left = x+'px'; marker.style.top = y+'px';
     marker.textContent = pad(q.id);
+    const mapName = q.mapName || q.name;
     if (isRoute) {
-      marker.setAttribute('aria-label',t('openPoint',{n:q.id}) + ' · ' + q.name);
-      marker.title = q.name;
+      marker.setAttribute('aria-label',t('openPoint',{n:q.id}) + ' · ' + mapName);
+      marker.title = mapName;
       marker.onclick = () => {
         choose(q.id, true, 'map-pin');
         $('name').focus();
       };
     } else {
-      const label = document.createElement('span'); label.className = 'pinlabel'; label.textContent = q.name; marker.append(label);
+      const label = document.createElement('span'); label.className = 'pinlabel'; label.textContent = mapName; marker.append(label);
     }
     return marker;
   }));
