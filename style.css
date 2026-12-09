@@ -4,6 +4,60 @@
 .landnotes > summary::-webkit-details-marker { color: #d3a6b6; }
 #video .clip-play { display: block; flex: none; }
 
+.brief > .landnotes > summary {
+  display: flex; align-items: center; gap: .45rem;
+  width: fit-content; max-width: 100%; min-height: 44px;
+  padding-inline: 11px; border-radius: 5px;
+  color: var(--text); font-weight: 600; list-style: none;
+}
+.brief > .landnotes > summary::-webkit-details-marker {display: none}
+.brief > .landnotes > summary::before {
+  content: ""; flex: 0 0 20px; height: 20px; background: var(--mint);
+  -webkit-mask: url("maps/helicopter.svg") center / contain no-repeat;
+  mask: url("maps/helicopter.svg") center / contain no-repeat;
+}
+.brief > .landnotes > summary::after {
+  content: ""; width: .44rem; height: .44rem; flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); color: var(--pink);
+}
+.brief > .landnotes[open] > summary::after {transform: rotate(225deg) translate(-1px,-1px)}
+.brief > .landnotes > summary:is(:hover, :focus-visible) {background: #ffffff0d}
+.brief > .landnotes > summary:focus-visible {outline: 2px solid var(--mint)}
+.brief > .landnotes + .actions {margin-top: 4px}
+.brief > .landnotes[open] + .actions {margin-top: 12px}
+@media (forced-colors: active) {
+  .brief > .landnotes > summary::before {background: CanvasText; forced-color-adjust: none}
+}
+
+
+.step-neighbors {
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff24;
+  margin-top: 1rem;
+}
+.step-neighbors .step-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  margin-inline-start: auto;
+  padding: .6rem 1rem;
+  border-radius: .45rem;
+  background: var(--pink);
+  color: #20141d;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.step-next .next-label { font-size: .82rem; font-weight: 600; }
+.step-next strong { grid-column: 1; font-size: 1.1rem; }
+.step-next .next-arrow { grid-column: 2; grid-row: 1 / 3; font-size: 1.5rem; }
+.step-neighbors .step-next:hover { background: #ffacc7; }
+.step-neighbors .step-next:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .step-neighbors .step-next { width: 100%; }
+}
+
 /* Welcome mosaic */
 #welcome{width:min(72rem,calc(100% - 24px));border-radius:11px;border-width:2px}
 .welcome-card{
