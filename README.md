@@ -10,7 +10,7 @@
 
 Created on 5 December 2026. JSpace designed Vice City Portal so a player can find the next checkpoint, recognise a successful action in the game and reveal a hint when needed. The first recorded version of the guide is [commit 4f27c1d](https://github.com/onyxpot/Vice-City-Portal/commit/4f27c1d).
 
-[Česká mapa a návod](https://onyxpot.github.io/Vice-City-Portal/cs/) · [English map and walkthrough](https://onyxpot.github.io/Vice-City-Portal/en/)
+[Česká mapa a návod](https://onyxpot.github.io/Vice-City-Portal/cs/) · [Vice City Portal Guide for GTA 6 – interactive map and walkthrough](https://onyxpot.github.io/Vice-City-Portal/en/)
 
 [Open in your preferred language](https://onyxpot.github.io/Vice-City-Portal/).
 
