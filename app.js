@@ -262,7 +262,8 @@ function render() {
       $('list').scrollLeft += b.getBoundingClientRect().left - $('list').getBoundingClientRect().left - 40;
     }
   });
-  $('kicker').textContent = pad(selected) + ' / ' + total;
+  $('step-number').textContent = pad(selected);
+  $('step-total').textContent = '/ ' + total;
   $('name').textContent = p.name;
   $('area').textContent = p.area + ' · ' + (copy.location ?? p.location);
   $('badge').textContent = t(status); $('badge').className = status;
