@@ -108,12 +108,13 @@
   letter-spacing: 0;
   white-space: nowrap;
 }
-#kicker .step-number {
+#kicker .step-number,
+.step-next .step-number {
   display: inline-grid;
   place-items: center;
   align-self: center;
   box-sizing: border-box;
-  width: 1.65em;
+  width: 2em;
   aspect-ratio: 1;
   border: 2px solid #ffe6eb;
   border-radius: 50%;
