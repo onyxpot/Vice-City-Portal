@@ -10,9 +10,9 @@
 }
 .visuals .map-caption { margin-inline: -6px }
 .visuals .shot b {
-  color: #fff3e1;
-  font-weight: 780;
-  background: #19171c;
+  color: #bbb8c3;
+  font-weight: 500;
+  background: #16171e;
 }
 .visuals .shot .photo-mark {
   background: #ffc0ce;
@@ -84,38 +84,25 @@
     margin: 0;
     padding: 0;
     clip-path: none;
-    background: #19171c;
+    background: #16171e;
   }
   .visuals #pictures .shot:first-child { grid-column: 1 / -1 }
   .visuals #pictures .shot-frame { aspect-ratio: 16 / 9 }
   .visuals #pictures .shot img { object-fit: contain }
   .visuals #pictures .shot b {
-    position: relative;
-    align-self: stretch;
-    padding: 5px 9px;
-    font-size: .88rem;
-    min-height: 2.2rem;
-    line-height: 1.16;
-    color: #211b21;
-    background: #f5e1c4;
+    align-self: start;
+    padding: 3px 6px 4px;
+    font-size: .8125rem;
+    min-height: 1.5rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
-  .visuals #pictures .shot:first-child b {
-    justify-self: start;
-    align-self: end;
-    max-width: 90%;
-    min-width: 38%;
-    padding: 6px 22px 6px 10px;
-    margin-top: -.5rem;
-    clip-path: polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%);
-  }
-  .visuals #pictures .shot:first-child { background: #0c0b10 }
   .visuals #pictures .shot .photo-mark {
     min-width: 1.5em;
     color: #fff3e1;
     background: #30232e;
     box-shadow: none;
   }
-  .visuals #pictures .shot:focus-visible b, .visuals #pictures .shot:hover b { color: #46203a }
   .visuals #video {
     grid-area: auto;
     order: 3;
