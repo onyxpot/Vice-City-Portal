@@ -36,7 +36,12 @@ const GuideLanguages = (() => {
 if (document.documentElement.hasAttribute('data-entry')) {
   const explicit = GuideLanguages.match(new URLSearchParams(location.search).get('lang'));
   const preferred = GuideLanguages.preferred();
-  if (explicit || location.hash) {
+  let hasProgress = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem('vice-city-portal.progress.v1'));
+    hasProgress = Number.isInteger(saved?.done) && saved.done > 0 && saved.done <= 14;
+  } catch { /* An unreadable save must still allow a new player to enter. */ }
+  if (explicit || location.hash || hasProgress) {
     location.replace(GuideLanguages.url(explicit || preferred));
   } else {
     const start = document.querySelector('.mission-start');
@@ -59,6 +64,25 @@ if (document.documentElement.hasAttribute('data-entry')) {
       start.textContent = labels[preferred];
       start.href = preferred.toLowerCase() + '/checkpoints/badger-tower/';
       start.lang = start.hreflang = preferred;
+    }
+    const welcome = document.getElementById('welcome');
+    if (welcome) {
+      const localized = document.querySelector(`template[data-intro-lang="${preferred}"]`);
+      if (localized) {
+        welcome.replaceChildren(localized.content);
+        welcome.lang = preferred;
+      }
+      if (typeof welcome.showModal === 'function') {
+        welcome.removeAttribute('open');
+        welcome.showModal();
+        welcome.querySelector('#welcomeTitle').focus({preventScroll:true});
+      }
+      welcome.addEventListener('cancel', event => event.preventDefault());
+      welcome.addEventListener('click', event => {
+        if (event.target.closest('a')) {
+          try { localStorage.setItem('vice-city-portal.welcome.v1', 'seen'); } catch { /* Optional. */ }
+        }
+      });
     }
   }
 }
