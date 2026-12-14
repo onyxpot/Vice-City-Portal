@@ -1,0 +1,163 @@
+/* Map, reference stills and playable clip form one checkpoint plate. */
+.detail > .visuals {
+  --ink: #0c0b10;
+  grid-template-areas: "map photos" "movie movie" "credit credit";
+  gap: 7px;
+  padding: 6px 6px 0;
+}
+.visuals:has(.gallery[hidden]) {
+  grid-template-areas: "map" "movie" "credit";
+}
+.visuals .map-caption { margin-inline: -6px }
+.visuals .shot b {
+  color: #fff3e1;
+  font-weight: 780;
+  background: #19171c;
+}
+.visuals .shot .photo-mark {
+  background: #ffc0ce;
+  color: #28151d;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #070609;
+}
+.visuals #video {
+  grid-area: movie;
+  display: grid;
+  grid-template-columns: 8.25rem 1fr auto;
+  align-items: center;
+  padding: 0;
+  gap: 0 .85rem;
+  text-align: start;
+  color: #fff3e1;
+  background: #262229;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.visuals #video .clip-still {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.visuals #video .clip-play {
+  grid-area: 1 / 1;
+  z-index: 1;
+  justify-self: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 3px #000b);
+}
+.visuals #video > span { font-size: .99rem; font-weight: 750 }
+.visuals #video small { padding-inline-end: 1rem; color: #a4e7d4 }
+.visuals #video:focus-visible { outline: 3px solid #83d6be; outline-offset: -3px }
+.ride-options { display:flex; flex-wrap:wrap; gap:.3rem .85rem }
+.ride-options button {
+  min-height:44px;
+  padding:0 .25rem;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.ride-options #rideReveal { color:#a0e3ce; font-weight:650 }
+.ride-options button:focus-visible { outline:2px solid #83d6be; outline-offset:2px }
+
+@media (max-width:680px) {
+  .detail > .visuals, .detail > .visuals:has(.gallery[hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+  }
+  .visuals .checkpoint-map-frame { grid-area: auto; grid-column: 1 / -1; order: 0 }
+  .visuals .gallery:not([hidden]), .visuals #pictures { display: contents }
+  .visuals .map-caption { grid-area: auto; grid-column: 1 / -1; order: 5 }
+  .visuals #pictures .shot {
+    order: 1;
+    grid-column: auto;
+    grid-template-rows: auto 1fr;
+    margin: 0;
+    padding: 0;
+    clip-path: none;
+    background: #19171c;
+  }
+  .visuals #pictures .shot:first-child { grid-column: 1 / -1 }
+  .visuals #pictures .shot-frame { aspect-ratio: 16 / 9 }
+  .visuals #pictures .shot img { object-fit: contain }
+  .visuals #pictures .shot b {
+    position: relative;
+    align-self: stretch;
+    padding: 5px 9px;
+    font-size: .88rem;
+    min-height: 2.2rem;
+    line-height: 1.16;
+    color: #211b21;
+    background: #f5e1c4;
+  }
+  .visuals #pictures .shot:first-child b {
+    justify-self: start;
+    align-self: end;
+    max-width: 90%;
+    min-width: 38%;
+    padding: 6px 22px 6px 10px;
+    margin-top: -.5rem;
+    clip-path: polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%);
+  }
+  .visuals #pictures .shot:first-child { background: #0c0b10 }
+  .visuals #pictures .shot .photo-mark {
+    min-width: 1.5em;
+    color: #fff3e1;
+    background: #30232e;
+    box-shadow: none;
+  }
+  .visuals #pictures .shot:focus-visible b, .visuals #pictures .shot:hover b { color: #46203a }
+  .visuals #video {
+    grid-area: auto;
+    order: 3;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: 0;
+    background: #193530;
+  }
+  .visuals #video .clip-still, .visuals #video .clip-play { grid-area: 1 / 1 / 2 / -1 }
+  .visuals #video > span { font-size: .86rem; line-height: 1.16; padding: 5px 4px 5px 8px }
+  .visuals #video small { padding-inline-end: 6px; font-size: .72rem }
+  .visuals:has(#pictures > :nth-child(3), #pictures > :only-child, .gallery[hidden]) #video {
+    grid-column: 1 / -1;
+    grid-template-columns: 7rem 1fr auto;
+    grid-template-rows: auto;
+  }
+  .visuals:has(#pictures > :nth-child(3), #pictures > :only-child, .gallery[hidden]) #video :is(.clip-play,.clip-still) {
+    grid-area: 1 / 1;
+  }
+}
+@media (max-width:680px) and (orientation:portrait) {
+  .visuals #map {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-width: min(100%, 80svh);
+    max-height: 88svh;
+    margin-inline: auto;
+    flex: none;
+  }
+  .visuals #map[data-page-scroll] { touch-action: pan-y pinch-zoom }
+  .visuals #map .zoom { right: 7px; bottom: 8px; gap: 2px }
+  .visuals #map .zoom button { width: 44px; height: 44px }
+  .visuals #map #locator { width: 57px }
+  .visuals #map .pinlabel { transform: translateX(calc(-50% + var(--label-shift, 0px))) }
+  .visuals #map .pinlabel::after { left: calc(50% - var(--label-shift, 0px)) }
+  .visuals #map .label-below .pinlabel { top: calc(100% + 10px); bottom: auto }
+  .visuals #map .label-below .pinlabel::after {
+    top: auto;
+    bottom: 100%;
+    border-color: transparent;
+    border-bottom-color: #20212a;
+  }
+}

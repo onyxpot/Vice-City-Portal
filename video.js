@@ -19,6 +19,7 @@ function openVideo(startAt = 0, trigger = $('video')) {
   const media = document.createElement('video');
   media.addEventListener('playing', () => window.guideStats?.event('video-play', {checkpoint: id}), {once:true});
   media.addEventListener('ended', () => window.guideStats?.event('video-end', {checkpoint: id}), {once:true});
+  media.poster = 'clips/posters/' + pad(id) + '.jpg';
   media.controls = true;
   media.playsInline = true;
   media.preload = 'metadata';

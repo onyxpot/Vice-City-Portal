@@ -227,24 +227,46 @@ function renderRideMap(wide) {
 }
 
 const rideHint = $('rideHint');
+const rideChoice = $('rideChoice');
+function resetRideChoice() {
+  if (!rideChoice) return;
+  rideChoice.hidden = false;
+  $('rideAddress').hidden = true;
+}
 if (rideHint) {
-  rideHint.addEventListener('toggle', () => {
-    if (!rideHint.open) return;
+  function closeRide() {
+    rideHint.open = false;
+    resetRideChoice();
+  }
+  function showPickup() {
     renderRideMap(false);
     if (GUIDE_LOCALE.points[selected - 1].ride === 'isle' && !$('rideWalk').hasChildNodes()) {
       $('rideWalk').append($('crimsonWalk').content.cloneNode(true));
     }
+    if (rideChoice) {
+      rideChoice.hidden = true;
+      $('rideAddress').hidden = false;
+      $('rideAddress').focus({preventScroll:true});
+    }
+  }
+  rideHint.addEventListener('toggle', () => {
+    if (!rideHint.open) resetRideChoice();
+    else if (!rideChoice) showPickup();
   });
   document.querySelector('.landnotes').addEventListener('toggle', event => {
-    if (!event.currentTarget.open) rideHint.open = false;
+    if (!event.currentTarget.open) closeRide();
   });
+  $('rideExplore')?.addEventListener('click', () => {
+    closeRide();
+    rideHint.querySelector('summary').focus();
+  });
+  $('rideReveal')?.addEventListener('click', showPickup);
   $('rideDetail').onclick = () => renderRideMap(false);
   $('rideArea').onclick = () => renderRideMap(true);
   $('rideMapCredit').onclick = () => {
     $('dialog').showModal();
     $('tileCredit').focus();
   };
-
 }
 function render() {
   const p = point();
@@ -274,11 +296,14 @@ function render() {
     $('ridePlace').textContent = place;
     $('rideDirections').textContent = directions;
     rideHint.open = false;
+    resetRideChoice();
     rideHint.dataset.step = p.id;
   }
   renderGuidance(p, copy);
   const gps = 'https://gta6gps.com/?p=pin-' + p.pin;
   $('gps').href = gps;
+  const clipPoster = $('clipPoster');
+  if (clipPoster) clipPoster.src = 'clips/posters/' + pad(p.id) + '.jpg';
   $('videoTime').textContent = Math.floor(p.clip.duration / 60) + ':' + pad(p.clip.duration % 60);
   const complete = $('complete');
   complete.className = status === 'done' ? 'undo' : '';
@@ -401,11 +426,21 @@ for (const modal of document.querySelectorAll('dialog')) {
 function switchMode(next) {
   if (next !== mode) window.guideStats?.event('map-mode', {mode: next, checkpoint: selected});
   mode = next; resetView(); render();
+  if (portraitPhone.matches) {
+    const toolbar = document.querySelector('.map-views');
+    const viewportHeight = window.visualViewport?.height || innerHeight;
+    if (toolbar.getBoundingClientRect().top < 0 || map.getBoundingClientRect().bottom > viewportHeight) {
+      toolbar.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
 }
 $('detailTab').onclick = () => switchMode('detail');
 $('routeTab').onclick = () => switchMode('route');
 
 const overview = QUEST.overview;
+const portraitPhone = matchMedia('(max-width:680px) and (orientation:portrait)');
+function detailHeight() { return portraitPhone.matches ? 1600 : 832; }
+portraitPhone.addEventListener('change', () => { resetView(); updateMap(); });
 let routeLayoutKey = '';
 function position(p) {
   return [(p.x-overview.centerX)/overview.unitsPerPixel+overview.size/2,
@@ -418,7 +453,8 @@ function updateMap() {
   const [locatorX,locatorY] = position(p);
   $('locatorDot').style.left = locatorX/overview.size*100+'%';
   $('locatorDot').style.top = locatorY/overview.size*100+'%';
-  const file = isRoute ? overview.photo : p.photo;
+  const detailPhoto = portraitPhone.matches ? 'maps/portrait/' + pad(p.id) + '.webp' : p.photo;
+  const file = isRoute ? overview.photo : detailPhoto;
   if ($('base').getAttribute('src') !== file) {
     $('mapError').hidden = true; $('base').src = file;
   }
@@ -435,7 +471,7 @@ function updateMap() {
   }
   $('markers').replaceChildren(...list.map(q => {
     const marker = document.createElement(isRoute ? 'button' : 'span');
-    const [x,y] = isRoute ? position(q) : [640,416];
+    const [x,y] = isRoute ? position(q) : [640,detailHeight()/2];
     marker.className = 'pin ' + stateOf(q.id) + (q.id===selected ? ' chosen' : '') + (isRoute ? '' : ' detailpin');
     marker.style.left = x+'px'; marker.style.top = y+'px';
     marker.textContent = pad(q.id);
@@ -515,7 +551,7 @@ function paint() {
   const w = map.clientWidth, h = map.clientHeight;
   if (!w || !h) return;
   const route = mode === 'route';
-  const sw = route ? overview.size : 1280, sh = route ? overview.size : 832;
+  const sw = route ? overview.size : 1280, sh = route ? overview.size : detailHeight();
   let cx = sw/2, cy = sh/2, fit = Math.max(w/sw,h/sh);
   if (route) {
     const xy = points.map(position), xs = xy.map(p=>p[0]), ys = xy.map(p=>p[1]);
@@ -531,6 +567,17 @@ function paint() {
   panX=clamp(panX,boundX); panY=clamp(panY,boundY);
   Object.assign($('scene').style,{width:sw+'px',height:sh+'px',transform:'translate('+(w/2-cx*scale+panX)+'px,'+(h/2-cy*scale+panY)+'px) scale('+scale+')'});
   $('scene').style.setProperty('--inv',1/scale);
+  map.toggleAttribute('data-page-scroll', portraitPhone.matches && !route && zoom === 1);
+  const pin = !route && portraitPhone.matches && $('markers').firstElementChild;
+  if (pin) {
+    const label = pin.querySelector('.pinlabel');
+    const centerY = h/2 + panY, centerX = w/2 + panX;
+    pin.classList.toggle('label-below', centerY < pin.offsetHeight/2 + label.offsetHeight + 13);
+    const half = label.offsetWidth/2 + 5;
+    const shift = centerX >= 0 && centerX <= w
+      ? Math.min(w-half, Math.max(half, centerX)) - centerX : 0;
+    label.style.setProperty('--label-shift', shift + 'px');
+  }
   $('plus').disabled=zoom>=8; $('minus').disabled=zoom<=1;
 }
 function changeZoom(factor) {
@@ -545,6 +592,7 @@ map.addEventListener('wheel', e=>{e.preventDefault();changeZoom(e.deltaY<0?1.18:
 let drag=null;
 map.onpointerdown=e=>{
   if (e.button!==0 || e.target.closest('button,a')) return;
+  if (e.pointerType === 'touch' && map.hasAttribute('data-page-scroll')) return;
   map.setPointerCapture(e.pointerId); drag=[e.clientX,e.clientY]; map.classList.add('drag');
 };
 map.onpointermove=e=>{

@@ -16,13 +16,13 @@ Created on 5 December 2026. JSpace designed Vice City Portal so a player can fin
 
 An interactive guide in 14 languages and regional variants to the 14 checkpoints of the Vice City Portal quest. Each stop includes a map, gameplay screenshots, activation instructions and a short gameplay clip in the native browser player. Progress is saved in the player's browser.
 
-Map tiles © GTADB and contributors. The guide stitches and crops the tiles, converts them to WebP and adds checkpoint markers. [Map source](https://map.gtadb.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Map tiles © GTADB and contributors. The guide stitches and crops the tiles, converts them to WebP and adds checkpoint markers. The portrait map includes more of the area north and south of each checkpoint. [Map source](https://map.gtadb.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The optional helicopter maps mark a helipad, rooftop or waterside pickup. Aircraft availability varies. Positions were checked against [Open GTA 6 Map](https://github.com/fbritoferreira/gta6/blob/main/public/data/locations.json), [GTADB landmarks](https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json), [Southwind's aircraft pin](https://gta6gps.com/?p=pin-918109) and [the Maven Residences rooftop](https://gtatown.com/locations/base-jump-008-maven-residences-downtown). The Washington Beach approach follows the [Crimson Palms walkthrough](https://www.dualshockers.com/gta-6-find-helicopters/).
 
 Gameplay imagery © Rockstar Games. The welcome card shows Badger Tower at dusk, from the [GTA6.house location entry](https://gta6.house/library/locations/lpl-tower). Screenshot and walkthrough credits are listed under **Sources** in the guide.
 
-The checkpoint clips are excerpts from [HelloItsVG’s Vice City Portal walkthrough](https://www.youtube.com/watch?v=RQKhlKn6AEQ). Each clip links to its original source.
+The checkpoint clips are excerpts from [HelloItsVG’s Vice City Portal walkthrough](https://www.youtube.com/watch?v=RQKhlKn6AEQ). Each clip links to its original source. Its preview image shows a frame from the arrival at that checkpoint.
 
 The share image pairs the [Vice City wordmark](https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_Vice_City_logo.svg) by Rockstar Games with the GTA VI artwork and JSpace signature from the guide’s first cover.
 
