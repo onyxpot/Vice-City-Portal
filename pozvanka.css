@@ -215,3 +215,73 @@ html:has(#welcome[open]) {overflow:hidden}
   transform: rotate(-1.5deg);
   transform-origin: left center;
 }
+
+/* The brief belongs to the first invitation. The rules card has its own layout. */
+.welcome-brief > p {
+  max-inline-size: 46ch;
+  text-wrap: pretty;
+}
+.welcome-brief .intro-goal {
+  margin: 14px 0 0;
+  color: #f8eee9;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.42;
+}
+.intro-goal a {
+  color: #ff9db7;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: 1px;
+}
+.welcome-brief .intro-action {
+  margin: 1.25rem 0 0;
+  color: #d9d4db;
+}
+.intro-action strong { color: #fff3ec; font-weight: 650; }
+.welcome-brief .intro-cue {
+  margin: 16px 0 0;
+  color: #a09eaa;
+  font-size: clamp(.875rem, 1.04vw, .95rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.welcome-brief #welcomeStart {
+  width: fit-content;
+  margin: .45rem 0 0;
+  padding: .3rem .1rem;
+  gap: .56em;
+  color: #f6d2dc;
+  font: 650 clamp(1rem, 1.22vw, 1.12rem)/1.35 system-ui, sans-serif;
+  text-decoration: none;
+}
+.welcome-brief #welcomeStart .waypoint {
+  order: -1;
+  width: .8em;
+  height: .8em;
+  margin: 0 .08em 0 .11em;
+  color: #f78bb8;
+}
+.welcome-brief #welcomeStart > span {
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-color: #c77792;
+  text-decoration-thickness: 1px;
+}
+.welcome-brief #welcomeStart > span::after { content: none; }
+.welcome-brief #welcomeStart:is(:hover, :focus-visible) > span {
+  color: #fff1f4;
+  text-decoration-color: #ff9fbd;
+  text-decoration-thickness: 2px;
+}
+.welcome-brief #welcomeStart:focus-visible { outline: 2px solid #ffc5d4; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .welcome-brief { margin-top: 13px; }
+  .welcome-brief .intro-cue { margin-top: 12px; }
+}
+@media (max-width: 740px) and (max-height: 620px) and (orientation: portrait) {
+  .welcome-brief .intro-goal { margin-top: .6rem; }
+  .welcome-brief #welcomeStart { margin-top: 0; }
+}
