@@ -646,6 +646,9 @@ function renderGallery(p) {
     img.className = 'ink-image';
     img.loading = 'lazy';
     img.alt = '';
+    img.addEventListener('load', () => {
+      frame.style.setProperty('--shot-source', 'url("' + img.currentSrc + '")');
+    });
     const label = document.createElement('b');
     writePhotoCaption(label, photoCaption(view));
     loadShot(img, p, i+1, caption => writePhotoCaption(label, caption), () => {

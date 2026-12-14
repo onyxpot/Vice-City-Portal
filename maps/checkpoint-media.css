@@ -71,6 +71,8 @@
 
 @media (max-width:680px) {
   .detail > .visuals, .detail > .visuals:has(.gallery[hidden]) {
+    --panel-slant: clamp(18px, 5.5vw, 30px);
+    --panel-rise: clamp(9px, 2.9vw, 15px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: none;
   }
@@ -122,6 +124,52 @@
   }
   .visuals:has(#pictures > :nth-child(3), #pictures > :only-child, .gallery[hidden]) #video :is(.clip-play,.clip-still) {
     grid-area: 1 / 1;
+  }
+
+  /* The wide photo and the pair below it share two continuous ink gutters. */
+  .visuals #pictures .shot:first-child:not(:only-child) {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--panel-rise)), 0 100%);
+  }
+  .visuals #pictures .shot:first-child:not(:only-child) b {
+    padding-block-end: max(4px, var(--panel-rise));
+  }
+  .visuals #pictures .shot:nth-child(2) {
+    margin-block-start: calc(-1 * var(--panel-rise));
+    margin-inline-end: calc(var(--panel-slant) / -2);
+    clip-path: polygon(0 var(--panel-rise), 100% calc(var(--panel-rise) / 2),
+                       calc(100% - var(--panel-slant)) 100%, 0 100%);
+  }
+  .visuals #pictures .shot:nth-child(2) b {
+    padding-inline-end: calc(var(--panel-slant) + 4px);
+  }
+  .visuals #pictures .shot:nth-child(3),
+  .visuals:has(#pictures > :nth-child(2):last-child) #video {
+    margin-block-start: calc(-1 * var(--panel-rise));
+    margin-inline-start: calc(var(--panel-slant) / -2);
+    clip-path: polygon(var(--panel-slant) calc(var(--panel-rise) / 2), 100% 0, 100% 100%, 0 100%);
+  }
+  .visuals #pictures .shot:nth-child(3) b,
+  .visuals:has(#pictures > :nth-child(2):last-child) #video > span {
+    padding-inline-start: calc(6px + var(--panel-slant) / 2);
+  }
+
+  /* The complete still sits inside the angled panel. A soft bleed from the
+     same frame fills the narrow wedges around the game's prompts and credits. */
+  .visuals #pictures .shot:nth-child(n+2) .shot-frame {
+    overflow: clip;
+  }
+  .visuals #pictures .shot:nth-child(n+2) .shot-frame::before {
+    content: "";
+    inset: -3px;
+    clip-path: none;
+    background: var(--shot-source, none) center / cover no-repeat;
+    filter: blur(3px) brightness(.65);
+  }
+  .visuals #pictures .shot:nth-child(3) { --photo-start: var(--panel-slant) }
+  .visuals #pictures .shot:nth-child(n+2) img {
+    inset: var(--panel-rise) auto auto var(--photo-start, 0px);
+    width: calc(100% - var(--panel-slant));
+    height: calc(100% - var(--panel-rise));
   }
 }
 @media (max-width:680px) and (orientation:portrait) {
