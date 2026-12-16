@@ -44,11 +44,6 @@
     window.addEventListener('storage', event => {
       if (event.key !== choiceKey && event.key !== null) return;
       notify(readChoice());
-      const status = document.querySelector('#welcome[open] .intro-off');
-      if (status) {
-        status.remove();
-        addIntroChoice();
-      }
     });
     if (readChoice() === false) notify(false);
     if (!entry) {
@@ -62,25 +57,8 @@
   function addIntroChoice() {
     const dialog = document.querySelector('#welcome[open]');
     const start = dialog?.querySelector('.welcome-brief #welcomeStart');
-    if (!start || dialog.querySelector('.intro-measure')) return;
+    if (restricted || !start || dialog.querySelector('.intro-measure')) return;
     const lang = dialog.lang || document.documentElement.lang;
-    if (restricted || readChoice() === false) {
-      const off = {
-        cs: 'Analytické cookies jsou vypnuté.', en: 'Analytics cookies are off.',
-        es: 'Las cookies de análisis están desactivadas.', de: 'Analyse-Cookies sind deaktiviert.',
-        fr: 'Les cookies de mesure d’audience sont désactivés.', it: 'I cookie di analisi sono disattivati.',
-        ja: '分析用 Cookie はオフです。', ko: '분석 쿠키가 꺼져 있습니다.',
-        pl: 'Analityczne pliki cookie są wyłączone.', pt: 'Os cookies de análise estão desativados.',
-        ru: 'Аналитические файлы cookie отключены.',
-        'zh-Hans': '分析 Cookie 已关闭。', 'zh-Hant': '分析 Cookie 已關閉。'
-      };
-      const status = document.createElement('div');
-      status.className = 'intro-measure intro-off';
-      status.textContent = off[lang] || off[lang.split('-')[0]] || off.en;
-      start.before(status);
-      dialog.addEventListener('close', () => status.remove(), {once:true});
-      return;
-    }
     const texts = {
       cs: 'Souhlasím s měřením postupu v misi pomocí cookies.',
       en: 'Allow cookies to measure mission progress',
@@ -96,34 +74,27 @@
       'zh-Hans': '允许使用 Cookie 衡量任务进度',
       'zh-Hant': '允許使用 Cookie 衡量任務進度'
     };
-    const prior = readChoice();
     const label = document.createElement('label');
     label.className = 'intro-measure';
     label.innerHTML = '<input type="checkbox" autocomplete="off"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 18 23 2" stroke="#ff438e" stroke-width="5"/><path d="M5 12.5 10 18 23 2" stroke="#fff1dd" stroke-width="2.4"/></svg>';
     const box = label.querySelector('input');
-    box.checked = prior === true;
+    box.checked = readChoice() === true;
     const caption = document.createElement('span');
     caption.textContent = texts[lang] || texts[lang.split('-')[0]] || texts.en;
     label.append(caption);
     start.before(label);
-    function removeOption() {
+    function syncChoice(event) {
+      if (event.key === choiceKey || event.key === null) box.checked = readChoice() === true;
+    }
+    function change(event) {
+      if (!event.isTrusted || !label.isConnected) return;
+      saveChoice(box.checked);
+    }
+    box.addEventListener('change', change);
+    dialog.addEventListener('close', () => {
       label.remove();
       window.removeEventListener('storage', syncChoice);
-      start.removeEventListener('click', commit, true);
-    }
-    function syncChoice(event) {
-      if (event.key === choiceKey || event.key === null) {
-        removeOption();
-        addIntroChoice();
-      }
-    }
-    function commit(event) {
-      if (!event.isTrusted || !label.isConnected || readChoice() !== prior) return;
-      if (box.checked !== (prior === true)) saveChoice(box.checked);
-      removeOption();
-    }
-    start.addEventListener('click', commit, true);
-    dialog.addEventListener('close', removeOption, {once:true});
+    }, {once:true});
     window.addEventListener('storage', syncChoice);
   }
   addIntroChoice();
