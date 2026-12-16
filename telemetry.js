@@ -73,7 +73,7 @@
   function addIntroChoice() {
     const dialog = document.querySelector('#welcome[open]');
     const start = dialog?.querySelector('.welcome-brief #welcomeStart');
-    if (!start || disabled || readChoice() === false) return;
+    if (!start || disabled || readChoice() === false || dialog.querySelector('.intro-measure')) return;
     const lang = dialog.lang || document.documentElement.lang;
     const texts = {
       cs: 'Souhlasím s měřením postupu v misi pomocí cookies Google Analytics.',
@@ -146,6 +146,8 @@
     refreshFooter?.(allowed);
   }
   addIntroChoice();
+  // The guide reopens its intro without a page load and consumes the hash in app.js.
+  if (!entry) window.addEventListener('hashchange', addIntroChoice);
   setMeasurement(readChoice());
   if (!entry && !disabled) {
     import('./analytics-choice.js?v=1').then(({showChoice}) => {
