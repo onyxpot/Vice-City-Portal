@@ -38,6 +38,10 @@ JSpace (onyxpot) publishes SHA-256 fingerprints of the site files in [SHA256SUMS
 
 ## Private usage statistics
 
+The landing page, localized guides and checkpoint pages load Google Tag Manager (`GTM-MC5BDPTJ`) through `telemetry.js` on the production site. The container configures GA4 (`G-PFBGK1TPSB`). Adding another GA4 configuration could count page views twice. Google receives cookieless measurements with analytics storage and advertising consent denied by default. Page URLs omit query strings and fragments. The guide sends only the referring origin. Automated checks may load the container with GA4 collection disabled.
+
+### Umami
+
 The live guide and all standalone checkpoint pages use the owner's [private Umami dashboard](https://cloud.umami.is/). Open Vice City Portal and choose a date range. Visitors estimates distinct visitors. Visits counts visits. Referrers shows the referring origin when the browser supplies one.
 
 For postcard uptake, count distinct measured visitors per event in the same period. `postcard-open` fires once when the card becomes usable in an opening (`entry` distinguishes completion and return). `postcard-save-attempt` counts activation of an available PNG download. `postcard-share-handoff` counts a resolved native file share. The share menu, choice of network, external link, cancellation and errors are recorded separately. A published social post or a saved file on disk cannot be confirmed by this guide. Event properties include the format and omit the signature and image.

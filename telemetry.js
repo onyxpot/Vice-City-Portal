@@ -1,20 +1,42 @@
 'use strict';
 
 (() => {
-  // Public identifier from the owner's Umami tracking snippet.
-  const websiteId = 'b843a769-965a-4d1a-8966-84c2d1fdb801';
-  const scriptURL = 'https://cloud.umami.is/script.js';
   const production = location.hostname === 'onyxpot.github.io' && location.pathname.startsWith('/Vice-City-Portal/');
-  if (!websiteId || !production || navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (!production || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
   // The owner's localhost comparisons embed two live pages side by side.
-  if (window.parent !== window && document.referrer &&
-      ['localhost', '127.0.0.1', '[::1]'].includes(new URL(document.referrer).hostname)) return;
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  if (window.parent !== window && ['localhost', '127.0.0.1', '[::1]'].includes(referrer?.hostname)) return;
 
   // Preserve explicit opt-outs saved by the previous version of the guide.
   try {
     if (localStorage.getItem('vice-city-portal.stats-consent') === 'no') return;
   } catch { /* Storage is optional. */ }
+
+  // Let automated checks load the container without counting them as players.
+  if (navigator.webdriver) window['ga-disable-G-PFBGK1TPSB'] = true;
+  // The GTM container already configures GA4. A second config would risk two page views.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  window.gtag('set', {
+    page_location: location.origin + location.pathname,
+    page_referrer: referrer?.origin || ''
+  });
+  window.gtag('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  // Cached pages predating v12 do not have a data-gtm-src attribute.
+  tag.src = document.currentScript?.dataset.gtmSrc || 'https://www.googletagmanager.com/gtm.js?id=GTM-MC5BDPTJ';
+  document.head.append(tag);
+
+  // The landing page has no checkpoint state. Keep Umami on the guide and articles.
+  if (navigator.webdriver || document.documentElement.hasAttribute('data-entry')) return;
+  const websiteId = 'b843a769-965a-4d1a-8966-84c2d1fdb801';
+  const scriptURL = 'https://cloud.umami.is/script.js';
   const openedAt = Date.now();
   const seen = new Set();
   const pending = [];
