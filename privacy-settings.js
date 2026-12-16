@@ -32,13 +32,15 @@
     footer.before(note);
   }
 
-  function readChoice() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(choiceKey));
-      if (saved?.until > Date.now() && typeof saved.allowed === 'boolean') return saved.allowed;
-    } catch { /* No stored permission. */ }
-    return null;
-  }
+function readChoice() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(choiceKey));
+    if (saved?.until > Date.now() &&
+        typeof saved.allowed === 'boolean')
+      return saved.allowed;
+  } catch { /* No stored permission. */ }
+  return null;
+}
 
   // The preference UI has no dependency on either analytics provider.
   const listeners = new Set();
