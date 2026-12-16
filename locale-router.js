@@ -86,3 +86,40 @@ if (document.documentElement.hasAttribute('data-entry')) {
     }
   }
 }
+
+// Report a missing settings script without enabling measurement or delaying the guide.
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.documentElement.dataset.preferencesReady || location.hostname !== 'onyxpot.github.io') return;
+  const text = {
+    cs: 'Nastavení cookies se nepodařilo načíst.', en: 'Cookie settings could not be loaded.',
+    de: 'Cookie-Einstellungen konnten nicht geladen werden.', es: 'No se pudieron cargar los ajustes de cookies.',
+    fr: 'Impossible de charger les paramètres des cookies.', it: 'Impossibile caricare le impostazioni dei cookie.',
+    ja: 'Cookie 設定を読み込めませんでした。', ko: '쿠키 설정을 불러올 수 없습니다.',
+    pl: 'Nie udało się wczytać ustawień cookies.', pt: 'Não foi possível carregar as configurações de cookies.',
+    ru: 'Не удалось загрузить настройки cookie.', 'zh-Hans': '无法加载 Cookie 设置。', 'zh-Hant': '無法載入 Cookie 設定。'
+  };
+  function message(lang) {
+    return text[lang] || text[lang.split('-')[0]] || text.en;
+  }
+  function showUnavailable() {
+    const dialog = document.querySelector('#welcome[open]');
+    const start = dialog?.querySelector('.welcome-brief #welcomeStart');
+    if (!start || dialog.querySelector('.intro-measure')) return;
+    const label = document.createElement('label');
+    label.className = 'intro-measure';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.disabled = true;
+    label.append(box, message(dialog.lang || document.documentElement.lang));
+    start.before(label);
+    dialog.addEventListener('close', () => label.remove(), {once:true});
+  }
+  if (!document.documentElement.hasAttribute('data-entry')) {
+    const note = document.createElement('p');
+    note.className = 'privacy-note shell';
+    note.textContent = message(document.documentElement.lang);
+    document.querySelector('footer')?.before(note);
+    window.addEventListener('hashchange', showUnavailable);
+  }
+  showUnavailable();
+});

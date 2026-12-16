@@ -304,3 +304,9 @@ html:has(#welcome[open]) {overflow:hidden}
 #welcome .intro-measure svg {pointer-events:none; visibility:hidden; overflow:visible; filter:drop-shadow(0 0 3px #ff2886)}
 #welcome .intro-measure input:checked + svg {visibility:visible}
 @media(forced-colors:active){#welcome .intro-measure input{appearance:auto} #welcome .intro-measure svg{display:none}}
+
+#welcome .intro-measure:has(input:disabled), #welcome .intro-measure input:disabled {
+  cursor: default;
+  color: #bdbac7;
+}
+#welcome .intro-measure input:disabled { border-color: #888697 }
