@@ -13,28 +13,76 @@
     if (localStorage.getItem('vice-city-portal.stats-consent') === 'no') return;
   } catch { /* Storage is optional. */ }
 
-  // Let automated checks load the container without counting them as players.
-  if (navigator.webdriver) window['ga-disable-G-PFBGK1TPSB'] = true;
-  // The GTM container already configures GA4. A second config would risk two page views.
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-  window.gtag('consent', 'default', {
-    analytics_storage: 'denied', ad_storage: 'denied',
-    ad_user_data: 'denied', ad_personalization: 'denied'
-  });
-  window.gtag('set', {
-    page_location: location.origin + location.pathname,
-    page_referrer: referrer?.origin || ''
-  });
-  window.gtag('js', new Date());
-  const tag = document.createElement('script');
-  tag.async = true;
-  // Cached pages predating v12 do not have a data-gtm-src attribute.
-  tag.src = document.currentScript?.dataset.gtmSrc || 'https://www.googletagmanager.com/gtm.js?id=GTM-MC5BDPTJ';
-  document.head.append(tag);
+  const entry = document.documentElement.hasAttribute('data-entry');
+  const choiceKey = 'vice-city-portal.ga4.v1';
+  const lifetime = 180 * 86400;
+  const cookiePath = '/Vice-City-Portal/';
+  const disableGA = 'ga-disable-G-PFBGK1TPSB';
+  // Container v2 also targets a second property. Keep this release on the portal stream.
+  window['ga-disable-G-Y0J51YWTSR'] = true;
+  const disabled = navigator.webdriver || !!window[disableGA];
+  const container = document.currentScript?.dataset.gtmSrc || 'https://www.googletagmanager.com/gtm.js?id=GTM-MC5BDPTJ';
+  let googleStarted = false;
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(choiceKey));
+      if (saved?.until > Date.now() && typeof saved.allowed === 'boolean') return saved.allowed;
+    } catch { /* No stored permission. */ }
+    return null;
+  }
+
+  function setMeasurement(allowed) {
+    window[disableGA] = disabled || allowed === false;
+    const analytics_storage = allowed === true ? 'granted' : 'denied';
+    if (googleStarted) window.gtag('consent', 'update', {analytics_storage});
+    if (allowed === false) {
+      for (const name of ['vcp_ga', 'vcp_ga_PFBGK1TPSB', 'vcp_ga_Y0J51YWTSR']) {
+        document.cookie = name + '=; Path=' + cookiePath + '; Max-Age=0; Secure; SameSite=Lax';
+      }
+      return;
+    }
+    if (googleStarted) return;
+    googleStarted = true;
+    // The container configures GA4. Do not send a second page_view on consent.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('set', {
+      page_location: location.origin + location.pathname,
+      page_referrer: referrer?.origin || '',
+      cookie_prefix: 'vcp', cookie_path: cookiePath, cookie_domain: 'none',
+      cookie_expires: lifetime, cookie_update: false
+    });
+    window.gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = container;
+    document.head.append(tag);
+  }
+
+  setMeasurement(readChoice());
+  if (!entry && !disabled) {
+    import('./analytics-choice.js?v=1').then(({showChoice}) => {
+      const update = showChoice(readChoice(), allowed => {
+        try {
+          localStorage.setItem(choiceKey, JSON.stringify({allowed, until: Date.now() + lifetime * 1000}));
+        } catch { /* Apply the choice for this page only. */ }
+        setMeasurement(allowed);
+      });
+      window.addEventListener('storage', event => {
+        if (event.key !== choiceKey && event.key !== null) return;
+        const allowed = readChoice();
+        setMeasurement(allowed);
+        update(allowed);
+      });
+    });
+  }
 
   // The landing page has no checkpoint state. Keep Umami on the guide and articles.
-  if (navigator.webdriver || document.documentElement.hasAttribute('data-entry')) return;
+  if (navigator.webdriver || entry) return;
   const websiteId = 'b843a769-965a-4d1a-8966-84c2d1fdb801';
   const scriptURL = 'https://cloud.umami.is/script.js';
   const openedAt = Date.now();

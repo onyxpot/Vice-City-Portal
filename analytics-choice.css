@@ -1,0 +1,44 @@
+/* Inline with the guide, below the next action. Never floats over the map. */
+#analytics-choice {margin-block: 12px 16px}
+#analytics-choice [hidden], body:has(#welcome[open]) #analytics-choice {display: none}
+.analytics-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: #d3d5de;
+}
+.analytics-question > div:first-child {flex: 1 1 26rem}
+.analytics-question strong {color: #fff3e4; font-size: 1.08rem; font-weight: 750}
+.analytics-question p {margin: 4px 0}
+.analytics-question a {color: inherit; text-decoration-color: var(--pink); text-underline-offset: .16em}
+.analytics-question small {color: var(--muted); font-size: .8rem}
+.analytics-actions {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px}
+.analytics-actions button {
+  min-height: 44px;
+  padding: 8px 18px;
+  background: #22242e;
+  border-color: #646472;
+  color: #fff3e4;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.analytics-actions button:is(:hover, :focus-visible) {color: var(--pink); border-color: currentColor}
+.analytics-settings {
+  min-height: 44px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  text-align: start;
+}
+.analytics-settings u {color: var(--mint); margin-inline-start: 8px; text-underline-offset: .2em}
+@media (max-width: 760px) {
+  .analytics-actions {width: 100%}
+  .analytics-actions button {padding-inline: 5px}
+}

@@ -38,7 +38,9 @@ JSpace (onyxpot) publishes SHA-256 fingerprints of the site files in [SHA256SUMS
 
 ## Private usage statistics
 
-The landing page, localized guides and checkpoint pages load Google Tag Manager (`GTM-MC5BDPTJ`) through `telemetry.js` on the production site. The container configures GA4 (`G-PFBGK1TPSB`). Adding another GA4 configuration could count page views twice. Google receives cookieless measurements with analytics storage and advertising consent denied by default. Page URLs omit query strings and fragments. The guide sends only the referring origin. Automated checks may load the container with GA4 collection disabled.
+The landing page, localized guides and checkpoint pages use Google Tag Manager (`GTM-MC5BDPTJ`) through `telemetry.js` on the production site. The guide uses the original GA4 destination `G-PFBGK1TPSB`. The second destination added in container version 2 is disabled on this site. Check the published container before changing the destination. Automated checks can load the container with GA4 collection disabled.
+
+Before a choice, Google receives cookieless measurements. The guide and articles offer the same choice above the footer in all 14 languages. Accepting enables project-scoped analytics cookies for up to 180 days. Declining stops GA4 collection and removes those cookies. Change the choice in the same place. The browser remembers it for 180 days when local storage is available. Advertising consent stays denied. Page URLs omit query strings and fragments and the referring address is limited to the origin.
 
 ### Umami
 
