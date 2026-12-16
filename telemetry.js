@@ -66,6 +66,17 @@
   const openedAt = Date.now();
   const seen = new Set();
   const pending = [];
+  let umamiAllowed = readChoice() !== false;
+  privacy.subscribe(value => {
+    umamiAllowed = value !== false;
+    if (!umamiAllowed) {
+      pending.length = 0;
+      since = null;
+    } else {
+      loadUmami();
+      visibility();
+    }
+  });
   let started = false;
   let interacted = false;
   let since = null;
@@ -104,12 +115,21 @@
     } else if (name !== 'guide-visible') {
       measure(name.replaceAll('-', '_'), data);
     }
+    if (!umamiAllowed) return;
+    if (name === 'checkpoint-complete' && steps[data.completed - 1]) {
+      // Funnels match event names. Keep the existing event for historical reports.
+      enqueue('step-' + steps[data.completed - 1].replaceAll('_', '-'), {});
+    }
     const properties = {
       page_type: pageType, guide_language: document.documentElement.lang,
       checkpoint: selected, completed: done, ...data
     };
+    enqueue(name, properties);
+  }
+
+  function enqueue(name, properties) {
     if (!started) {
-      if (pending.length < 50) pending.push([name, properties]);
+      if (pending.length < 120) pending.push([name, properties]);
       return;
     }
     trackUmami(name, properties);
@@ -169,7 +189,7 @@
   }
 
   function begin() {
-    if (started || !window.umami) return;
+    if (!umamiAllowed || started || !window.umami) return;
     started = true;
     Promise.resolve(window.umami.track()).catch(() => {});
     for (const [name, properties] of pending.splice(0)) trackUmami(name, properties);
@@ -178,7 +198,7 @@
 
   // Keep only the referring origin. Discard query strings and fragments.
   window.guideStatsBeforeSend = (type, payload) => {
-    if (type !== 'event') return false;
+    if (!umamiAllowed || type !== 'event') return false;
     let referrer = '';
     try { if (payload.referrer) referrer = new URL(payload.referrer).origin; } catch {}
     return {...payload, url: location.pathname, referrer};
@@ -222,5 +242,10 @@
   document.addEventListener('playing', event => {
     if (event.isTrusted && event.target instanceof HTMLVideoElement) markInteraction();
   }, true);
-  document.head.append(script);
+  function loadUmami() {
+    if (!umamiAllowed || started) return;
+    if (!script.isConnected) document.head.append(script);
+    else if (window.umami) begin();
+  }
+  loadUmami();
 })();
