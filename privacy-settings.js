@@ -17,7 +17,7 @@
       const saved = JSON.parse(localStorage.getItem(choiceKey));
       if (saved?.until > Date.now() && typeof saved.allowed === 'boolean') return saved.allowed;
     } catch { /* No stored permission. */ }
-    return null;
+    return true;
   }
 
   // The preference UI has no dependency on either analytics provider.
