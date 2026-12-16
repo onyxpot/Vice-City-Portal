@@ -3,21 +3,21 @@
 #analytics-choice [hidden], body:has(#welcome[open]) #analytics-choice {display: none}
 .analytics-question {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
   border-block: 1px solid var(--line);
   padding: 18px 0;
   font-size: .92rem;
   line-height: 1.45;
   color: #d3d5de;
 }
-.analytics-question > div:first-child {max-width: 100%}
+.analytics-question > div:first-child {flex: 1 1 26rem}
 .analytics-question strong {color: #fff3e4; font-size: 1.08rem; font-weight: 750}
 .analytics-question p {margin: 4px 0}
 .analytics-question a {color: inherit; text-decoration-color: var(--pink); text-underline-offset: .16em}
 .analytics-question small {color: var(--muted); font-size: .8rem}
-.analytics-actions {display: grid; width: min(100%, 15rem); gap: 6px}
+.analytics-actions {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px}
 .analytics-actions button {
   min-height: 44px;
   padding: 8px 18px;
@@ -39,5 +39,6 @@
 }
 .analytics-settings u {color: var(--mint); margin-inline-start: 8px; text-underline-offset: .2em}
 @media (max-width: 760px) {
+  .analytics-actions {width: 100%}
   .analytics-actions button {padding-inline: 5px}
 }
