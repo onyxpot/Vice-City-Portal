@@ -78,13 +78,13 @@
     label.className = 'intro-measure';
     label.innerHTML = '<input type="checkbox" autocomplete="off"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 18 23 2" stroke="#ff438e" stroke-width="5"/><path d="M5 12.5 10 18 23 2" stroke="#fff1dd" stroke-width="2.4"/></svg>';
     const box = label.querySelector('input');
-    box.checked = readChoice() === true;
+    box.checked = readChoice() === false;
     const caption = document.createElement('span');
     caption.textContent = texts[lang] || texts[lang.split('-')[0]] || texts.en;
     label.append(caption);
     start.before(label);
     function syncChoice(event) {
-      if (event.key === choiceKey || event.key === null) box.checked = readChoice() === true;
+      if (event.key === choiceKey || event.key === null) box.checked = readChoice() === false;
     }
     function change(event) {
       if (!event.isTrusted || !label.isConnected) return;
