@@ -24,8 +24,10 @@
   const container = document.currentScript?.dataset.gtmSrc || 'https://www.googletagmanager.com/gtm.js?id=GTM-MC5BDPTJ';
   let googleStarted = false;
   let gameplayUntil = 0;
+  let countOnly = false;
 
   function setMeasurement(allowed) {
+    countOnly = allowed === null;
     gameplayUntil = 0;
     if (allowed === true) {
       try { gameplayUntil = JSON.parse(localStorage.getItem(choiceKey))?.until || 0; } catch {}
@@ -90,7 +92,15 @@
     '09_gloriana_key', '10_west_hamlet', '11_dirt_merchants', '12_south_hamlet',
     '13_breakwater_quarry', '14_reactor_2'];
   function measure(name, data = {}) {
-    if (!googleStarted || window[disableGA] || Date.now() >= gameplayUntil) return;
+    if (!googleStarted || window[disableGA]) return;
+    if (countOnly) {
+      // No stored decision: only count confirmation events under denied storage.
+      if (name === 'mission_start' || name === 'mission_complete' || name.startsWith('step_')) {
+        try { window.gtag('event', name, {send_to: 'G-PFBGK1TPSB'}); } catch {}
+      }
+      return;
+    }
+    if (Date.now() >= gameplayUntil) return;
     try {
       const params = {
         send_to: 'G-PFBGK1TPSB', page_type: pageType, guide_language: document.documentElement.lang,
