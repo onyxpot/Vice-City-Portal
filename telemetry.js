@@ -69,15 +69,88 @@
     document.head.append(tag);
   }
 
+  // Optional choice on the existing introduction only. A dismissal is never a grant.
+  function addIntroChoice() {
+    const dialog = document.querySelector('#welcome[open]');
+    const start = dialog?.querySelector('.welcome-brief #welcomeStart');
+    if (!start || disabled || readChoice() === false) return;
+    const lang = dialog.lang || document.documentElement.lang;
+    const texts = {
+      cs: 'Souhlasím s měřením postupu v misi pomocí cookies Google Analytics.',
+      en: 'Allow Google Analytics cookies to measure mission progress',
+      de: 'Google Analytics-Cookies für den Missionsfortschritt zulassen',
+      es: 'Permitir cookies de Google Analytics para medir el progreso de la misión',
+      fr: 'Autoriser les cookies Google Analytics pour mesurer la progression dans la mission',
+      it: 'Consenti i cookie di Google Analytics per misurare i progressi nella missione',
+      ja: 'ミッションの進行状況を測定する Google Analytics の Cookie を許可する',
+      ko: '미션 진행 상황 측정을 위한 Google Analytics 쿠키 허용',
+      pl: 'Zezwól na pliki cookie Google Analytics do pomiaru postępu misji',
+      pt: 'Permitir cookies do Google Analytics para medir o progresso na missão',
+      ru: 'Разрешить файлы cookie Google Analytics для оценки прохождения миссии',
+      'zh-Hans': '允许使用 Google Analytics Cookie 衡量任务进度',
+      'zh-Hant': '允許使用 Google Analytics Cookie 衡量任務進度'
+    };
+    const prior = readChoice();
+    const label = document.createElement('label');
+    label.className = 'intro-measure';
+    const style = document.createElement('style');
+    style.textContent = `
+      #welcome .intro-measure {
+        display:grid; grid-template-columns:24px minmax(0,1fr); align-items:center;
+        column-gap:12px; min-height:44px; margin:.9rem 0 0; padding:.75rem 0 .25rem;
+        border-top:1px solid #fff2; color:#d5d3df; cursor:pointer;
+        text-wrap:pretty; font:400 .9rem/1.4 system-ui,sans-serif;
+      }
+      #welcome .intro-measure input,#welcome .intro-measure svg {grid-area:1/1; margin:0; width:24px; height:24px}
+      #welcome .intro-measure input {
+        box-sizing:border-box; appearance:none; -webkit-appearance:none; padding:0;
+        border:1.6px solid #d88ca6; background:#17151e; border-radius:6px; cursor:pointer;
+      }
+      #welcome .intro-measure input:focus-visible {outline:2px solid #fff2dc;outline-offset:4px}
+      #welcome .intro-measure input:checked {border-color:#ff91b6; background:#431933;box-shadow:0 0 8px #f6408c66,inset 0 0 5px #ff61ae42}
+      #welcome .intro-measure svg {pointer-events:none; visibility:hidden; overflow:visible; filter:drop-shadow(0 0 3px #ff2886)}
+      #welcome .intro-measure input:checked + svg {visibility:visible}
+      @media(forced-colors:active){#welcome .intro-measure input{appearance:auto} #welcome .intro-measure svg{display:none}}
+    `;
+    label.innerHTML = '<input type="checkbox" autocomplete="off"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 18 23 2" stroke="#ff438e" stroke-width="5"/><path d="M5 12.5 10 18 23 2" stroke="#fff1dd" stroke-width="2.4"/></svg>';
+    const box = label.querySelector('input');
+    box.checked = prior === true;
+    const caption = document.createElement('span');
+    caption.textContent = texts[lang] || texts[lang.split('-')[0]] || texts.en;
+    label.append(caption);
+    start.before(style, label);
+    function removeOption() {
+      label.remove();
+      style.remove();
+      window.removeEventListener('storage', syncChoice);
+      start.removeEventListener('click', commit, true);
+    }
+    function syncChoice(event) {
+      if (event.key === choiceKey || event.key === null) removeOption();
+    }
+    function commit(event) {
+      if (!event.isTrusted || !label.isConnected || readChoice() !== prior) return;
+      if (box.checked !== (prior === true)) saveChoice(box.checked);
+      removeOption();
+    }
+    start.addEventListener('click', commit, true);
+    dialog.addEventListener('close', removeOption, {once:true});
+    window.addEventListener('storage', syncChoice);
+  }
+  let refreshFooter;
+  function saveChoice(allowed) {
+    try {
+      localStorage.setItem(choiceKey, JSON.stringify({allowed, until: Date.now() + lifetime * 1000}));
+    } catch { /* Apply the choice for this page only. */ }
+    setMeasurement(allowed);
+    refreshFooter?.(allowed);
+  }
+  addIntroChoice();
   setMeasurement(readChoice());
   if (!entry && !disabled) {
     import('./analytics-choice.js?v=1').then(({showChoice}) => {
-      const update = showChoice(readChoice(), allowed => {
-        try {
-          localStorage.setItem(choiceKey, JSON.stringify({allowed, until: Date.now() + lifetime * 1000}));
-        } catch { /* Apply the choice for this page only. */ }
-        setMeasurement(allowed);
-      });
+      const update = showChoice(readChoice(), saveChoice);
+      refreshFooter = update;
       window.addEventListener('storage', event => {
         if (event.key !== choiceKey && event.key !== null) return;
         const allowed = readChoice();
