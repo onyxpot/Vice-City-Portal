@@ -69,6 +69,23 @@
 .ride-options #rideReveal { color:#a0e3ce; font-weight:650 }
 .ride-options button:focus-visible { outline:2px solid #83d6be; outline-offset:2px }
 
+@media (min-width:681px) {
+  /* The map absorbs spare height, keeping the clip at its natural size. */
+  .detail > .visuals:has(.gallery:not([hidden])) {
+    grid-template-areas: "map photos" "movie photos" "credit credit";
+    grid-template-rows: 1fr auto auto;
+    --map-cut: calc(var(--cut) - 2px);
+  }
+  /* Continue the map's angled edge across the clip, clear of the duration. */
+  .visuals:has(.gallery:not([hidden])) .checkpoint-map-frame {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--map-cut)) 100%, 0 100%);
+  }
+  .visuals:has(.gallery:not([hidden])) #video {
+    margin-inline-end: var(--map-cut);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 100%, 0 100%);
+  }
+}
+
 @media (max-width:680px) {
   .detail > .visuals, .detail > .visuals:has(.gallery[hidden]) {
     --panel-slant: clamp(18px, 5.5vw, 30px);
