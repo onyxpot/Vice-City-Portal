@@ -213,3 +213,10 @@
     border-bottom-color: #20212a;
   }
 }
+
+/* The selected checkpoint follows the number badge in the header. */
+#markers .pin.chosen {
+  background: #ff83a6;
+  color: #341426;
+  border-color: #ffe6eb;
+}
