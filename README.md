@@ -42,6 +42,12 @@ The landing page, localized guides and checkpoint pages use Google Tag Manager (
 
 Before a choice, Google receives cookieless measurements. The guide and articles offer the same choice above the footer in all 14 languages. Accepting enables project-scoped analytics cookies for up to 180 days. Declining stops GA4 collection and removes those cookies. Change the choice in the same place. The browser remembers it for 180 days when local storage is available. Advertising consent stays denied. Page URLs omit query strings and fragments and the referring address is limited to the origin.
 
+### GA4 mission reports
+
+After analytics consent, filter the Events report by `step_` and sort by event name. Compare total users for each numbered confirmation. Event counts include repeated confirmations after undo. `mission_start` is the first checkpoint confirmation and `mission_complete` requires the final arrival confirmation. Use these two events in a closed funnel with indirect progression for a same-user completion rate. Opening a page, selecting a future checkpoint and reopening a postcard do not count as progress. These events describe actions in the guide. Game state cannot be verified.
+
+`mission_step` indicates the step of an interaction. For `mission_pause` and `mission_resume` it is the next unfinished step, even when viewing another location. Hiding a tab may be temporary. Compare successive confirmations to investigate drop-off. Events before consent are not replayed. A player can therefore join measurement midway.
+
 ### Umami
 
 The live guide and all standalone checkpoint pages use the owner's [private Umami dashboard](https://cloud.umami.is/). Open Vice City Portal and choose a date range. Visitors estimates distinct visitors. Visits counts visits. Referrers shows the referring origin when the browser supplies one.

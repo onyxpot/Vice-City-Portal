@@ -23,6 +23,7 @@
   const disabled = navigator.webdriver || !!window[disableGA];
   const container = document.currentScript?.dataset.gtmSrc || 'https://www.googletagmanager.com/gtm.js?id=GTM-MC5BDPTJ';
   let googleStarted = false;
+  let gameplayUntil = 0;
 
   function readChoice() {
     try {
@@ -33,6 +34,11 @@
   }
 
   function setMeasurement(allowed) {
+    gameplayUntil = 0;
+    if (allowed === true) {
+      try { gameplayUntil = JSON.parse(localStorage.getItem(choiceKey))?.until || 0; } catch {}
+      if (!gameplayUntil) gameplayUntil = Date.now() + lifetime * 1000;
+    }
     window[disableGA] = disabled || allowed === false;
     const analytics_storage = allowed === true ? 'granted' : 'denied';
     if (googleStarted) window.gtag('consent', 'update', {analytics_storage});
@@ -95,7 +101,37 @@
   const standalone = document.documentElement.hasAttribute('data-step');
   const pageType = standalone ? 'checkpoint' : 'guide';
 
+  // Fixed names keep all 14 steps sortable in the standard Events report in every language.
+  const steps = ['01_badger_tower', '02_zenith', '03_west_balsero', '04_chucks_tackle',
+    '05_penmarch_isle', '06_quick_buck', '07_june_warehouse', '08_east_hamlet',
+    '09_gloriana_key', '10_west_hamlet', '11_dirt_merchants', '12_south_hamlet',
+    '13_breakwater_quarry', '14_reactor_2'];
+  function measure(name, data = {}) {
+    if (!googleStarted || window[disableGA] || Date.now() >= gameplayUntil) return;
+    try {
+      const params = {
+        send_to: 'G-PFBGK1TPSB', page_type: pageType, guide_language: document.documentElement.lang,
+        mission_step: steps[(data.checkpoint ?? selected) - 1], steps_done: data.completed ?? done
+      };
+      // Only controlled labels and counts. No form fields, signatures or tracking IDs.
+      for (const key of ['before','elapsed_seconds','timed_from','from_checkpoint','status','revisit',
+        'card','chapter','image','mode','format','network','entry','target','source']) {
+        if (data[key] != null) params['guide_' + key] = data[key];
+      }
+      window.gtag('event', name, params);
+    } catch { /* A blocked tag must never prevent a player from saving progress. */ }
+  }
+
   function send(name, data) {
+    if (name === 'checkpoint-complete') {
+      const n = data.completed;
+      if (n === 1) measure('mission_start', data);
+      measure('step_' + steps[n - 1], data);
+    } else if (name === 'route-complete') {
+      measure('mission_complete', data);
+    } else if (name !== 'guide-visible') {
+      measure(name.replaceAll('-', '_'), data);
+    }
     const properties = {
       page_type: pageType, guide_language: document.documentElement.lang,
       checkpoint: selected, completed: done, ...data
@@ -104,6 +140,10 @@
       if (pending.length < 50) pending.push([name, properties]);
       return;
     }
+    trackUmami(name, properties);
+  }
+
+  function trackUmami(name, properties) {
     Promise.resolve(window.umami.track(name, properties)).catch(() => {});
   }
 
@@ -115,12 +155,23 @@
     if (seconds > 0) send('guide-visible', {seconds, checkpoint: selected});
   }
 
+  let paused = false;
+  function hide() {
+    if (since === null) return;
+    flush();
+    since = null;
+    if (!standalone && done > 0 && done < total) {
+      paused = true;
+      measure('mission_pause', {checkpoint: done + 1});
+    }
+  }
   function visibility() {
     if (document.visibilityState === 'visible') {
       if (since === null) since = performance.now();
+      if (paused && done > 0 && done < total) measure('mission_resume', {checkpoint: done + 1, source:'visible'});
+      paused = false;
     } else {
-      flush();
-      since = null;
+      hide();
     }
   }
 
@@ -149,7 +200,7 @@
     if (started || !window.umami) return;
     started = true;
     Promise.resolve(window.umami.track()).catch(() => {});
-    for (const [name, properties] of pending.splice(0)) send(name, properties);
+    for (const [name, properties] of pending.splice(0)) trackUmami(name, properties);
     setInterval(flush, 120000);
   }
 
@@ -170,11 +221,12 @@
   script.onload = begin;
   window.guideStats = {event: send, view, progress};
   view(selected, 0);
+  if (!standalone && done > 0 && done < total) measure('mission_resume', {checkpoint: done + 1, source:'load'});
   const intro = document.querySelector('#welcome[open]');
   if (intro) send('guide-intro-open', {card:intro.getAttribute('closedby') === 'none' ? 'welcome' : 'rules'});
   visibility();
   document.addEventListener('visibilitychange', visibility);
-  window.addEventListener('pagehide', () => { flush(); since = null; });
+  window.addEventListener('pagehide', hide);
   window.addEventListener('pageshow', visibility);
   function markInteraction() {
     if (interacted) return;
@@ -185,6 +237,9 @@
   document.addEventListener('click', event => {
     if (!event.isTrusted || !(event.target instanceof Element)) return;
     const target = event.target;
+    if (target.closest('#welcomeStart') && !done && document.querySelector('#welcome[closedby="none"]')) measure('intro_continue');
+    if (target.closest('#rideReveal')) measure('helicopter_reveal');
+    if (target.closest('#rideExplore')) measure('helicopter_explore');
     if (target.closest('.layout button, .layout summary, .step-open, .clip-controls button, #welcomeStart, #welcomeGuide, #allStops')) {
       markInteraction();
     }
